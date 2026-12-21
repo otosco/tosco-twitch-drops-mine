@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tosco-drops-mine"
+dynamic = ["version"]
+description = "Tosco Twitch Drops Mine — minerador de drops da Twitch sem vídeo, com painel web e multi-conta"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["aiohttp>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+tosco-drops = "tosco_drops.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tosco_drops.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["tosco_drops*"]
+
+[tool.setuptools.package-data]
+tosco_drops = ["static/*", "data/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

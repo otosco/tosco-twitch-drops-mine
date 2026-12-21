@@ -1,0 +1,367 @@
+"""Mineração de uma conta: escolhe campanha, escolhe canal, envia heartbeat sem vídeo, resgata."""
+from __future__ import annotations
+
+import asyncio
+import logging
+import time
+from collections import deque
+from datetime import datetime
+from typing import Any, Awaitable, Callable
+
+import aiohttp
+
+from . import auth
+from .config import Account, Settings
+from .gql import AuthError, GQLClient, GQLError, IntegrityError, Manifest, StaleOperation
+from .models import (Campaign, campaign_from_json, in_mining_hours, now_utc,
+                     rank_campaigns)
+
+log = logging.getLogger("tosco")
+WATCH_EVERY = 20          # s entre heartbeats
+INVENTORY_EVERY = 300     # s
+CAMPAIGNS_EVERY = 1800    # s
+MAX_BAD_CHANNELS = 50
+
+
+class Miner:
+    def __init__(self, root, account: Account, settings: Settings, manifest: Manifest,
+                 session: aiohttp.ClientSession, notify: Callable[[str], Awaitable[None]],
+                 refresh_manifest: Callable[[], Awaitable[bool]]):
+        self.root, self.account, self.settings = root, account, settings
+        self.manifest, self.session = manifest, session
+        self.notify, self.refresh_manifest = notify, refresh_manifest
+        self.gql = GQLClient(session, manifest, account.access_token, account.device_id)
+        self.status = "starting"
+        self.paused_until = 0.0
+        self.logs: deque[dict] = deque(maxlen=300)
+        self.campaigns: list[Campaign] = []
+        self.current: dict[str, Any] = {}          # canal/campanha/drop atuais p/ UI
+        self.login_info: dict[str, Any] | None = None
+        self._task: asyncio.Task | None = None
+        self._login_task: asyncio.Task | None = None
+        self._wake = asyncio.Event()
+        self._bad: dict[str, float] = {}            # canal -> ignorar até
+        self._stream_urls: dict[str, str] = {}
+        self._last_inv = self._last_camp = 0.0
+
+    # ---------- util ----------
+    def say(self, msg: str, level: str = "info") -> None:
+        self.logs.append({"t": time.strftime("%H:%M:%S"), "level": level, "msg": msg})
+        getattr(log, "warning" if level == "warn" else level, log.info)(f"[{self.account.name}] {msg}")
+
+    def start(self) -> None:
+        if not self._task or self._task.done():
+            self._task = asyncio.create_task(self._main(), name=f"miner-{self.account.name}")
+
+    async def stop(self) -> None:
+        for t in (self._task, self._login_task):
+            if t:
+                t.cancel()
+        await asyncio.gather(*(t for t in (self._task, self._login_task) if t), return_exceptions=True)
+
+    def pause(self, minutes: int) -> None:
+        self.paused_until = time.time() + minutes * 60 if minutes > 0 else 0.0
+        self._wake.set()
+
+    def snapshot(self) -> dict:
+        now = now_utc()
+        return {"name": self.account.name, "login": self.account.login, "status": self.status,
+                "paused": self.paused_until > time.time(), "current": self.current,
+                "login_info": self.login_info,
+                "campaigns": [c.to_json(now) for c in self.campaigns],
+                "logs": list(self.logs)[-80:]}
+
+    # ---------- login ----------
+    def begin_login(self) -> None:
+        if self._login_task and not self._login_task.done():
+            return
+        self._login_task = asyncio.create_task(self._login_flow())
+
+    async def _login_flow(self) -> None:
+        try:
+            code = await auth.request_code(self.session, self.manifest, self.account.device_id)
+            self.login_info = {"code": code.user_code, "url": code.verification_uri,
+                               "expires_at": code.expires_at}
+            self.status = "login_required"
+            self.say(f"Abra {code.verification_uri} e confirme o código {code.user_code}")
+            tok = await auth.poll_token(self.session, self.manifest, self.account.device_id, code)
+            if not tok:
+                self.say("Código expirou, tente de novo.", "warn")
+                return
+            await self._set_token(tok)
+            self.say(f"Login ok: {self.account.login}")
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            self.say(f"Erro no login: {e}", "error")
+        finally:
+            self.login_info = None
+            self._wake.set()
+
+    async def _set_token(self, tok: dict) -> None:
+        a = self.account
+        a.access_token = tok["access_token"]
+        a.refresh_token = tok.get("refresh_token", a.refresh_token)
+        info = await auth.validate(self.session, a.access_token)
+        if not info:
+            raise AuthError("token recém-criado não validou")
+        a.user_id, a.login = str(info["user_id"]), info.get("login", "")
+        a.save(self.root)
+        self.gql.token = a.access_token
+
+    async def _ensure_auth(self) -> bool:
+        a = self.account
+        if a.access_token:
+            info = await auth.validate(self.session, a.access_token)
+            if info:
+                a.user_id, a.login = str(info["user_id"]), info.get("login", "")
+                return True
+            if a.refresh_token:
+                tok = await auth.refresh(self.session, self.manifest, a.device_id, a.refresh_token)
+                if tok:
+                    await self._set_token(tok)
+                    return True
+        self.status = "login_required"
+        return False
+
+    # ---------- loop principal ----------
+    async def _main(self) -> None:
+        backoff = 5
+        while True:
+            try:
+                if not await self._ensure_auth():
+                    await self._sleep(15)
+                    continue
+                await self._cycle()
+                backoff = 5
+            except asyncio.CancelledError:
+                raise
+            except AuthError:
+                self.say("Sessão expirou: faça login novamente.", "warn")
+                self.account.access_token = ""
+                self.status = "login_required"
+                await self.notify(f"[{self.account.name}] sessão expirou, faça login de novo")
+                await self._sleep(30)
+            except StaleOperation as e:
+                self.say(f"Hash da Twitch mudou ({e}). Buscando manifesto novo…", "warn")
+                if not await self.refresh_manifest():
+                    self.status = "needs_update"
+                    self.say("Nenhum manifesto novo ainda. Tentando de novo em 10 min.", "error")
+                    await self._sleep(600)
+            except IntegrityError as e:
+                self.status = "integrity"
+                self.say(f"Twitch exigiu verificação anti-bot: {e}. Aguardando 30 min.", "error")
+                await self._sleep(1800)
+            except (aiohttp.ClientError, asyncio.TimeoutError, GQLError) as e:
+                self.say(f"Erro de rede/API: {e}. Retry em {backoff}s", "warn")
+                await self._sleep(backoff)
+                backoff = min(backoff * 2, 300)
+            except Exception as e:  # noqa: BLE001
+                log.exception("erro inesperado")
+                self.say(f"Erro inesperado: {e!r}", "error")
+                await self._sleep(backoff)
+                backoff = min(backoff * 2, 300)
+
+    async def _sleep(self, s: float) -> None:
+        self._wake.clear()
+        try:
+            await asyncio.wait_for(self._wake.wait(), timeout=s)
+        except asyncio.TimeoutError:
+            pass
+
+    async def _cycle(self) -> None:
+        if self.paused_until > time.time():
+            self.status, self.current = "paused", {}
+            return await self._sleep(15)
+        if not in_mining_hours(self.settings, datetime.now()):
+            self.status, self.current = "outside_hours", {}
+            return await self._sleep(60)
+
+        mono = time.monotonic()
+        if mono - self._last_camp > CAMPAIGNS_EVERY or not self.campaigns:
+            await self._load_campaigns()
+            self._last_camp = self._last_inv = time.monotonic()
+        elif mono - self._last_inv > INVENTORY_EVERY:
+            await self._refresh_progress()
+            self._last_inv = time.monotonic()
+        await self._claim_ready()
+
+        now = now_utc()
+        ranked = rank_campaigns(self.campaigns, self.settings, now)
+        if not ranked:
+            self.status, self.current = "idle", {}
+            self.say("Nada para minerar agora. Verificando de novo em 5 min.")
+            self._last_camp = 0 if not self.campaigns else self._last_camp
+            return await self._sleep(300)
+
+        for camp in ranked:
+            ch = await self._pick_channel(camp)
+            if ch:
+                await self._watch(camp, ch)
+                return
+        self.status, self.current = "no_channel", {}
+        self.say("Há campanhas, mas nenhum canal ao vivo com drops. Tentando em 2 min.")
+        await self._sleep(120)
+
+    # ---------- dados ----------
+    async def _inventory(self) -> tuple[list[dict], dict[str, dict]]:
+        d = await self.gql.run("Inventory")
+        inv = ((d.get("data") or {}).get("currentUser") or {}).get("inventory") or {}
+        in_prog = inv.get("dropCampaignsInProgress") or []
+        progress = {td["id"]: td.get("self") or {} for c in in_prog for td in c.get("timeBasedDrops") or []}
+        return in_prog, progress
+
+    async def _load_campaigns(self) -> None:
+        self.status = "loading"
+        _, progress = await self._inventory()
+        d = await self.gql.run("Campaigns")
+        listing = ((d.get("data") or {}).get("currentUser") or {}).get("dropCampaigns") or []
+        out: list[Campaign] = []
+        for c in listing:
+            if c.get("status") != "ACTIVE":
+                continue
+            det = await self.gql.run("CampaignDetails", channelLogin=self.account.user_id, dropID=c["id"])
+            full = ((det.get("data") or {}).get("user") or {}).get("dropCampaign")
+            if full:
+                out.append(campaign_from_json(full, progress))
+        self.campaigns = out
+        self.say(f"{len(out)} campanhas ativas carregadas")
+
+    async def _refresh_progress(self) -> None:
+        _, progress = await self._inventory()
+        for c in self.campaigns:
+            for d in c.drops:
+                if d.id in progress:
+                    me = progress[d.id]
+                    d.current = int(me.get("currentMinutesWatched", d.current))
+                    d.claimed = bool(me.get("isClaimed", d.claimed))
+                    d.instance_id = me.get("dropInstanceID") or d.instance_id
+
+    async def _claim_ready(self) -> None:
+        for c in self.campaigns:
+            for d in c.drops:
+                if d.claimable:
+                    await self._claim(c, d)
+
+    async def _claim(self, c: Campaign, d) -> None:
+        r = await self.gql.run("ClaimDrop", input={"dropInstanceID": d.instance_id})
+        status = (((r.get("data") or {}).get("claimDropRewards") or {}).get("status")) or ""
+        if status in ("ELIGIBLE_FOR_ALL", "DROP_INSTANCE_ALREADY_CLAIMED") or not r.get("errors"):
+            d.claimed = True
+            self.say(f"🎁 Resgatado: {d.benefit or d.name} ({c.game})")
+            await self.notify(f"🎁 [{self.account.name}] {d.benefit or d.name} — {c.game}")
+        else:
+            self.say(f"Falha ao resgatar {d.name}: {status}", "warn")
+
+    # ---------- canais ----------
+    def _ok_channel(self, login: str) -> bool:
+        s = self.settings
+        if login in {b.casefold() for b in s.blocked_channels}:
+            return False
+        return self._bad.get(login, 0) < time.time()
+
+    async def _stream(self, login: str) -> dict | None:
+        d = await self.gql.run("GetStreamInfo", channel=login)
+        u = (d.get("data") or {}).get("user") or {}
+        if not u.get("stream"):
+            return None
+        return {"id": str(u["id"]), "login": login, "title": ((u.get("broadcastSettings") or {}).get("title") or ""),
+                "game": (((u.get("broadcastSettings") or {}).get("game") or {}).get("displayName") or ""),
+                "viewers": (u.get("stream") or {}).get("viewersCount", 0)}
+
+    async def _pick_channel(self, camp: Campaign) -> dict | None:
+        s = self.settings
+        fav = [f.casefold() for f in s.favorite_channels]
+        cands: list[str] = []
+        if camp.acl:
+            cands = [c["login"] for c in camp.channels]
+        else:
+            r = await self.gql.run("GameDirectory", slug=camp.slug)
+            edges = (((r.get("data") or {}).get("game") or {}).get("streams") or {}).get("edges") or []
+            cands = [e["node"]["broadcaster"]["login"].casefold() for e in edges
+                     if (e.get("node") or {}).get("broadcaster")]
+        cands = [c for c in cands if self._ok_channel(c)]
+        cands.sort(key=lambda c: (c not in fav,))          # favoritos primeiro, mantém ordem da Twitch
+        if s.only_favorites:
+            cands = [c for c in cands if c in fav]
+        for login in cands[:15]:
+            st = await self._stream(login)
+            if st and (camp.acl or st["game"].casefold() == camp.game.casefold()):
+                return st
+            self._bad[login] = time.time() + 600
+        return None
+
+    # ---------- assistir (sem vídeo) ----------
+    async def _stream_url(self, login: str) -> str | None:
+        if login in self._stream_urls:
+            return self._stream_urls[login]
+        d = await self.gql.run("PlaybackAccessToken", login=login)
+        tok = (d.get("data") or {}).get("streamPlaybackAccessToken")
+        if not tok:
+            return None
+        url = f"https://usher.ttvnw.net/api/channel/hls/{login}.m3u8"
+        async with self.session.get(url, params={"sig": tok["signature"], "token": tok["value"]},
+                                    headers={"User-Agent": self.manifest.client["user_agent"]}) as r:
+            if r.status != 200:
+                return None
+            text = await r.text()
+        lines = [l for l in text.strip().split("\n") if l.startswith("http")]
+        if not lines:
+            return None
+        self._stream_urls[login] = lines[-1]              # última = menor qualidade (menos banda)
+        return lines[-1]
+
+    async def _heartbeat(self, login: str) -> bool:
+        url = await self._stream_url(login)
+        if not url:
+            return False
+        async with self.session.get(url, headers={"Connection": "close"}) as r:
+            if r.status >= 400:
+                self._stream_urls.pop(login, None)
+                return False
+            body = await r.text()
+        if body.lstrip().startswith(("{", "[")):          # erro em JSON
+            self._stream_urls.pop(login, None)
+            return False
+        chunks = [l for l in body.strip().split("\n") if l.startswith("http")]
+        if not chunks:
+            return False
+        async with self.session.head(chunks[-1]) as r:     # um HEAD no último chunk basta
+            return r.status == 200
+
+    async def _watch(self, camp: Campaign, ch: dict) -> None:
+        login = ch["login"]
+        self.status = "mining"
+        self.say(f"⛏ Minerando {camp.game} em {login} ({ch['viewers']} viewers)")
+        last_check = 0.0
+        fails = 0
+        started = time.monotonic()
+        while True:
+            if self.paused_until > time.time() or not in_mining_hours(self.settings, datetime.now()):
+                return
+            ok = await self._heartbeat(login)
+            fails = 0 if ok else fails + 1
+            if fails >= 3:
+                self.say(f"{login} caiu/offline, trocando de canal", "warn")
+                self._bad[login] = time.time() + 900
+                self._stream_urls.pop(login, None)
+                return
+            if time.monotonic() - last_check >= 60:
+                last_check = time.monotonic()
+                cur = await self.gql.run("CurrentDrop", channelID=ch["id"])
+                sess = ((cur.get("data") or {}).get("currentUser") or {}).get("dropCurrentSession") or {}
+                for d in camp.drops:
+                    if d.id == sess.get("dropID"):
+                        d.current = int(sess.get("currentMinutesWatched", d.current))
+                        self.current = {"campaign": camp.name, "game": camp.game, "channel": login,
+                                        "drop": d.to_json(), "since": time.time() - (time.monotonic() - started)}
+                await self._claim_ready()
+                # reavalia: ainda é a melhor campanha? acabou?
+                ranked = rank_campaigns(self.campaigns, self.settings, now_utc())
+                if not ranked or ranked[0].id != camp.id or not camp.eligible(now_utc()):
+                    self.say("Reavaliando campanhas…")
+                    return
+                if time.monotonic() - self._last_inv > INVENTORY_EVERY:
+                    await self._refresh_progress()
+                    self._last_inv = time.monotonic()
+            await self._sleep(WATCH_EVERY)

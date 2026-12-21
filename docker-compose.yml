@@ -1,0 +1,9 @@
+services:
+  tosco-drops:
+    image: ghcr.io/otosco/tosco-twitch-drops-mine:latest
+    container_name: tosco-drops
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # só localhost; use proxy reverso + senha para acesso externo
+    volumes:
+      - ./data:/data

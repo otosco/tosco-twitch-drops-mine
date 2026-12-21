@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tosco Twitch Drops Mine</title>
+<style>
+:root{--bg:#0e0e10;--card:#18181b;--line:#2f2f35;--fg:#efeff1;--mut:#adadb8;--pri:#9147ff;--ok:#00c853;--warn:#ffb300;--err:#ff5252}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;flex:1}header h1 b{color:var(--pri)}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
+button{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font:inherit}
+button.sec{background:#3a3a3d}button:hover{filter:brightness(1.15)}
+input,textarea,select{background:#0e0e10;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px;font:inherit;width:100%}
+textarea{min-height:70px}label{display:block;color:var(--mut);margin:8px 0 3px;font-size:12px}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;background:#3a3a3d}
+.pill.mining{background:var(--ok);color:#000}.pill.login_required,.pill.needs_update,.pill.integrity{background:var(--err)}
+.pill.paused,.pill.idle,.pill.no_channel,.pill.outside_hours{background:var(--warn);color:#000}
+.bar{height:8px;background:#0e0e10;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--pri)}
+.code{font:700 30px/1 monospace;letter-spacing:6px;background:#0e0e10;padding:12px 16px;border-radius:8px;display:inline-block}
+.drops{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:8px}
+.drop{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;gap:8px;align-items:center}
+.drop img{width:36px;height:36px;border-radius:6px}.drop.done{opacity:.5}
+pre{margin:0;max-height:220px;overflow:auto;font:12px/1.5 monospace;color:var(--mut)}
+.e{color:var(--err)}.w{color:var(--warn)}.mut{color:var(--mut)}
+#banner{display:none;background:var(--pri);padding:8px 20px;text-align:center}
+h2{font-size:14px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+</style></head>
+<body>
+<div id="banner"></div>
+<header><h1><b>Tosco</b> Twitch Drops Mine</h1><span class="mut" id="ver"></span>
+<button class="sec" onclick="addAcc()">+ Conta</button><button class="sec" onclick="refresh()">Atualizar hashes</button></header>
+<main>
+<div id="accs"></div>
+<div class="card"><h2>Configurações</h2>
+<div class="row"><div class="grow"><label>Jogos prioritários (um por linha, em ordem)</label><textarea id="priority"></textarea></div>
+<div class="grow"><label>Jogos excluídos</label><textarea id="exclude"></textarea></div></div>
+<div class="row"><div class="grow"><label>Canais favoritos</label><textarea id="favorite_channels"></textarea></div>
+<div class="grow"><label>Canais bloqueados</label><textarea id="blocked_channels"></textarea></div></div>
+<div class="row"><div><label>Modo</label><select id="mode"><option value="ending_soonest">Termina primeiro</option><option value="low_availability">Menos tempo restante</option><option value="priority_only">Só prioridade</option></select></div>
+<div><label>Início (h, -1 = 24h)</label><input id="hours_start" type="number" min="-1" max="23"></div>
+<div><label>Fim (h)</label><input id="hours_end" type="number" min="-1" max="23"></div></div>
+<div class="row"><label><input type="checkbox" id="mine_others" style="width:auto"> Minerar outros jogos</label>
+<label><input type="checkbox" id="only_favorites" style="width:auto"> Só canais favoritos</label>
+<label><input type="checkbox" id="auto_update_manifest" style="width:auto"> Auto-atualizar hashes</label></div>
+<div class="row"><div class="grow"><label>Discord webhook</label><input id="discord_webhook"></div>
+<div class="grow"><label>ntfy tópico</label><input id="ntfy_topic"></div></div>
+<p><button onclick="save()">Salvar</button> <span id="saved" class="mut"></span></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);let PW=sessionStorage.pw||"";
+async function api(p,body){const o={headers:{"X-Password":PW,"Content-Type":"application/json"}};
+ if(body!==undefined){o.method="POST";o.body=JSON.stringify(body)}
+ const r=await fetch(p,o);if(r.status==401){PW=prompt("Senha do painel:")||"";sessionStorage.pw=PW;return api(p,body)}
+ return r.json()}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ST={mining:"Minerando",login_required:"Precisa logar",paused:"Pausado",idle:"Sem campanhas",loading:"Carregando",starting:"Iniciando",no_channel:"Sem canal",outside_hours:"Fora do horário",needs_update:"Precisa atualizar hashes",integrity:"Bloqueio anti-bot"};
+function drop(d){const p=d.required?Math.min(100,d.current/d.required*100):0;
+ return `<div class="drop ${d.claimed?"done":""}">${d.image?`<img src="${esc(d.image)}">`:""}<div class="grow"><div>${esc(d.benefit||d.name)}</div><div class="bar"><i style="width:${p}%"></i></div><span class="mut">${d.current}/${d.required} min ${d.claimed?"✔":""}</span></div></div>`}
+let focusLock=false;
+function render(s){
+ $("ver").textContent=`v${s.version} · hashes ${s.manifest}`;
+ if(s.update.latest){$("banner").style.display="block";$("banner").innerHTML=`Nova versão ${esc(s.update.latest)} disponível — <a style="color:#fff" href="${esc(s.update.url)}" target="_blank">baixar</a>`}
+ $("accs").innerHTML=s.accounts.map(a=>{const c=a.current||{};
+  return `<div class="card"><div class="row"><b>${esc(a.name)}</b> <span class="mut">${esc(a.login)}</span><span class="pill ${a.status}">${ST[a.status]||a.status}</span><span class="grow"></span>
+  ${a.status=="login_required"&&!a.login_info?`<button onclick="login('${esc(a.name)}')">Entrar na Twitch</button>`:""}
+  ${a.paused?`<button class="sec" onclick="pause('${esc(a.name)}',0)">Retomar</button>`:`<button class="sec" onclick="pause('${esc(a.name)}',60)">Pausar 1h</button>`}</div>
+  ${a.login_info?`<p>Abra <a style="color:#bf94ff" target="_blank" href="${esc(a.login_info.url)}">${esc(a.login_info.url)}</a> e confirme o código:</p><div class="code">${esc(a.login_info.code)}</div>`:""}
+  ${c.channel?`<p>⛏ <b>${esc(c.game)}</b> em <b>${esc(c.channel)}</b></p>${drop(c.drop)}`:""}
+  <h2 style="margin-top:12px">Campanhas (${a.campaigns.length})</h2>
+  ${a.campaigns.map(k=>`<details><summary>${esc(k.game)} — ${esc(k.name)} <span class="mut">${k.linked?"":"(conta não vinculada) "}${k.minutes_left} min restantes${k.end?" · até "+new Date(k.end).toLocaleDateString():""}</span></summary><div class="drops">${k.drops.map(drop).join("")}</div></details>`).join("")}
+  <h2 style="margin-top:12px">Log</h2><pre>${a.logs.map(l=>`<div class="${l.level=="error"?"e":l.level=="warn"?"w":""}">${l.t} ${esc(l.msg)}</div>`).join("")}</pre></div>`}).join("")}
+async function tick(){try{render(await api("/api/state"))}catch(e){}}
+async function loadSettings(){const s=await api("/api/settings");
+ for(const k of ["priority","exclude","favorite_channels","blocked_channels"])$(k).value=(s[k]||[]).join("\n");
+ for(const k of ["mode","hours_start","hours_end","discord_webhook","ntfy_topic"])$(k).value=s[k];
+ for(const k of ["mine_others","only_favorites","auto_update_manifest"])$(k).checked=s[k]}
+async function save(){const l=k=>$(k).value.split("\n").map(x=>x.trim()).filter(Boolean);
+ await api("/api/settings",{priority:l("priority"),exclude:l("exclude"),favorite_channels:l("favorite_channels"),blocked_channels:l("blocked_channels"),
+  mode:$("mode").value,hours_start:+$("hours_start").value,hours_end:+$("hours_end").value,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),
+  mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});
+ $("saved").textContent="salvo ✔";setTimeout(()=>$("saved").textContent="",2000)}
+const login=a=>api("/api/login",{account:a}).then(tick);
+const pause=(a,m)=>api("/api/pause",{account:a,minutes:m}).then(tick);
+async function addAcc(){const n=prompt("Nome da nova conta (letras/números):");if(n){const r=await api("/api/account",{name:n});if(r.error)alert(r.error);tick()}}
+async function refresh(){const r=await api("/api/refresh",{});alert(r.manifest_changed?"Hashes atualizados!":"Já estão na versão mais recente ("+r.manifest+")")}
+loadSettings();tick();setInterval(tick,3000);
+</script></body></html>

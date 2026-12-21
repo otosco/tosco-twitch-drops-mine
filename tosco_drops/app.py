@@ -1,0 +1,209 @@
+"""Gerenciador (multi-conta), atualizador e servidor web."""
+from __future__ import annotations
+
+import asyncio
+import hmac
+import logging
+import re
+import webbrowser
+from pathlib import Path
+
+import aiohttp
+from aiohttp import web
+
+from . import __version__
+from .config import Account, Settings, data_dir
+from .gql import Manifest
+from .miner import Miner
+
+log = logging.getLogger("tosco")
+STATIC = Path(__file__).parent / "static"
+NAME_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+
+
+def _ver(v: str) -> tuple:
+    return tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+
+
+class App:
+    def __init__(self, root: Path | None = None):
+        self.root = root or data_dir()
+        self.settings_path = self.root / "settings.json"
+        self.settings = Settings.load(self.settings_path)
+        self.manifest = Manifest.load(self.root)
+        self.session: aiohttp.ClientSession | None = None
+        self.miners: dict[str, Miner] = {}
+        self.update_info: dict = {"current": __version__, "latest": None, "url": None}
+        self._bg: list[asyncio.Task] = []
+
+    # ---- ciclo de vida ----
+    async def start(self) -> None:
+        self.session = aiohttp.ClientSession()
+        for name in Account.list_names(self.root) or ["principal"]:
+            self.add_account(name)
+        self._bg = [asyncio.create_task(self._update_loop())]
+
+    async def stop(self) -> None:
+        for t in self._bg:
+            t.cancel()
+        await asyncio.gather(*(m.stop() for m in self.miners.values()), return_exceptions=True)
+        if self.session:
+            await self.session.close()
+
+    def add_account(self, name: str) -> Miner:
+        if name in self.miners:
+            return self.miners[name]
+        acc = Account.load(self.root, name)
+        m = Miner(self.root, acc, self.settings, self.manifest, self.session, self.notify,
+                  self.refresh_manifest)
+        self.miners[name] = m
+        m.start()
+        return m
+
+    # ---- notificações ----
+    async def notify(self, text: str) -> None:
+        s = self.settings
+        try:
+            if s.discord_webhook.startswith("https://"):
+                await self.session.post(s.discord_webhook, json={"content": text})
+            if s.ntfy_topic:
+                await self.session.post(f"https://ntfy.sh/{s.ntfy_topic}", data=text.encode("utf8"))
+        except aiohttp.ClientError as e:
+            log.warning("notificação falhou: %s", e)
+
+    # ---- autoatualização (dados, não código) ----
+    async def refresh_manifest(self) -> bool:
+        if not self.settings.auto_update_manifest:
+            return False
+        try:
+            changed = await self.manifest.refresh(self.session, self.settings.manifest_url)
+        except Exception as e:  # noqa: BLE001
+            log.warning("falha ao atualizar manifesto: %s", e)
+            return False
+        if changed:
+            log.info("manifesto atualizado para %s", self.manifest.updated)
+            for m in self.miners.values():          # mesmo objeto Manifest: já vale
+                m._wake.set()
+        return changed
+
+    async def check_release(self) -> None:
+        repo = self.settings.release_repo
+        if not self.settings.check_releases:
+            return
+        async with self.session.get(f"https://api.github.com/repos/{repo}/releases/latest",
+                                    headers={"Accept": "application/vnd.github+json"}) as r:
+            if r.status != 200:
+                return
+            j = await r.json()
+        tag = str(j.get("tag_name", ""))
+        if tag and _ver(tag) > _ver(__version__):
+            self.update_info.update(latest=tag.lstrip("v"), url=j.get("html_url"))
+
+    async def _update_loop(self) -> None:
+        while True:
+            try:
+                await self.refresh_manifest()
+                await self.check_release()
+            except Exception as e:  # noqa: BLE001
+                log.warning("update loop: %s", e)
+            await asyncio.sleep(6 * 3600)
+
+    # ---- web ----
+    @web.middleware
+    async def _auth(self, request: web.Request, handler):
+        pw = self.settings.password
+        if pw and request.path.startswith("/api/"):
+            given = request.headers.get("X-Password", "")
+            if not hmac.compare_digest(given.encode(), pw.encode()):
+                return web.json_response({"error": "unauthorized"}, status=401)
+        if request.method == "POST":  # anti-CSRF: só aceita requisições do mesmo origin
+            origin = request.headers.get("Origin")
+            if origin and origin.split("://", 1)[-1] != request.host:
+                return web.json_response({"error": "bad origin"}, status=403)
+        return await handler(request)
+
+    def make_web(self) -> web.Application:
+        app = web.Application(middlewares=[self._auth])
+        r = app.router
+        r.add_get("/", lambda req: web.FileResponse(STATIC / "index.html"))
+        r.add_get("/api/state", self.h_state)
+        r.add_post("/api/login", self.h_login)
+        r.add_post("/api/account", self.h_account)
+        r.add_post("/api/pause", self.h_pause)
+        r.add_get("/api/settings", self.h_get_settings)
+        r.add_post("/api/settings", self.h_set_settings)
+        r.add_post("/api/refresh", self.h_refresh)
+
+        async def on_start(_):
+            await self.start()
+
+        async def on_stop(_):
+            await self.stop()
+
+        app.on_startup.append(on_start)
+        app.on_cleanup.append(on_stop)
+        return app
+
+    def _miner(self, req_json: dict) -> Miner:
+        m = self.miners.get(str(req_json.get("account", "")))
+        if not m:
+            raise web.HTTPNotFound(text="conta inexistente")
+        return m
+
+    async def h_state(self, req):
+        return web.json_response({
+            "version": __version__, "manifest": self.manifest.updated, "update": self.update_info,
+            "accounts": [m.snapshot() for m in self.miners.values()],
+        })
+
+    async def h_login(self, req):
+        m = self._miner(await req.json())
+        m.begin_login()
+        return web.json_response({"ok": True})
+
+    async def h_account(self, req):
+        j = await req.json()
+        name = str(j.get("name", ""))
+        if not NAME_RE.match(name):
+            return web.json_response({"error": "nome inválido (letras, números, - e _)"}, status=400)
+        self.add_account(name).begin_login()
+        return web.json_response({"ok": True})
+
+    async def h_pause(self, req):
+        j = await req.json()
+        self._miner(j).pause(int(j.get("minutes", 0)))
+        return web.json_response({"ok": True})
+
+    async def h_get_settings(self, req):
+        d = self.settings.__dict__.copy()
+        d["password"] = "***" if d["password"] else ""
+        return web.json_response(d)
+
+    async def h_set_settings(self, req):
+        patch = await req.json()
+        if patch.get("password") == "***":
+            patch.pop("password")
+        self.settings.apply(patch)
+        self.settings.save(self.settings_path)
+        return web.json_response({"ok": True})
+
+    async def h_refresh(self, req):
+        changed = await self.refresh_manifest()
+        for m in self.miners.values():
+            m._last_camp = 0
+            m._wake.set()
+        return web.json_response({"manifest_changed": changed, "manifest": self.manifest.updated})
+
+
+def run_server(host: str | None, port: int | None, open_browser: bool = True) -> None:
+    app = App()
+    s = app.settings
+    host = host or s.host
+    port = port or s.port
+    if host not in ("127.0.0.1", "localhost", "::1") and not s.password:
+        raise SystemExit("Por segurança, defina uma senha em settings.json ('password') "
+                         "antes de expor o painel fora do localhost.")
+    if open_browser and host in ("127.0.0.1", "localhost"):
+        webbrowser.open(f"http://127.0.0.1:{port}", new=2)
+    web.run_app(app.make_web(), host=host, port=port, print=lambda *_: log.info(
+        "Painel: http://%s:%s", host, port))
