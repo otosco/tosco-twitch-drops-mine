@@ -5,13 +5,15 @@ Inspirado em [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMi
 [rangermix](https://github.com/rangermix/TwitchDropsMiner) e
 [better-drops-miner](https://github.com/hannesweisbach/better-drops-miner).
 
-## Instalar (3 jeitos)
+## Baixar e usar (Windows 10/11)
 
-| Jeito | Como |
-|---|---|
-| **Executável** (Windows/Linux/macOS) | Baixe em *Releases*, execute. O painel abre no navegador. |
-| **Docker** | `docker compose up -d` (veja `docker-compose.yml`) |
-| **Python 3.10+** | `pip install .` e depois `tosco-drops` |
+1. Vá em **[Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest)** e baixe **`ToscoDropsMine-windows.exe`**.
+2. Dê dois cliques. Uma janela preta aparece (deixe aberta enquanto minera) e o painel abre no navegador.
+3. Se o Windows mostrar "O Windows protegeu o computador" (o arquivo não é assinado digitalmente): **Mais informações → Executar assim mesmo**.
+
+Não precisa instalar Python nem nada. Para parar, feche a janela preta. Os dados ficam em `%APPDATA%\ToscoDropsMine`.
+
+Outras opções: **Linux/macOS** (arquivos na mesma página de Releases), **Docker** (`docker compose up -d`) ou **Python 3.10+** (`pip install .` e depois `tosco-drops`).
 
 ## Primeiro uso
 

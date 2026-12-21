@@ -1,6 +1,7 @@
 """Modelos e lógica pura de seleção (sem rede, fácil de testar)."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
@@ -58,6 +59,7 @@ class Campaign:
     channels: list[dict[str, str]] = field(default_factory=list)   # ACL: [{id, login}]
     acl: bool = False
     link: str = ""
+    box_url: str = ""
 
     def pending(self, now: datetime) -> list[Drop]:
         done = {d.id for d in self.drops if d.claimed}
@@ -72,9 +74,9 @@ class Campaign:
     def to_json(self, now: datetime) -> dict:
         total = sum(d.required for d in self.drops) or 1
         got = sum(min(d.current, d.required) if not d.claimed else d.required for d in self.drops)
-        box = f"https://static-cdn.jtvnw.net/ttv-boxart/{self.game_id}-285x380.jpg" if self.game_id else ""
+        box = re.sub(r"-\d+x\d+(\.\w+)$", r"-285x380\1", self.box_url) if self.box_url else ""
         return {"id": self.id, "name": self.name, "game": self.game, "linked": self.linked,
-                "box": box, "link": self.link, "percent": round(got / total * 100),
+                "box": box, "link": self.link, "acl": [c["login"] for c in self.channels], "percent": round(got / total * 100),
                 "end": self.end.isoformat() if self.end.year < 9999 else None,
                 "minutes_left": self.minutes_left(now), "drops": [d.to_json() for d in self.drops]}
 
@@ -88,7 +90,8 @@ def campaign_from_json(c: dict[str, Any], progress: dict[str, dict] | None = Non
         slug=game.get("slug", ""),
         start=parse_dt(c.get("startAt")), end=parse_dt(c.get("endAt")),
         linked=bool((c.get("self") or {}).get("isAccountConnected", True)),
-        link=c.get("accountLink") or "",
+        link=c.get("accountLinkURL") or c.get("accountLink") or "",
+        box_url=((c.get("game") or {}).get("boxArtURL") or c.get("imageURL") or ""),
     )
     allow = c.get("allow") or {}
     if allow.get("isEnabled", True) and allow.get("channels"):

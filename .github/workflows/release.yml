@@ -22,16 +22,17 @@ jobs:
       - name: Build
         shell: bash
         run: |
-          pyinstaller --onefile --name tosco-drops-${{ matrix.name }} \
-            --add-data "tosco_drops/static${PATHSEP:-:}tosco_drops/static" \
-            --add-data "tosco_drops/data${PATHSEP:-:}tosco_drops/data" \
-            run.py
+          pyinstaller --noconfirm --onefile --name ToscoDropsMine-${{ matrix.name }} \
+            --add-data "tosco_drops/static${PATHSEP}tosco_drops/static" \
+            --add-data "tosco_drops/data${PATHSEP}tosco_drops/data" \
+            --collect-submodules zendriver --collect-submodules aiohttp \
+            --hidden-import tosco_drops.app run.py
         env:
           PATHSEP: ${{ matrix.os == 'windows-latest' && ';' || ':' }}
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
-          path: dist/tosco-drops-${{ matrix.name }}${{ matrix.ext }}
+          path: dist/ToscoDropsMine-${{ matrix.name }}${{ matrix.ext }}
   publish:
     needs: binaries
     runs-on: ubuntu-latest

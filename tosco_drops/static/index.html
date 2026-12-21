@@ -4,188 +4,294 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tosco Drops Mine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239147ff'/%3E%3Cpath d='M16 5l8 9-8 13-8-13z' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b0b0e;--card:#17171d;--line:#2a2a33;--fg:#f2f2f5;--mut:#9a9aa8;--pri:#9147ff;--pri2:#772ce8;--ok:#2ecc71;--warn:#f5a623;--err:#ff5b5b}
+:root{--bg:#0a0a0d;--bg2:#101015;--card:#15151b;--card2:#1b1b23;--line:#262631;--fg:#f4f4f7;--mut:#9494a5;--pri:#9147ff;--pri2:#a970ff;--ok:#2ecc71;--warn:#f5a623;--err:#ff5b5b;--r:16px}
 *{box-sizing:border-box}html{color-scheme:dark}
-body{margin:0;background:radial-gradient(1100px 450px at 75% -10%,#2a1457 0,transparent 60%),var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-a{color:#bf94ff;text-decoration:none}a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:#0b0b0ed9;border-bottom:1px solid var(--line)}
-.top{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.logo{font-weight:800;font-size:16px}.logo b{color:#bf94ff}
-nav{display:flex;gap:2px;flex:1}nav button{background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:8px;cursor:pointer;font:600 13px inherit}
-nav button:hover{color:#fff}nav button.on{color:#fff;background:#9147ff33}
-.meta{color:var(--mut);font-size:12px}
-main{max-width:1100px;margin:0 auto;padding:20px 18px 70px}
-.tab{display:none}.tab.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-h2{font-size:15px;margin:0 0 4px}.hint{color:var(--mut);font-size:12.5px;margin:0 0 12px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1}
-.b{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:8px 15px;cursor:pointer;font:600 13px inherit}
-.b:hover{background:var(--pri2)}.b.sec{background:#2d2d38}.b.sec:hover{background:#3a3a48}.b.sm{padding:5px 10px;font-size:12px}
-input[type=text],input[type=number],select{background:#0e0e12;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit}
-input:focus,select:focus{outline:2px solid #9147ff88}
-.pill{padding:3px 11px;border-radius:99px;font:700 11px inherit;background:#34343f}
-.pill.mining{background:#2ecc7126;color:var(--ok)}.pill.login_required,.pill.needs_update,.pill.integrity{background:#ff5b5b26;color:var(--err)}
-.pill.paused,.pill.idle,.pill.no_channel,.pill.outside_hours,.pill.loading{background:#f5a62326;color:var(--warn)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:28px;line-height:1.1}.stat span{color:var(--mut);font-size:12px}
-.prog{height:8px;background:#0e0e12;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#772ce8,#bf94ff);transition:width .6s}
-.now{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#9147ff22,transparent);border:1px solid #9147ff55;border-radius:12px;padding:14px;margin-top:14px}
-.now img{width:84px;height:112px;border-radius:9px;object-fit:cover}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;min-height:100vh;
+ background-image:radial-gradient(900px 420px at 85% -8%,#2b1660 0,transparent 65%),radial-gradient(700px 380px at -5% 0,#16103a 0,transparent 60%)}
+a{color:var(--pri2);text-decoration:none}a:hover{text-decoration:underline}
+svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:#0a0a0dcc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1320px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:-.2px;white-space:nowrap}
+.brand .lg{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#9147ff,#5b21b6);display:grid;place-items:center;box-shadow:0 4px 16px #9147ff55}
+.brand .lg svg{width:18px;height:18px;fill:#fff}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav button{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--mut);padding:8px 13px;border-radius:10px;cursor:pointer;font:600 13px inherit;transition:.15s}
+nav button:hover{color:#fff;background:#ffffff0c}nav button.on{color:#fff;background:#9147ff2e;box-shadow:inset 0 -2px 0 var(--pri)}
+.user{display:flex;align-items:center;gap:10px}.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.user b{font-size:13px;line-height:1.1}.user small{display:block;color:var(--mut);font-size:11px}
+.conn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font:700 12px inherit}
+.conn::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.conn.ok{background:#2ecc7122;color:var(--ok)}.conn.bad{background:#ff5b5b22;color:var(--err)}.conn.mid{background:#f5a62322;color:var(--warn)}
+select,input[type=text],input[type=number],textarea{background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:inherit}
+select:focus,input:focus,textarea:focus{outline:2px solid #9147ff77;border-color:transparent}
+main{max-width:1320px;margin:0 auto;padding:22px 22px 80px}
+.tab{display:none}.tab.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(5px)}}
+/* cartões */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 8px 30px #0005}
+.card>h2,.ph{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.hint{color:var(--mut);font-size:12.5px;margin:-6px 0 14px}
 .sm{font-size:12px;color:var(--mut)}
-.empty{text-align:center;color:var(--mut);padding:30px 10px}.empty big{display:block;font-size:32px}
-.queue{display:grid;gap:8px;margin-top:6px}
-.q{display:flex;gap:12px;align-items:center;background:#0e0e12;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.q .n{font:800 15px inherit;color:#bf94ff;width:20px}.q img{width:34px;height:45px;border-radius:5px;object-fit:cover;background:#26262c}
-.seg{display:inline-flex;background:#0e0e12;border:1px solid var(--line);border-radius:10px;padding:3px}
-.seg button{background:none;border:0;color:var(--mut);padding:6px 13px;border-radius:8px;cursor:pointer;font:600 13px inherit}.seg button.on{background:var(--pri);color:#fff}
-.tools{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}.tools input[type=text]{width:230px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
-.gc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
-.gc:hover{transform:translateY(-3px);border-color:#9147ff88}
-.art{aspect-ratio:3/4;background:linear-gradient(160deg,#2a2a35,#17171d);position:relative;display:flex;align-items:center;justify-content:center;font:800 40px inherit;color:#ffffff22}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;bottom:8px;left:8px;background:#000c;border-radius:99px;padding:3px 9px;font:700 11px inherit}.badge.ok{color:var(--ok)}.badge.no{color:var(--warn)}
-.star{position:absolute;top:7px;right:7px;background:#000b;border:0;color:#fff;border-radius:99px;width:32px;height:32px;cursor:pointer;font-size:16px}.star.on{color:#ffd54a}
-.info{padding:10px 12px 12px}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.drops{display:grid;gap:6px;margin-top:8px}.drop{display:flex;gap:8px;align-items:center;background:#0e0e12;border-radius:8px;padding:6px}
-.drop img{width:32px;height:32px;border-radius:6px;object-fit:cover}.drop.done{opacity:.45}.drop .prog{height:5px;margin:4px 0 2px}
-details summary{cursor:pointer;color:#bf94ff;font-size:12px;margin-top:6px}
-.plist{display:grid;gap:6px;margin:8px 0}.pi{display:flex;gap:8px;align-items:center;background:#0e0e12;border:1px solid var(--line);border-radius:9px;padding:6px 10px}
-.pi span.n{color:#bf94ff;font-weight:800;width:22px}.pi .x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:2px 6px}.pi .x:hover{color:#fff}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.opt:first-of-type{border-top:0}
-.opt input{margin-top:4px;transform:scale(1.2)}.opt b{display:block}
-textarea{background:#0e0e12;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;width:100%;min-height:70px}
-label.l{display:block;color:var(--mut);margin:12px 0 4px;font-size:12px;font-weight:600}
-pre{margin:0;max-height:520px;overflow:auto;font:12px/1.65 ui-monospace,Consolas,monospace;color:var(--mut)}.e{color:var(--err)}.w{color:var(--warn)}
-#banner{display:none;background:var(--pri);padding:9px;text-align:center;font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}.now{flex-direction:column;align-items:flex-start}}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#2ecc71;color:#000;padding:9px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1}
+.b{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font:700 13px inherit;transition:.15s}
+.b:hover{background:var(--pri2)}.b.sec{background:#26262f}.b.sec:hover{background:#31313c}.b.xs{padding:5px 10px;font-size:12px}
+/* início */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px}@media(max-width:1000px){.dash{grid-template-columns:1fr}}
+.dash>*,.stack>*,.card{min-width:0}
+.stack{display:grid;gap:18px;align-content:start}
+.hero{position:relative;border-radius:14px;overflow:hidden;min-height:250px;display:grid;grid-template-columns:auto 1fr;gap:24px;padding:24px;align-items:end;isolation:isolate}
+.hero .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) saturate(1.5) brightness(.55);z-index:-2;transform:scale(1.2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15151bee 0,#15151b44 55%,transparent);z-index:-1}
+.hero .art{width:150px;height:200px;border-radius:12px;object-fit:cover;box-shadow:0 14px 40px #000a;background:#2a2a35}
+.hero h3{margin:2px 0 4px;font-size:28px;line-height:1.15;letter-spacing:-.5px}
+.live{display:inline-flex;align-items:center;gap:7px;background:#ff5b5b26;color:#ff7b7b;padding:3px 11px;border-radius:99px;font:800 11px inherit;letter-spacing:.06em}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5b5b;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.3}}
+.pbar{height:22px;background:#0a0a0dcc;border-radius:99px;overflow:hidden;position:relative;margin:14px 0 8px;border:1px solid #ffffff12}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#6d28d9,#9147ff 50%,#2ecc71);border-radius:99px;transition:width .8s}
+.pbar b{position:absolute;right:12px;top:0;line-height:20px;font-size:12px;text-shadow:0 1px 3px #000}
+.facts{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}.facts span{color:var(--mut)}.facts b{color:var(--fg)}
+.watch{display:grid;grid-template-columns:260px 1fr;gap:16px;margin-top:16px;background:var(--card2);border-radius:12px;padding:12px}@media(max-width:700px){.watch{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+.thumb{aspect-ratio:16/9;border-radius:9px;background:#0a0a0d center/cover;position:relative;overflow:hidden}
+.thumb .live{position:absolute;top:8px;left:8px;background:#000a}
+.state{text-align:center;padding:44px 20px}.state .em{font-size:42px;display:block;margin-bottom:6px}.state h3{margin:6px 0;font-size:20px}
+.queue{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.qc{flex:0 0 250px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-snap-align:start}
+.qh{height:84px;position:relative;background:#2a2a35 center/cover;display:flex;align-items:flex-end;padding:10px 12px}
+.qh::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1b1b23,#1b1b2366 70%,#1b1b2300)}
+.qh .rank{position:absolute;top:8px;left:8px;background:#000b;border-radius:8px;padding:2px 8px;font:800 12px inherit;z-index:1}
+.qh b{position:relative;z-index:1;font-size:15px;line-height:1.2;text-shadow:0 1px 4px #000}
+.qb{padding:10px 12px 14px}
+.mini{display:flex;gap:10px;align-items:center;background:var(--bg2);border-radius:10px;padding:8px;margin-top:8px}
+.mini img,.mini .ph2{width:38px;height:38px;border-radius:8px;object-fit:cover;background:#2a2a35;flex:none}
+.bar{height:6px;background:#0a0a0d;border-radius:9px;overflow:hidden;margin:4px 0 3px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#772ce8,#bf94ff);border-radius:9px}
+/* canais */
+.ch{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:1px solid transparent}
+.ch.cur{background:#9147ff1f;border-color:#9147ff66}.ch+.ch{margin-top:4px}
+.ch .grow{min-width:0}.ch b{display:flex;gap:7px;align-items:center;min-width:0}.ch b>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch .tag{flex:none}.ch .view{flex:none}.ch .sm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{background:#2ecc71;color:#04210f;font:800 10px inherit;padding:2px 7px;border-radius:5px;letter-spacing:.04em}
+.view{color:var(--mut);font-size:12px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.out{background:#08080b;border-radius:12px;padding:12px;height:300px;overflow:auto;font:12px/1.65 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#b7b7c6}
+.out .e{color:var(--err)}.out .w{color:var(--warn)}.out .t{color:#5d5d70}
+/* grade de jogos */
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{background:none;border:0;color:var(--mut);padding:7px 14px;border-radius:9px;cursor:pointer;font:700 13px inherit}.seg button.on{background:var(--pri);color:#fff}
+.tools{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}.tools input{width:240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:16px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.gc:hover{transform:translateY(-4px);border-color:#9147ff88;box-shadow:0 14px 36px #9147ff22}
+.gart{aspect-ratio:3/4;position:relative;background:linear-gradient(160deg,#2c2c3a,#17171d);display:grid;place-items:center;font:800 54px inherit;color:#ffffff1f}
+.gart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:9px;bottom:9px;background:#000c;border-radius:99px;padding:4px 10px;font:700 11px inherit;backdrop-filter:blur(4px)}.badge.ok{color:var(--ok)}.badge.no{color:var(--warn)}
+.star{position:absolute;top:9px;right:9px;background:#000b;border:0;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:17px;transition:.15s}.star:hover{background:var(--pri);transform:scale(1.1)}.star.on{color:#ffd54a}
+.ginfo{padding:12px 13px 14px}.ginfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details summary{cursor:pointer;color:var(--pri2);font-size:12px;margin-top:8px;font-weight:600}
+.drops{display:grid;gap:6px;margin-top:8px}
+.dr{display:flex;gap:9px;align-items:center;background:var(--bg2);border-radius:9px;padding:7px}.dr img{width:34px;height:34px;border-radius:7px;object-fit:cover}.dr.done{opacity:.5}
+/* inventário */
+.inv{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}@media(max-width:700px){.inv{grid-template-columns:1fr}}
+.inv .art{width:150px;aspect-ratio:3/4;border-radius:10px;object-fit:cover;background:#2a2a35}
+.inv h3{margin:0 0 4px;font-size:18px}.inv .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-bottom:12px}.inv .meta b{color:var(--fg)}
+.tiles{display:flex;gap:10px;flex-wrap:wrap}
+.tile{width:138px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tile img,.tile .ph2{width:70px;height:70px;border-radius:10px;object-fit:cover;margin:0 auto 6px;background:#2a2a35;display:block}
+.tile b{font-size:12px;display:block;line-height:1.25;min-height:30px}.tile.done{border-color:#2ecc7155}.tile .ok{color:var(--ok);font-weight:700;font-size:12px}
+/* histórico */
+.hrow{display:flex;gap:14px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}.hrow:first-child{border-top:0}
+.hrow img,.hrow .ph2{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#2a2a35;flex:none}
+/* ajustes */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.pi{display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:8px 12px;margin-bottom:7px}
+.pi .n{color:var(--pri2);font-weight:800;width:22px}.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:3px 8px;border-radius:7px}.x:hover{color:#fff;background:#ffffff14}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}.opt:first-of-type{border-top:0}
+.opt input{margin-top:5px;transform:scale(1.25);accent-color:var(--pri)}.opt b{display:block}
+textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margin:14px 0 5px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;display:flex;gap:14px;align-items:center}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#9147ff26;color:var(--pri2)}.stat .ic svg{width:21px;height:21px}
+.stat b{display:block;font-size:26px;line-height:1.05}.stat span{color:var(--mut);font-size:12px}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}.empty .em{font-size:38px;display:block}
+#banner{display:none;background:linear-gradient(90deg,#6d28d9,#9147ff);padding:9px;text-align:center;font-weight:700}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#04210f;padding:10px 20px;border-radius:99px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;z-index:50}.toast.show{opacity:1;transform:translateX(-50%)}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2e2e3a;border-radius:9px}
 </style></head>
 <body>
 <div id="banner"></div>
-<header><div class="top"><div class="logo"><b>Tosco</b> Drops Mine</div>
-<nav id="nav"><button data-t="home" class="on">Início</button><button data-t="camps">Jogos</button><button data-t="cfg">Ajustes</button><button data-t="log">Log</button></nav>
-<span class="meta" id="ver"></span></div></header>
+<header><div class="top">
+ <div class="brand"><div class="lg"><svg viewBox="0 0 32 32"><path d="M16 4l9 10-9 14-9-14z"/></svg></div>Tosco Drops Mine</div>
+ <nav id="nav"></nav>
+ <div class="user" id="user"></div>
+</div></header>
 <main>
-<section class="tab on" id="t-home"><div id="home"></div></section>
-
-<section class="tab" id="t-camps">
- <div class="tools">
-  <div class="seg" id="seg"><button data-f="ready" class="on">✅ Posso minerar</button><button data-f="link">🔗 Precisa vincular</button><button data-f="all">Todos</button></div>
-  <input type="text" id="q" placeholder="Buscar jogo…" oninput="renderCamps()">
-  <select id="sort" onchange="renderCamps()"><option value="end">Termina primeiro</option><option value="az">A–Z</option><option value="min">Menos tempo</option></select>
- </div>
- <p class="hint" id="campHint"></p>
- <div id="camps"></div>
-</section>
-
-<section class="tab" id="t-cfg">
- <div class="card"><h2>⭐ Ordem de prioridade</h2>
-  <p class="hint">O bot minera de cima para baixo. Dica: na aba <b>Jogos</b>, clique na ★ de um jogo para adicioná-lo aqui.</p>
-  <div class="plist" id="plist"></div>
-  <div class="row"><input type="text" id="padd" list="gamelist" placeholder="Adicionar jogo…" style="width:260px"><datalist id="gamelist"></datalist><button class="b sm" onclick="addPrio()">Adicionar</button></div>
- </div>
- <div class="card"><h2>Como minerar</h2>
-  <label class="opt"><input type="checkbox" id="mine_others" onchange="saveSoon()"><div><b>Minerar outros jogos quando os prioritários acabarem</b><span class="sm">Desligado = só os jogos da lista acima.</span></div></label>
-  <label class="opt"><input type="checkbox" id="only_favorites" onchange="saveSoon()"><div><b>Assistir só meus canais favoritos</b><span class="sm">Útil se você tem streamers preferidos (configure em Avançado).</span></div></label>
-  <label class="opt"><input type="checkbox" id="auto_update_manifest" onchange="saveSoon()"><div><b>Corrigir sozinho quando a Twitch mudar</b><span class="sm">Baixa os hashes novos do GitHub (só dados, sem executar código).</span></div></label>
-  <div class="row" style="margin-top:10px"><span class="sm">Escolher a próxima campanha:</span>
-   <select id="mode" onchange="saveSoon()"><option value="ending_soonest">a que termina primeiro</option><option value="low_availability">a que falta menos tempo</option></select></div>
- </div>
- <details class="card"><summary style="font-size:15px;font-weight:700;color:var(--fg);margin:0">Avançado</summary>
-  <div class="two"><div><label class="l">🚫 Jogos que NUNCA devo minerar (um por linha)</label><textarea id="exclude" onchange="saveSoon()"></textarea></div>
-  <div><label class="l">💜 Canais favoritos (um por linha)</label><textarea id="favorite_channels" onchange="saveSoon()"></textarea></div>
-  <div><label class="l">⛔ Canais bloqueados (um por linha)</label><textarea id="blocked_channels" onchange="saveSoon()"></textarea></div>
-  <div><label class="l">⏰ Só minerar entre (hora inicial / final · -1 = o dia todo)</label><div class="row"><input type="number" id="hours_start" min="-1" max="23" style="width:90px" onchange="saveSoon()"><span>até</span><input type="number" id="hours_end" min="-1" max="23" style="width:90px" onchange="saveSoon()"></div></div>
-  <div><label class="l">Discord webhook</label><input type="text" id="discord_webhook" style="width:100%" onchange="saveSoon()"></div>
-  <div><label class="l">ntfy (tópico)</label><input type="text" id="ntfy_topic" style="width:100%" onchange="saveSoon()"></div></div>
- </details>
-</section>
-
-<section class="tab" id="t-log"><div class="card"><pre id="log"></pre></div></section>
+ <section class="tab on" id="t-home"></section>
+ <section class="tab" id="t-inv"></section>
+ <section class="tab" id="t-camps">
+  <div class="tools">
+   <div class="seg" id="seg"><button data-f="ready" class="on"></button><button data-f="link"></button><button data-f="all"></button></div>
+   <input type="text" id="q" placeholder="Buscar jogo…" oninput="renderCamps()">
+   <select id="sort" onchange="renderCamps()"><option value="end">Termina primeiro</option><option value="az">A–Z</option><option value="min">Menos tempo</option></select>
+  </div>
+  <p class="hint" id="campHint"></p><div id="camps"></div>
+ </section>
+ <section class="tab" id="t-hist"></section>
+ <section class="tab" id="t-cfg">
+  <div class="two">
+   <div class="card"><h2>⭐ Ordem de prioridade</h2><p class="hint">O bot minera de cima para baixo. Atalho: clique na ★ de um jogo na aba <b>Jogos</b>.</p>
+    <div id="plist"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><input type="text" id="padd" list="gamelist" placeholder="Adicionar jogo…" style="flex:1"><datalist id="gamelist"></datalist><button class="b" onclick="addPrio()">Adicionar</button></div></div>
+   <div class="card"><h2>Como minerar</h2>
+    <label class="opt"><input type="checkbox" id="mine_others" onchange="saveSoon()"><div><b>Minerar outros jogos quando os prioritários acabarem</b><span class="sm">Desligado = só os da lista ao lado.</span></div></label>
+    <label class="opt"><input type="checkbox" id="only_favorites" onchange="saveSoon()"><div><b>Assistir só meus canais favoritos</b><span class="sm">Configure em Avançado.</span></div></label>
+    <label class="opt"><input type="checkbox" id="auto_update_manifest" onchange="saveSoon()"><div><b>Corrigir sozinho quando a Twitch mudar</b><span class="sm">Baixa hashes novos do GitHub (apenas dados).</span></div></label>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="sm">Próxima campanha:</span><select id="mode" onchange="saveSoon()"><option value="ending_soonest">a que termina primeiro</option><option value="low_availability">a que falta menos tempo</option></select></div></div>
+  </div>
+  <details class="card" style="margin-top:18px"><summary style="font-size:15px;font-weight:700;color:var(--fg);margin:0">Avançado</summary>
+   <div class="two"><div><label class="l">🚫 Jogos que NUNCA devo minerar (um por linha)</label><textarea id="exclude" onchange="saveSoon()"></textarea></div>
+   <div><label class="l">💜 Canais favoritos</label><textarea id="favorite_channels" onchange="saveSoon()"></textarea></div>
+   <div><label class="l">⛔ Canais bloqueados</label><textarea id="blocked_channels" onchange="saveSoon()"></textarea></div>
+   <div><label class="l">⏰ Só minerar entre (hora inicial → final · -1 = o dia todo)</label><div style="display:flex;gap:8px;align-items:center"><input type="number" id="hours_start" min="-1" max="23" style="width:90px" onchange="saveSoon()"> → <input type="number" id="hours_end" min="-1" max="23" style="width:90px" onchange="saveSoon()"></div></div>
+   <div><label class="l">Discord webhook</label><input type="text" id="discord_webhook" style="width:100%" onchange="saveSoon()"></div>
+   <div><label class="l">ntfy (tópico)</label><input type="text" id="ntfy_topic" style="width:100%" onchange="saveSoon()"></div></div></details>
+ </section>
 </main>
 <div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);let PW=sessionStorage.pw||"",S=null,CFG=null,FILTER="ready",timer=null;
+const $=id=>document.getElementById(id);let PW=sessionStorage.pw||"",S=null,CFG=null,FILTER="ready",INVF="going",timer=null,CUR=0;
+const IC={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',inv:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',games:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cfg:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 1 1 0 5"/>',link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',ok:'<path d="M20 6L9 17l-5-5"/>'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const TABS=[["home","home","Início"],["inv","inv","Inventário"],["camps","games","Jogos"],["hist","hist","Histórico"],["cfg","cfg","Ajustes"]];
+$("nav").innerHTML=TABS.map(([k,i,l],n)=>`<button data-t="${k}" class="${n?"":"on"}">${ico(i)}${l}</button>`).join("");
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+function go(t){document.querySelectorAll("#nav button,.tab").forEach(x=>x.classList.remove("on"));document.querySelector(`#nav [data-t=${t}]`).classList.add("on");$("t-"+t).classList.add("on");CUR=t;paint()}
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderCamps()});
+
 async function api(p,body){const o={headers:{"X-Password":PW,"Content-Type":"application/json"}};
  if(body!==undefined){o.method="POST";o.body=JSON.stringify(body)}
  const r=await fetch(p,o);if(r.status==401){PW=prompt("Senha do painel:")||"";sessionStorage.pw=PW;return api(p,body)}return r.json()}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jq=s=>esc(JSON.stringify(s));
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000)};
-const ST={mining:"⛏ MINERANDO",login_required:"PRECISA LOGAR",paused:"PAUSADO",idle:"SEM NADA PARA MINERAR",loading:"CARREGANDO",starting:"INICIANDO",no_channel:"SEM CANAL AO VIVO",outside_hours:"FORA DO HORÁRIO",needs_update:"ATUALIZAR HASHES",integrity:"BLOQUEIO ANTI-BOT"};
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button,.tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("t-"+b.dataset.t).classList.add("on");if(b.dataset.t=="camps")renderCamps()});
-document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x==b));renderCamps()});
-
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const avatar=(n,sz=34)=>`<div class="av" style="width:${sz}px;height:${sz}px;background:linear-gradient(135deg,hsl(${hue(n)} 60% 50%),hsl(${(hue(n)+40)%360} 60% 38%))">${esc((n||"?")[0].toUpperCase())}</div>`;
+const fmtMin=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?`${h}h ${String(m%60).padStart(2,"0")}min`:`${m} min`};
+const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"K":n;
+const fmtD=iso=>iso?new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+const pct=d=>d.required?Math.min(100,d.current/d.required*100):0;
 const prio=()=>(CFG?.priority||[]);const isPrio=g=>prio().some(x=>x.toLowerCase()==g.toLowerCase());
-function dropHtml(d){const p=d.required?Math.min(100,d.current/d.required*100):0;
- return `<div class="drop ${d.claimed?"done":""}">${d.image?`<img loading="lazy" src="${esc(d.image)}">`:""}<div class="grow"><div style="font-weight:600;font-size:13px">${esc(d.benefit||d.name)}</div><div class="prog"><i style="width:${p}%"></i></div><span class="sm">${d.current}/${d.required} min${d.claimed?" · ✔ resgatado":""}</span></div></div>`}
+const thumb=l=>`https://static-cdn.jtvnw.net/previews-ttv/live_user_${encodeURIComponent(l.toLowerCase())}-440x248.jpg`;
+const STATUS={mining:["ok","Minerando"],login_required:["bad","Desconectado"],paused:["mid","Pausado"],idle:["mid","Aguardando"],loading:["mid","Carregando"],starting:["mid","Iniciando"],no_channel:["mid","Sem canal"],outside_hours:["mid","Fora do horário"],needs_update:["bad","Atualizar hashes"],integrity:["bad","Anti-bot"]};
 
-function groups(){ // um cartão por JOGO (junta campanhas repetidas)
- const m=new Map();S.accounts.forEach(a=>a.campaigns.forEach(c=>{let g=m.get(c.game);
-  if(!g){g=m.set(c.game,{game:c.game,box:c.box,camps:[],drops:[],linked:false,link:"",minutes:0,end:null,done:0,total:0}).get(c.game)}
-  if(g.camps.some(x=>x.id==c.id))return;g.camps.push(c);g.drops.push(...c.drops.map(d=>({...d,_c:c.name})));
-  if(c.linked){g.linked=true;g.minutes+=c.minutes_left}else if(!g.link)g.link=c.link||"";
-  if(c.end&&(!g.end||c.end<g.end))g.end=c.end;g.total+=c.drops.length;g.done+=c.drops.filter(d=>d.claimed).length}));
- return [...m.values()]}
+function groups(){const m=new Map();S.accounts.forEach(a=>a.campaigns.forEach(c=>{let g=m.get(c.game);
+ if(!g)g=m.set(c.game,{game:c.game,box:c.box,camps:[],drops:[],linked:false,link:"",minutes:0,end:null,done:0}).get(c.game);
+ if(g.camps.some(x=>x.id==c.id))return;g.camps.push(c);g.drops.push(...c.drops);
+ if(c.linked){g.linked=true;g.minutes+=c.minutes_left}else if(!g.link)g.link=c.link||"";
+ if(c.end&&(!g.end||c.end<g.end))g.end=c.end;g.done+=c.drops.filter(d=>d.claimed).length}));return[...m.values()]}
 
-function loginHtml(a){const li=a.login_info;
- if(!li)return `<div class="empty"><big>🔐</big>Entre na sua conta da Twitch para começar.<br><br><button class="b" onclick="login('${esc(a.name)}')">Entrar na Twitch</button></div>`;
- const man=`<ol class="sm"><li>Abra <a target="_blank" rel="noopener" href="${esc(li.url)}">a página de login da Twitch</a> e entre.</li><li>Depois, copie o <b>endereço completo</b> da barra (tem <code>#access_token=…</code>) e cole abaixo.</li></ol><div class="row"><input type="text" id="tk-${esc(a.name)}" placeholder="https://www.twitch.tv/#access_token=…" style="flex:1"><button class="b" onclick="sendToken('${esc(a.name)}')">Enviar</button></div>`;
- return li.mode=="browser"?`<div class="now"><div><b>Uma janela do navegador foi aberta.</b><div class="sm">Entre na Twitch nela (senha + 2FA). Ela fecha sozinha ao terminar.</div><details><summary>A janela não abriu? Entrar manualmente</summary>${man}</details></div></div>`:`<div class="now"><div><b>Login manual</b>${man}</div></div>`}
+/* ---------- topo ---------- */
+function paintTop(){const a=S.accounts[0];if(!a)return;const[st,lab]=STATUS[a.status]||["mid",a.status];
+ $("user").innerHTML=(a.login?`${avatar(a.login)}<div><b>${esc(a.login)}</b><small>${S.accounts.length>1?S.accounts.length+" contas":"conta principal"}</small></div>`:"")+
+ `<span class="conn ${st}">${lab}</span>`+(a.status!="login_required"?`<select onchange="pauseSel(this)" title="Pausar"><option value="">⏸ Pausar…</option>${a.paused?'<option value="0">▶ Retomar</option>':""}<option value="30">30 min</option><option value="60">1 hora</option><option value="180">3 horas</option><option value="480">8 horas</option></select>`:"");
+ if(S.update.latest){$("banner").style.display="block";$("banner").innerHTML=`Nova versão ${esc(S.update.latest)} disponível — <a style="color:#fff;text-decoration:underline" target="_blank" href="${esc(S.update.url)}">baixar</a>`}
+ $("gamelist").innerHTML=groups().map(g=>`<option value="${esc(g.game)}">`).join("")}
+const pauseSel=s=>{if(s.value!=="")pause(S.accounts[0].name,+s.value);s.value=""};
 
-function renderHome(){if(!S)return;const gs=groups();
- const ready=gs.filter(g=>g.linked).length,need=gs.filter(g=>!g.linked).length,claimed=gs.reduce((n,g)=>n+g.done,0);
- $("home").innerHTML=`<div class="stats"><div class="stat"><b>${ready}</b><span>jogos que posso minerar</span></div><div class="stat"><b>${need}</b><span>precisam vincular conta</span></div><div class="stat"><b>${claimed}</b><span>drops resgatados</span></div></div>`+
- S.accounts.map(a=>{const c=a.current||{},cp=gs.find(g=>g.game==c.game);
-  return `<div class="card"><div class="row"><b style="font-size:16px">${esc(a.name)}</b><span class="sm">${a.login?"@"+esc(a.login):""}</span><span class="pill ${a.status}">${ST[a.status]||a.status}</span><span class="grow"></span>
-   ${a.status!="login_required"?(a.paused?`<button class="b sec sm" onclick="pause('${esc(a.name)}',0)">▶ Retomar</button>`:`<button class="b sec sm" onclick="pause('${esc(a.name)}',60)">⏸ Pausar 1h</button>`):""}</div>
-   ${a.status=="login_required"?loginHtml(a):""}
-   ${c.channel?`<div class="now">${cp&&cp.box?`<img src="${esc(cp.box)}">`:""}<div class="grow"><div class="sm">MINERANDO AGORA</div><div style="font-size:20px;font-weight:800">${esc(c.game)}</div><div class="sm">assistindo <a target="_blank" rel="noopener" href="https://twitch.tv/${esc(c.channel)}">${esc(c.channel)}</a> (sem baixar vídeo)</div><div style="margin-top:8px">${dropHtml(c.drop)}</div></div></div>`:""}
-   ${a.status=="loading"?`<div class="empty"><big>⏳</big>Carregando campanhas da Twitch…</div>`:""}
-   ${a.status=="idle"?`<div class="empty"><big>😴</big>Nada para minerar agora. Vincule suas contas de jogo na aba <b>Jogos → Precisa vincular</b>.</div>`:""}
-   ${a.queue&&a.queue.length?`<h2 style="margin-top:18px">Fila de mineração</h2><p class="hint">Nesta ordem. Mude a ordem em <b>Ajustes</b> ou com a ★ na aba Jogos.</p><div class="queue">${a.queue.map((q,i)=>`<div class="q"><span class="n">${i+1}</span>${q.box?`<img loading="lazy" src="${esc(q.box)}">`:""}<div class="grow"><b>${esc(q.game)}</b><div class="sm">${esc(q.name)}</div></div><span class="sm">${q.minutes_left} min</span></div>`).join("")}</div>`:""}
-  </div>`}).join("")+`<button class="b sec" onclick="addAcc()">+ Adicionar outra conta</button>`;
- $("log").innerHTML=S.accounts.flatMap(a=>a.logs.map(l=>({...l,n:a.name}))).sort((x,y)=>x.t<y.t?-1:1).map(l=>`<div class="${l.level=="error"?"e":l.level=="warn"?"w":""}">${l.t} ${esc(l.msg)}</div>`).join("");
- $("ver").textContent=`v${S.version}`;
- if(S.update.latest){$("banner").style.display="block";$("banner").innerHTML=`Nova versão ${esc(S.update.latest)} — <a style="color:#fff" target="_blank" href="${esc(S.update.url)}">baixar</a>`}
- $("gamelist").innerHTML=gs.map(g=>`<option value="${esc(g.game)}">`).join("")}
+/* ---------- início ---------- */
+function loginBlock(a){const li=a.login_info;
+ if(!li)return `<div class="state"><span class="em">🔐</span><h3>Conecte sua conta da Twitch</h3><p class="sm">Uma janela do navegador abre para você entrar com segurança. O app nunca vê sua senha.</p><br><button class="b" onclick="login('${esc(a.name)}')">Entrar na Twitch</button></div>`;
+ const man=`<ol class="sm" style="text-align:left;max-width:520px;margin:12px auto"><li>Abra <a target="_blank" rel="noopener" href="${esc(li.url)}">a página de login da Twitch</a> e entre.</li><li>Copie o <b>endereço completo</b> da barra (tem <code>#access_token=…</code>) e cole abaixo.</li></ol><div style="display:flex;gap:8px;max-width:520px;margin:auto"><input type="text" id="tk-${esc(a.name)}" placeholder="https://www.twitch.tv/#access_token=…" style="flex:1"><button class="b" onclick="sendToken('${esc(a.name)}')">Enviar</button></div>`;
+ return li.mode=="browser"?`<div class="state"><span class="em">🪟</span><h3>Uma janela do navegador foi aberta</h3><p class="sm">Entre na Twitch nela (senha + 2FA). Ela fecha sozinha quando terminar.</p><details><summary>A janela não abriu? Entrar manualmente</summary>${man}</details></div>`:`<div class="state"><h3>Login manual</h3>${man}</div>`}
 
+function hero(a){const c=a.current||{};
+ if(a.status=="login_required")return loginBlock(a);
+ if(a.status=="loading")return `<div class="state"><span class="em">⏳</span><h3>Carregando campanhas…</h3><p class="sm">Buscando os detalhes de cada campanha na Twitch. Leva cerca de 30 segundos.</p></div>`;
+ if(a.status=="paused")return `<div class="state"><span class="em">⏸</span><h3>Mineração pausada</h3><br><button class="b" onclick="pause('${esc(a.name)}',0)">▶ Retomar</button></div>`;
+ if(!c.channel)return `<div class="state"><span class="em">😴</span><h3>${a.status=="no_channel"?"Nenhum canal ao vivo com drops agora":"Nada para minerar agora"}</h3><p class="sm">Vincule suas contas de jogo em <a href="#" onclick="go('camps');FILTER='link';renderCamps();return false">Jogos → Precisa vincular</a>.</p></div>`;
+ const d=c.drop,left=d.required-d.current,g=groups().find(x=>x.game==c.game);
+ return `<div class="hero"><div class="bg" style="background-image:url('${esc(g?.box||"")}')"></div>
+  ${g?.box?`<img class="art" src="${esc(g.box)}" onerror="this.style.visibility='hidden'">`:`<div class="art"></div>`}
+  <div><span class="live">MINERANDO</span><h3>${esc(d.benefit||d.name)}</h3><div class="sm" style="color:#cfcfdc">${esc(c.campaign)} · <b>${esc(c.game)}</b></div>
+   <div class="pbar"><i style="width:${pct(d)}%"></i><b>${pct(d).toFixed(0)}%</b></div>
+   <div class="facts"><span>Tempo restante: <b>${fmtMin(left)}</b></span><span><b>${d.current}</b> / ${d.required} minutos</span></div></div></div>
+  <div class="watch"><div class="thumb" style="background-image:url('${thumb(c.channel)}')"><span class="live">AO VIVO</span></div>
+   <div style="min-width:0"><div class="ph" style="margin-bottom:4px">Assistindo agora</div><div style="font-size:18px;font-weight:800">${esc(c.channel)}</div>
+   <div class="sm" style="margin:3px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title||"")}</div>
+   <div class="view">${ico("eye")} ${fmtN(c.viewers||0)} espectadores</div>
+   <div class="sm" style="margin-top:10px">Sem baixar vídeo: o bot só avisa a Twitch que você está assistindo.</div>
+   <a class="b sec xs" style="display:inline-block;margin-top:10px;text-decoration:none;color:#fff" target="_blank" rel="noopener" href="https://twitch.tv/${esc(c.channel)}">Abrir canal ↗</a></div></div>`}
+
+function queue(a){if(!a.queue||!a.queue.length)return "";
+ return `<div class="card"><h2>Fila de mineração</h2><p class="hint">Nesta ordem. Mude com a ★ na aba Jogos ou em Ajustes.</p><div class="queue">${a.queue.map((q,i)=>`<div class="qc"><div class="qh" style="background-image:url('${esc(q.box)}')"><span class="rank">#${i+1}</span><b>${esc(q.game)}</b></div>
+ <div class="qb"><div class="sm">${esc(q.name)}</div>${q.drop?`<div class="mini">${q.drop.image?`<img loading="lazy" src="${esc(q.drop.image)}">`:'<div class="ph2"></div>'}<div class="grow" style="min-width:0"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.drop.benefit||q.drop.name)}</div><div class="bar"><i style="width:${pct(q.drop)}%"></i></div><span class="sm">${q.drop.current}/${q.drop.required} min</span></div></div>`:""}
+ <div class="sm" style="margin-top:8px">⏱ ${fmtMin(q.minutes_left)} no total</div></div></div>`).join("")}</div></div>`}
+
+function side(a){const c=a.current||{};
+ const chs=(a.channels||[]).map(h=>`<div class="ch ${h.login==c.channel?"cur":""}">${avatar(h.login,40)}<div class="grow"><b><span>${esc(h.login)}</span><span class="tag">DROPS</span></b><div class="sm">${esc(h.game)} · ${esc(h.title)}</div></div><div class="view">${ico("eye")}${fmtN(h.viewers)}</div></div>`).join("");
+ const logs=a.logs.map(l=>`<div class="${l.level=="error"?"e":l.level=="warn"?"w":""}"><span class="t">${l.t}</span> ${esc(l.msg)}</div>`).join("");
+ return `<div class="card"><h2>Canais</h2>${chs||`<div class="sm" style="padding:10px 0">Nenhum canal sendo acompanhado agora.</div>`}</div>
+  <div class="card"><h2>Saída</h2><div class="out" id="out">${logs}</div></div>`}
+
+function paintHome(){const gs=groups(),a=S.accounts[0],claimed=gs.reduce((n,g)=>n+g.done,0),hist=S.accounts.reduce((n,x)=>n+x.history.length,0);
+ const stat=(ic,n,l)=>`<div class="stat"><div class="ic">${ico(ic)}</div><div><b>${n}</b><span>${l}</span></div></div>`;
+ const keep=$("out"),atBottom=!keep||keep.scrollTop+keep.clientHeight>=keep.scrollHeight-30;
+ $("t-home").innerHTML=`<div class="stats">${stat("ok",gs.filter(g=>g.linked).length,"jogos que posso minerar")}${stat("link",gs.filter(g=>!g.linked).length,"precisam vincular conta")}${stat("gift",hist||claimed,"drops resgatados")}${stat("games",gs.reduce((n,g)=>n+g.drops.length,0),"drops disponíveis")}</div>
+  <div class="dash"><div class="stack"><div class="card"><h2>Progresso da campanha</h2>${hero(a)}</div>${queue(a)}${S.accounts.length>1?"":""}</div><div class="stack">${side(a)}</div></div>
+  <div style="margin-top:18px"><button class="b sec" onclick="addAcc()">+ Adicionar outra conta</button></div>`;
+ const o=$("out");if(o&&atBottom)o.scrollTop=o.scrollHeight}
+
+/* ---------- inventário ---------- */
+function paintInv(){const seen=new Map();S.accounts.forEach(a=>a.campaigns.forEach(c=>{if(c.linked&&!seen.has(c.id))seen.set(c.id,c)}));
+ let list=[...seen.values()];const going=c=>c.drops.some(d=>d.current>0&&!d.claimed),won=c=>c.drops.some(d=>d.claimed);
+ const cnt={going:list.filter(going).length,won:list.filter(won).length,all:list.length};
+ let f=INVF;list=list.filter(c=>f=="all"||(f=="going"?going(c):won(c)));list.sort((a,b)=>(a.end||"z").localeCompare(b.end||"z"));
+ $("t-inv").innerHTML=`<div class="tools"><div class="seg">${[["going","Em andamento"],["won","Com resgates"],["all","Todas"]].map(([k,l])=>`<button class="${f==k?"on":""}" onclick="INVF='${k}';paintInv()">${l} (${cnt[k]})</button>`).join("")}</div></div>`+
+ (list.length?list.map(c=>`<div class="inv"><img class="art" loading="lazy" src="${esc(c.box)}" onerror="this.style.visibility='hidden'"><div><h3>${esc(c.game)}</h3><div class="meta"><span>${esc(c.name)}</span><span>Status: <b style="color:var(--ok)">Ativa ✓</b></span><span>Termina: <b>${fmtD(c.end)}</b></span><span>Canais: <b>${c.acl.length?esc(c.acl.slice(0,4).join(", "))+(c.acl.length>4?"…":""):"Todos"}</b></span></div>
+  <div class="tiles">${c.drops.map(d=>`<div class="tile ${d.claimed?"done":""}">${d.image?`<img loading="lazy" src="${esc(d.image)}">`:'<div class="ph2"></div>'}<b>${esc(d.benefit||d.name)}</b>${d.claimed?`<span class="ok">Resgatado ✓</span>`:`<div class="bar"><i style="width:${pct(d)}%"></i></div><span class="sm">${pct(d).toFixed(0)}% de ${d.required} min</span>`}</div>`).join("")}</div></div></div>`).join(""):`<div class="empty"><span class="em">📦</span>Nada aqui ainda. Os drops aparecem quando o bot começa a minerar.</div>`)}
+
+/* ---------- jogos ---------- */
 function renderCamps(){if(!S)return;let gs=groups();const q=$("q").value.toLowerCase();
  const cnt={ready:gs.filter(g=>g.linked).length,link:gs.filter(g=>!g.linked).length,all:gs.length};
- document.querySelectorAll("#seg button").forEach(b=>{const n=cnt[b.dataset.f];b.textContent=({ready:"✅ Posso minerar",link:"🔗 Precisa vincular",all:"Todos"})[b.dataset.f]+" ("+n+")"});
- $("campHint").textContent={ready:"Jogos cuja conta já está vinculada: o bot minera estes. Clique na ★ para dar prioridade.",link:"Para minerar estes, vincule sua conta do jogo na Twitch (botão no cartão) e depois clique em Atualizar.",all:""}[FILTER];
+ document.querySelectorAll("#seg button").forEach(b=>{b.textContent=({ready:"✅ Posso minerar",link:"🔗 Precisa vincular",all:"Todos"})[b.dataset.f]+" ("+cnt[b.dataset.f]+")";b.classList.toggle("on",b.dataset.f==FILTER)});
+ $("campHint").textContent={ready:"Contas já vinculadas: o bot minera estes. Clique na ★ para dar prioridade.",link:"Vincule sua conta do jogo na Twitch (botão no cartão); depois de vincular, aparece em “Posso minerar” em até 30 min.",all:""}[FILTER];
  gs=gs.filter(g=>(FILTER=="all"||(FILTER=="ready")==g.linked)&&(!q||g.game.toLowerCase().includes(q)));
  const s=$("sort").value;gs.sort((a,b)=>(isPrio(b.game)-isPrio(a.game))||(s=="az"?a.game.localeCompare(b.game):s=="min"?a.minutes-b.minutes:(a.end||"z").localeCompare(b.end||"z")));
- $("camps").innerHTML=gs.length?`<div class="grid">${gs.map(g=>`<div class="gc"><div class="art">${esc(g.game[0]||"?")}${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:""}
+ $("camps").innerHTML=gs.length?`<div class="grid">${gs.map(g=>`<div class="gc"><div class="gart">${esc(g.game[0]||"?")}${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:""}
   <button class="star ${isPrio(g.game)?"on":""}" title="Prioridade" onclick='toggleStar(${jq(g.game)})'>${isPrio(g.game)?"★":"☆"}</button>
   <span class="badge ${g.linked?"ok":"no"}">${g.linked?"✅ pronto":"🔗 vincular"}</span></div>
-  <div class="info"><b title="${esc(g.game)}">${esc(g.game)}</b><div class="sm">${g.drops.length} drops${g.end?" · até "+new Date(g.end).toLocaleDateString("pt-BR"):""}</div>
-  ${g.linked?`<div class="sm">${g.minutes} min restantes</div>`:(g.link?`<a class="b sm" style="display:inline-block;margin-top:6px;text-decoration:none" target="_blank" rel="noopener" href="${esc(g.link)}">Vincular conta ↗</a>`:`<a class="sm" target="_blank" href="https://www.twitch.tv/drops/campaigns">Vincular em twitch.tv ↗</a>`)}
-  <details><summary>Ver drops</summary><div class="drops">${g.drops.map(dropHtml).join("")}</div></details></div></div>`).join("")}</div>`
-  :`<div class="empty"><big>🎮</big>${S.accounts.some(a=>a.status=="login_required")?"Faça login para ver os jogos.":"Nenhum jogo aqui."}</div>`}
+  <div class="ginfo"><b title="${esc(g.game)}">${esc(g.game)}</b><div class="sm">${g.drops.length} drops${g.end?" · até "+new Date(g.end).toLocaleDateString("pt-BR"):""}</div>
+  ${g.linked?`<div class="sm">${fmtMin(g.minutes)} restantes</div>`:`<a class="b xs" style="display:inline-block;margin-top:8px;text-decoration:none;color:#fff" target="_blank" rel="noopener" href="${esc(g.link||"https://www.twitch.tv/drops/campaigns")}">Vincular conta ↗</a>`}
+  <details><summary>Ver drops</summary><div class="drops">${g.drops.map(d=>`<div class="dr ${d.claimed?"done":""}">${d.image?`<img loading="lazy" src="${esc(d.image)}">`:""}<div class="grow"><div style="font-size:12.5px;font-weight:700">${esc(d.benefit||d.name)}</div><div class="bar"><i style="width:${pct(d)}%"></i></div><span class="sm">${d.current}/${d.required} min${d.claimed?" ✔":""}</span></div></div>`).join("")}</div></details></div></div>`).join("")}</div>`
+  :`<div class="empty"><span class="em">🎮</span>${S.accounts.some(a=>a.status=="login_required")?"Faça login para ver os jogos.":"Nenhum jogo aqui."}</div>`}
 
-function renderPrio(){$("plist").innerHTML=prio().length?prio().map((g,i)=>`<div class="pi"><span class="n">${i+1}</span><span class="grow">${esc(g)}</span>
- <button class="x" title="Subir" onclick="mv(${i},-1)">↑</button><button class="x" title="Descer" onclick="mv(${i},1)">↓</button><button class="x" title="Remover" onclick="rm(${i})">✕</button></div>`).join(""):`<div class="sm">Nenhum jogo prioritário: o bot escolhe pela data de término.</div>`}
-const setPrio=async p=>{CFG.priority=p;renderPrio();await api("/api/settings",{priority:p});renderCamps();toast("✔ Salvo")};
+/* ---------- histórico ---------- */
+function paintHist(){const h=S.accounts.flatMap(a=>a.history.map(x=>({...x,acc:a.name}))).sort((a,b)=>b.ts-a.ts);
+ $("t-hist").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0">Drops resgatados pelo bot</h2>${h.length?`<button class="b sec xs" onclick="csv()">⬇ Exportar CSV</button>`:""}</div>`+
+ (h.length?h.map(x=>`<div class="hrow">${x.image?`<img loading="lazy" src="${esc(x.image)}">`:'<div class="ph2"></div>'}<div class="grow"><b>${esc(x.benefit)}</b><div class="sm">${esc(x.game)} · ${esc(x.campaign)}</div></div><div class="sm">${new Date(x.ts*1000).toLocaleString("pt-BR")}</div></div>`).join(""):`<div class="empty"><span class="em">🎁</span>Nenhum resgate ainda. Quando o bot resgatar um drop, ele aparece aqui.</div>`)+`</div>`}
+function csv(){const h=S.accounts.flatMap(a=>a.history.map(x=>({...x,acc:a.name})));const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const t=["data,conta,jogo,campanha,drop"].concat(h.map(x=>[new Date(x.ts*1000).toISOString(),x.acc,x.game,x.campaign,x.benefit].map(q).join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="drops.csv";a.click()}
+
+/* ---------- ajustes ---------- */
+function renderPrio(){$("plist").innerHTML=prio().length?prio().map((g,i)=>`<div class="pi"><span class="n">${i+1}</span><span class="grow">${esc(g)}</span><button class="x" onclick="mv(${i},-1)">↑</button><button class="x" onclick="mv(${i},1)">↓</button><button class="x" onclick="rm(${i})">✕</button></div>`).join(""):`<div class="sm">Nenhum jogo prioritário: o bot escolhe pela data de término.</div>`}
+const setPrio=async p=>{CFG.priority=p;renderPrio();renderCamps();await api("/api/settings",{priority:p});toast("✔ Salvo")};
 const mv=(i,d)=>{const p=[...prio()],j=i+d;if(j<0||j>=p.length)return;[p[i],p[j]]=[p[j],p[i]];setPrio(p)};
 const rm=i=>{const p=[...prio()];p.splice(i,1);setPrio(p)};
 function addPrio(){const v=$("padd").value.trim();if(!v||isPrio(v))return;$("padd").value="";setPrio([...prio(),v])}
 function toggleStar(g){const p=[...prio()],i=p.findIndex(x=>x.toLowerCase()==g.toLowerCase());i>=0?p.splice(i,1):p.push(g);setPrio(p)}
-
-async function tick(){try{S=await api("/api/state");if(!document.activeElement||!document.activeElement.closest("#home"))renderHome();if($("t-camps").classList.contains("on")&&!document.activeElement.matches("#q"))renderCamps()}catch(e){}}
 async function loadSettings(){CFG=await api("/api/settings");const l=k=>$(k).value=(CFG[k]||[]).join("\n");
- ["exclude","favorite_channels","blocked_channels"].forEach(l);
- ["mode","hours_start","hours_end","discord_webhook","ntfy_topic"].forEach(k=>$(k).value=CFG[k]);
+ ["exclude","favorite_channels","blocked_channels"].forEach(l);["mode","hours_start","hours_end","discord_webhook","ntfy_topic"].forEach(k=>$(k).value=CFG[k]);
  ["mine_others","only_favorites","auto_update_manifest"].forEach(k=>$(k).checked=CFG[k]);renderPrio()}
 function saveSoon(){clearTimeout(timer);timer=setTimeout(async()=>{const l=k=>$(k).value.split("\n").map(x=>x.trim()).filter(Boolean);
- await api("/api/settings",{exclude:l("exclude"),favorite_channels:l("favorite_channels"),blocked_channels:l("blocked_channels"),mode:$("mode").value,
-  hours_start:+$("hours_start").value,hours_end:+$("hours_end").value,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),
-  mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});toast("✔ Salvo")},400)}
+ await api("/api/settings",{exclude:l("exclude"),favorite_channels:l("favorite_channels"),blocked_channels:l("blocked_channels"),mode:$("mode").value,hours_start:+$("hours_start").value,hours_end:+$("hours_end").value,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});toast("✔ Salvo")},400)}
+
+/* ---------- geral ---------- */
+function paint(){if(!S)return;paintTop();const t=CUR||"home";
+ if(t=="home"&&!document.activeElement?.closest("#t-home input"))paintHome();
+ if(t=="inv")paintInv();if(t=="camps"&&!document.activeElement?.matches("#q"))renderCamps();if(t=="hist")paintHist()}
+async function tick(){try{S=await api("/api/state");paint()}catch(e){}}
 const login=a=>api("/api/login",{account:a}).then(tick);
 const pause=(a,m)=>api("/api/pause",{account:a,minutes:m}).then(tick);
 async function sendToken(a){const r=await api("/api/token",{account:a,token:$("tk-"+a).value});r.error?alert(r.error):toast("Token enviado");tick()}
 async function addAcc(){const n=prompt("Nome da nova conta (letras/números):");if(n){const r=await api("/api/account",{name:n});if(r.error)alert(r.error);tick()}}
-loadSettings();tick();setInterval(tick,3000);
+CUR="home";loadSettings();tick();setInterval(tick,3000);
 </script></body></html>

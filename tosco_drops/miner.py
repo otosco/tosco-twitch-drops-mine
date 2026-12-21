@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 from collections import deque
@@ -34,6 +35,12 @@ class Miner:
         self.status = "starting"
         self.paused_until = 0.0
         self.logs: deque[dict] = deque(maxlen=300)
+        self.channels: list[dict] = []              # canais ao vivo com drops (p/ UI)
+        self._hist_path = root / f"history_{account.name}.json"
+        try:
+            self.history: list[dict] = json.loads(self._hist_path.read_text("utf8"))
+        except (OSError, ValueError):
+            self.history = []
         self.campaigns: list[Campaign] = []
         self.current: dict[str, Any] = {}          # canal/campanha/drop atuais p/ UI
         self.login_info: dict[str, Any] | None = None
@@ -68,9 +75,10 @@ class Miner:
         now = now_utc()
         return {"name": self.account.name, "login": self.account.login, "status": self.status,
                 "paused": self.paused_until > time.time(), "current": self.current,
-                "login_info": self.login_info,
+                "login_info": self.login_info, "channels": self.channels, "history": self.history[:100],
                 "queue": [{"game": c.game, "name": c.name, "box": c.to_json(now)["box"],
-                           "minutes_left": c.minutes_left(now)}
+                           "minutes_left": c.minutes_left(now),
+                           "drop": (c.pending(now)[0].to_json() if c.pending(now) else None)}
                           for c in rank_campaigns(self.campaigns, self.settings, now)[:8]],
                 "campaigns": [c.to_json(now) for c in self.campaigns],
                 "logs": list(self.logs)[-80:]}
@@ -244,7 +252,9 @@ class Miner:
             det = await self.gql.run("CampaignDetails", channelLogin=self.account.user_id, dropID=c["id"])
             full = ((det.get("data") or {}).get("user") or {}).get("dropCampaign")
             if full:
-                out.append(campaign_from_json(full, progress))
+                camp = campaign_from_json(full, progress)
+                camp.box_url = ((c.get("game") or {}).get("boxArtURL") or camp.box_url)
+                out.append(camp)
         self.campaigns = out
         self.say(f"{len(out)} campanhas ativas carregadas")
 
@@ -269,6 +279,14 @@ class Miner:
         status = (((r.get("data") or {}).get("claimDropRewards") or {}).get("status")) or ""
         if status in ("ELIGIBLE_FOR_ALL", "DROP_INSTANCE_ALREADY_CLAIMED") or not r.get("errors"):
             d.claimed = True
+            self.history.insert(0, {"ts": time.time(), "game": c.game, "campaign": c.name,
+                                    "drop": d.name, "benefit": d.benefit or d.name, "image": d.image})
+            del self.history[500:]
+            try:
+                from .config import atomic_write
+                atomic_write(self._hist_path, json.dumps(self.history, ensure_ascii=False))
+            except OSError:
+                pass
             self.say(f"🎁 Resgatado: {d.benefit or d.name} ({c.game})")
             await self.notify(f"🎁 [{self.account.name}] {d.benefit or d.name} — {c.game}")
         else:
@@ -305,12 +323,18 @@ class Miner:
         cands.sort(key=lambda c: (c not in fav,))          # favoritos primeiro, mantém ordem da Twitch
         if s.only_favorites:
             cands = [c for c in cands if c in fav]
+        found: list[dict] = []
         for login in cands[:15]:
             st = await self._stream(login)
             if st and (camp.acl or st["game"].casefold() == camp.game.casefold()):
-                return st
-            self._bad[login] = time.time() + 600
-        return None
+                found.append(st)
+                if len(found) >= 8:
+                    break
+            else:
+                self._bad[login] = time.time() + 600
+        self.channels = [{"login": f["login"], "viewers": f["viewers"], "game": f["game"],
+                          "title": f["title"]} for f in found]
+        return found[0] if found else None
 
     # ---------- assistir (sem vídeo) ----------
     async def _stream_url(self, login: str) -> str | None:
@@ -360,7 +384,9 @@ class Miner:
         first = next((d for d in camp.pending(now_utc())), None)
         if first:
             self.current = {"campaign": camp.name, "game": camp.game, "channel": login,
-                            "drop": first.to_json(), "since": time.time()}
+                            "viewers": ch.get("viewers", 0), "title": ch.get("title", ""),
+                            "drop": first.to_json(), "since": time.time(),
+                            "campaign_end": camp.end.isoformat() if camp.end.year < 9999 else None}
         while True:
             if self.paused_until > time.time() or not in_mining_hours(self.settings, datetime.now()):
                 return
@@ -378,8 +404,8 @@ class Miner:
                 for d in camp.drops:
                     if d.id == sess.get("dropID"):
                         d.current = int(sess.get("currentMinutesWatched", d.current))
-                        self.current = {"campaign": camp.name, "game": camp.game, "channel": login,
-                                        "drop": d.to_json(), "since": time.time() - (time.monotonic() - started)}
+                        self.current.update({"campaign": camp.name, "game": camp.game, "channel": login,
+                                             "drop": d.to_json()})
                 await self._claim_ready()
                 # reavalia: ainda é a melhor campanha? acabou?
                 ranked = rank_campaigns(self.campaigns, self.settings, now_utc())

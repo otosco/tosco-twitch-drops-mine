@@ -202,15 +202,38 @@ class App:
         return web.json_response({"manifest_changed": changed, "manifest": self.manifest.updated})
 
 
+def _port_busy(host: str, port: int) -> bool:
+    import socket
+    with socket.socket() as s:
+        s.settimeout(0.5)
+        return s.connect_ex(("127.0.0.1" if host in ("0.0.0.0", "localhost") else host, port)) == 0
+
+
 def run_server(host: str | None, port: int | None, open_browser: bool = True) -> None:
     app = App()
     s = app.settings
     host = host or s.host
     port = port or s.port
-    if host not in ("127.0.0.1", "localhost", "::1") and not s.password:
+    local = host in ("127.0.0.1", "localhost", "::1")
+    if not local and not s.password:
         raise SystemExit("Por segurança, defina uma senha em settings.json ('password') "
                          "antes de expor o painel fora do localhost.")
-    if open_browser and host in ("127.0.0.1", "localhost"):
-        webbrowser.open(f"http://127.0.0.1:{port}", new=2)
-    web.run_app(app.make_web(), host=host, port=port, print=lambda *_: log.info(
-        "Painel: http://%s:%s", host, port))
+    if _port_busy(host, port):                      # já está rodando: só abre o painel
+        print(f"Tosco Drops Mine já está aberto em http://127.0.0.1:{port}")
+        if open_browser:
+            webbrowser.open(f"http://127.0.0.1:{port}", new=2)
+        return
+    print("=" * 56)
+    print(f"  Tosco Drops Mine v{__version__}")
+    print(f"  Painel: http://127.0.0.1:{port}")
+    print("  Deixe esta janela aberta enquanto minera.")
+    print("  Para parar: feche esta janela (ou Ctrl+C).")
+    print("=" * 56)
+    if open_browser and local:
+        async def _open(_):
+            asyncio.get_running_loop().call_later(1.0, webbrowser.open, f"http://127.0.0.1:{port}", 2)
+        web_app = app.make_web()
+        web_app.on_startup.append(_open)
+    else:
+        web_app = app.make_web()
+    web.run_app(web_app, host=host, port=port, print=None, access_log=None)
