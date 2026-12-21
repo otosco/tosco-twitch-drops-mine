@@ -129,6 +129,7 @@ class App:
         r.add_get("/api/state", self.h_state)
         r.add_post("/api/login", self.h_login)
         r.add_post("/api/account", self.h_account)
+        r.add_post("/api/token", self.h_token)
         r.add_post("/api/pause", self.h_pause)
         r.add_get("/api/settings", self.h_get_settings)
         r.add_post("/api/settings", self.h_set_settings)
@@ -168,6 +169,12 @@ class App:
             return web.json_response({"error": "nome inválido (letras, números, - e _)"}, status=400)
         self.add_account(name).begin_login()
         return web.json_response({"ok": True})
+
+    async def h_token(self, req):
+        j = await req.json()
+        ok = await self._miner(j).submit_token(str(j.get("token", "")))
+        return web.json_response({"ok": ok} if ok else {"error": "não achei um token válido no texto"},
+                                 status=200 if ok else 400)
 
     async def h_pause(self, req):
         j = await req.json()

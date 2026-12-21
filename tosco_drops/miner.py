@@ -39,6 +39,7 @@ class Miner:
         self.login_info: dict[str, Any] | None = None
         self._task: asyncio.Task | None = None
         self._login_task: asyncio.Task | None = None
+        self._manual: asyncio.Future | None = None
         self._wake = asyncio.Event()
         self._bad: dict[str, float] = {}            # canal -> ignorar até
         self._stream_urls: dict[str, str] = {}
@@ -68,6 +69,9 @@ class Miner:
         return {"name": self.account.name, "login": self.account.login, "status": self.status,
                 "paused": self.paused_until > time.time(), "current": self.current,
                 "login_info": self.login_info,
+                "queue": [{"game": c.game, "name": c.name, "box": c.to_json(now)["box"],
+                           "minutes_left": c.minutes_left(now)}
+                          for c in rank_campaigns(self.campaigns, self.settings, now)[:8]],
                 "campaigns": [c.to_json(now) for c in self.campaigns],
                 "logs": list(self.logs)[-80:]}
 
@@ -78,15 +82,19 @@ class Miner:
         self._login_task = asyncio.create_task(self._login_flow())
 
     async def _login_flow(self) -> None:
+        self.status = "login_required"
+        self.login_info = {"mode": "browser", "url": auth.login_url(self.manifest)}
         try:
-            code = await auth.request_code(self.session, self.manifest, self.account.device_id)
-            self.login_info = {"code": code.user_code, "url": code.verification_uri,
-                               "expires_at": code.expires_at}
-            self.status = "login_required"
-            self.say(f"Abra {code.verification_uri} e confirme o código {code.user_code}")
-            tok = await auth.poll_token(self.session, self.manifest, self.account.device_id, code)
+            try:
+                self.say("Abrindo o navegador: faça login na Twitch na janela que abrir.")
+                tok = await auth.browser_token(self.manifest)
+            except RuntimeError as e:
+                self.say(f"Navegador automático indisponível ({e}). Use o modo manual.", "warn")
+                self.login_info["mode"] = "manual"
+                self._manual = asyncio.get_running_loop().create_future()
+                tok = await asyncio.wait_for(self._manual, timeout=900)
             if not tok:
-                self.say("Código expirou, tente de novo.", "warn")
+                self.say("Login cancelado ou janela fechada.", "warn")
                 return
             await self._set_token(tok)
             self.say(f"Login ok: {self.account.login}")
@@ -96,31 +104,42 @@ class Miner:
             self.say(f"Erro no login: {e}", "error")
         finally:
             self.login_info = None
+            self._manual = None
             self._wake.set()
 
-    async def _set_token(self, tok: dict) -> None:
+    async def submit_token(self, text: str) -> bool:
+        """Login manual: usuário cola a URL final ou o token."""
+        tok = auth.extract_token(text)
+        if not tok:
+            return False
+        if self._manual and not self._manual.done():
+            self._manual.set_result(tok)
+        else:
+            await self._set_token(tok)
+            self._wake.set()
+        return True
+
+    async def _set_token(self, tok: str) -> None:
         a = self.account
-        a.access_token = tok["access_token"]
-        a.refresh_token = tok.get("refresh_token", a.refresh_token)
-        info = await auth.validate(self.session, a.access_token)
+        info = await auth.validate(self.session, tok)
         if not info:
-            raise AuthError("token recém-criado não validou")
+            raise AuthError("token não validou")
+        if info.get("client_id") != self.manifest.client["client_id"]:
+            raise AuthError("token de outro client_id; faça o login por aqui")
+        a.access_token = tok
         a.user_id, a.login = str(info["user_id"]), info.get("login", "")
         a.save(self.root)
-        self.gql.token = a.access_token
+        self.gql.token = tok
 
     async def _ensure_auth(self) -> bool:
         a = self.account
         if a.access_token:
             info = await auth.validate(self.session, a.access_token)
-            if info:
+            if info and info.get("client_id") == self.manifest.client["client_id"]:
                 a.user_id, a.login = str(info["user_id"]), info.get("login", "")
+                self.gql.token = a.access_token
                 return True
-            if a.refresh_token:
-                tok = await auth.refresh(self.session, self.manifest, a.device_id, a.refresh_token)
-                if tok:
-                    await self._set_token(tok)
-                    return True
+            a.access_token = ""            # token inválido/de outro client: precisa relogar
         self.status = "login_required"
         return False
 
@@ -217,9 +236,11 @@ class Miner:
         d = await self.gql.run("Campaigns")
         listing = ((d.get("data") or {}).get("currentUser") or {}).get("dropCampaigns") or []
         out: list[Campaign] = []
-        for c in listing:
-            if c.get("status") != "ACTIVE":
-                continue
+        active = [c for c in listing if c.get("status") == "ACTIVE"]
+        self.say(f"{len(active)} campanhas ativas na Twitch, carregando detalhes…")
+        for i, c in enumerate(active, 1):
+            if i % 10 == 0:
+                self.say(f"…{i}/{len(active)}")
             det = await self.gql.run("CampaignDetails", channelLogin=self.account.user_id, dropID=c["id"])
             full = ((det.get("data") or {}).get("user") or {}).get("dropCampaign")
             if full:
@@ -336,6 +357,10 @@ class Miner:
         last_check = 0.0
         fails = 0
         started = time.monotonic()
+        first = next((d for d in camp.pending(now_utc())), None)
+        if first:
+            self.current = {"campaign": camp.name, "game": camp.game, "channel": login,
+                            "drop": first.to_json(), "since": time.time()}
         while True:
             if self.paused_until > time.time() or not in_mining_hours(self.settings, datetime.now()):
                 return

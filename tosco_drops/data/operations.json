@@ -2,9 +2,9 @@
   "manifest_version": 1,
   "updated": "2026-12-21",
   "client": {
-    "client_id": "ue6666qo983tsx6so1t0vnawi233wa",
-    "client_url": "https://android.tv.twitch.tv",
-    "user_agent": "Mozilla/5.0 (Linux; Android 7.1; Smart Box C1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    "client_id": "kd1unb4b3q4t58fwlpcbzcbnm76a8fp",
+    "client_url": "https://www.twitch.tv",
+    "user_agent": "Dalvik/2.1.0 (Linux; U; Android 16; SM-S911B Build/TP1A.220624.014) tv.twitch.android.app/31.8.0/3108006"
   },
   "operations": {
     "Inventory": {

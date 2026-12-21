@@ -60,7 +60,7 @@ class Settings:
     ntfy_topic: str = ""
     # --- web ---
     host: str = "127.0.0.1"
-    port: int = 8080
+    port: int = 8787
     password: str = ""                                     # obrigatório se host != 127.0.0.1
     # --- atualização ---
     manifest_url: str = (

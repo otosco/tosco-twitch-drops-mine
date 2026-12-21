@@ -10,6 +10,7 @@ import asyncio
 import copy
 import json
 import re
+import secrets
 import time
 from pathlib import Path
 from typing import Any
@@ -125,6 +126,7 @@ class GQLClient:
         self.manifest = manifest
         self.token = token
         self.device_id = device_id
+        self.session_id = secrets.token_hex(8)
         self._lock = asyncio.Lock()
         self._last = 0.0
 
@@ -135,6 +137,7 @@ class GQLClient:
             "Accept-Language": "en-US",
             "Authorization": f"OAuth {self.token}",
             "Client-Id": c["client_id"],
+            "Client-Session-Id": self.session_id,
             "Origin": c["client_url"],
             "Referer": c["client_url"],
             "User-Agent": c["user_agent"],
@@ -145,8 +148,8 @@ class GQLClient:
         body = self.manifest.payload(key, variables)
         delay = 1.0
         for attempt in range(4):
-            async with self._lock:  # no máximo ~3 req/s, gentil com a Twitch
-                wait = 0.35 - (time.monotonic() - self._last)
+            async with self._lock:  # no máximo ~6 req/s, gentil com a Twitch
+                wait = 0.15 - (time.monotonic() - self._last)
                 if wait > 0:
                     await asyncio.sleep(wait)
                 self._last = time.monotonic()

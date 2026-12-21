@@ -9,7 +9,7 @@ description = "Tosco Twitch Drops Mine — minerador de drops da Twitch sem víd
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["aiohttp>=3.9"]
+dependencies = ["aiohttp>=3.9", "zendriver>=0.14"]
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio"]

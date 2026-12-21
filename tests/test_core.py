@@ -88,7 +88,7 @@ def test_settings_roundtrip_and_type_guard(tmp_path):
     p = tmp_path / "s.json"
     s = Settings(priority=["A"])
     s.apply({"priority": ["B"], "port": "not-int", "evil": 1})
-    assert s.priority == ["B"] and s.port == 8080
+    assert s.priority == ["B"] and s.port == 8787
     s.save(p)
     assert Settings.load(p).priority == ["B"]
 
