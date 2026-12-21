@@ -9,7 +9,7 @@
 
 ## Herunterladen und starten (Windows 10/11)
 
-1. Lade **`ToscoDropsMine-windows.exe`** unter [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) herunter.
+1. Lade **`Tosco-Twitch-Drops-Mine-windows.exe`** unter [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) herunter.
 2. Doppelklick: Ein schwarzes Fenster öffnet sich (offen lassen) und das Dashboard im Browser.
 3. Zeigt Windows „Der Computer wurde geschützt“: **Weitere Informationen → Trotzdem ausführen** (Datei ist nicht signiert).
 

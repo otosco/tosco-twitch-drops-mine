@@ -22,7 +22,10 @@ jobs:
       - name: Build
         shell: bash
         run: |
-          pyinstaller --noconfirm --onefile --name ToscoDropsMine-${{ matrix.name }} \
+          EXTRA=""
+          if [ "${{ matrix.name }}" = "windows" ]; then EXTRA="--icon assets/icon.ico --version-file packaging/version_info.txt"; fi
+          python packaging/make_version.py
+          pyinstaller --noconfirm --onefile $EXTRA --name Tosco-Twitch-Drops-Mine-${{ matrix.name }} \
             --add-data "tosco_drops/static${PATHSEP}tosco_drops/static" \
             --add-data "tosco_drops/data${PATHSEP}tosco_drops/data" \
             --collect-submodules zendriver --collect-submodules aiohttp \
@@ -32,7 +35,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}
-          path: dist/ToscoDropsMine-${{ matrix.name }}${{ matrix.ext }}
+          path: dist/Tosco-Twitch-Drops-Mine-${{ matrix.name }}${{ matrix.ext }}
   publish:
     needs: binaries
     runs-on: ubuntu-latest

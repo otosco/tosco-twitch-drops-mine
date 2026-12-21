@@ -8,7 +8,7 @@
 3. Keep the black window open while mining. Closing it stops the bot.
 
 ## Linux / macOS
-Download `ToscoDropsMine-linux` or `ToscoDropsMine-macos`, `chmod +x`, run.
+Download `Tosco-Twitch-Drops-Mine-linux` or `Tosco-Twitch-Drops-Mine-macos`, `chmod +x`, run.
 
 ## Docker
 `docker compose up -d`, then open `http://127.0.0.1:8787`.

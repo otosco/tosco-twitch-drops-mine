@@ -9,7 +9,7 @@ Mineur de drops **Twitch** (twitch.tv) sans ouvrir de vidéo, avec tableau de bo
 
 ## Télécharger et utiliser (Windows 10/11)
 
-1. Téléchargez **`ToscoDropsMine-windows.exe`** sur [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
+1. Téléchargez **`Tosco-Twitch-Drops-Mine-windows.exe`** sur [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
 2. Double-cliquez. Une fenêtre noire s'ouvre (laissez-la ouverte) et le tableau de bord dans le navigateur.
 3. Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires → Exécuter quand même** (fichier non signé).
 

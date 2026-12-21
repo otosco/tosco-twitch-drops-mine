@@ -48,6 +48,8 @@ class Miner:
         self._login_task: asyncio.Task | None = None
         self._manual: asyncio.Future | None = None
         self._wake = asyncio.Event()
+        self.forced: tuple[str, str] | None = None     # (canal, jogo) escolhido à mão
+        self._switch = False
         self._nochan: dict[str, float] = {}         # campanha -> ignorar até (sem canal ao vivo)
         self._bad: dict[str, float] = {}            # canal -> ignorar até
         self._stream_urls: dict[str, str] = {}
@@ -67,6 +69,22 @@ class Miner:
             if t:
                 t.cancel()
         await asyncio.gather(*(t for t in (self._task, self._login_task) if t), return_exceptions=True)
+
+    def _ranked(self, now) -> list[Campaign]:
+        ranked = self._ranked(now)
+        if self.forced:
+            g = self.forced[1].casefold()
+            ranked.sort(key=lambda c: c.game.casefold() != g)       # jogo do canal escolhido primeiro
+        return ranked
+
+    def switch(self, login: str, game: str) -> None:
+        """Troca manual: passa a assistir este canal assim que possível."""
+        self.forced = (login.lower(), game)
+        self._bad.pop(login.lower(), None)
+        self._nochan.clear()
+        self._switch = True
+        self.say(f"Troca manual: indo para {login}")
+        self._wake.set()
 
     def pause(self, minutes: int) -> None:
         self.paused_until = time.time() + minutes * 60 if minutes > 0 else 0.0
@@ -335,7 +353,10 @@ class Miner:
             cands = [e["node"]["broadcaster"]["login"].casefold() for e in edges
                      if (e.get("node") or {}).get("broadcaster")]
         cands = [c for c in cands if self._ok_channel(c)]
-        cands.sort(key=lambda c: (c not in fav,))          # favoritos primeiro, mantém ordem da Twitch
+        forced = self.forced[0] if self.forced and self.forced[1].casefold() == camp.game.casefold() else ""
+        if forced and forced not in cands:
+            cands.insert(0, forced)
+        cands.sort(key=lambda c: (c != forced, c not in fav))          # favoritos primeiro, mantém ordem da Twitch
         if s.only_favorites:
             cands = [c for c in cands if c in fav]
         found: list[dict] = []
@@ -349,6 +370,9 @@ class Miner:
                 self._bad[login] = time.time() + 600
         self.channels = [{"login": f["login"], "viewers": f["viewers"], "game": f["game"],
                           "title": f["title"]} for f in found]
+        if forced and not any(f["login"].casefold() == forced for f in found):
+            self.say(f"{forced} não está ao vivo com drops; voltando ao automático", "warn")
+            self.forced = None
         return found[0] if found else None
 
     # ---------- assistir (sem vídeo) ----------
@@ -405,6 +429,9 @@ class Miner:
         while True:
             if self.paused_until > time.time() or not in_mining_hours(self.settings, datetime.now()):
                 return
+            if self._switch:
+                self._switch = False
+                return
             ok = await self._heartbeat(login)
             fails = 0 if ok else fails + 1
             if fails >= 3:
@@ -426,7 +453,7 @@ class Miner:
                     self.say("Recarregando campanhas…")
                     return
                 # reavalia: ainda é a melhor campanha? acabou?
-                ranked = [c for c in rank_campaigns(self.campaigns, self.settings, now_utc())
+                ranked = [c for c in self._ranked(now_utc())
                           if self._nochan.get(c.id, 0) <= time.time() or c.id == camp.id]
                 if not ranked or ranked[0].id != camp.id or not camp.eligible(now_utc()):
                     self.say("Reavaliando campanhas…")

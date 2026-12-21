@@ -173,6 +173,7 @@ class App:
         r.add_post("/api/account", self.h_account)
         r.add_post("/api/token", self.h_token)
         r.add_post("/api/logout", self.h_logout)
+        r.add_post("/api/switch", self.h_switch)
         r.add_post("/api/telegram", self.h_telegram)
         r.add_post("/api/pause", self.h_pause)
         r.add_get("/api/channels", self.h_channels)
@@ -215,6 +216,14 @@ class App:
         if not NAME_RE.match(name):
             return web.json_response({"error": "nome inválido (letras, números, - e _)"}, status=400)
         self.add_account(name).begin_login()
+        return web.json_response({"ok": True})
+
+    async def h_switch(self, req):
+        d = await req.json()
+        login = str(d.get("login") or "").strip().lower().lstrip("@")
+        if not login.replace("_", "").isalnum() or len(login) > 30:
+            return web.json_response({"error": "canal inválido"}, status=400)
+        self._miner(d).switch(login, str(d.get("game") or ""))
         return web.json_response({"ok": True})
 
     async def h_logout(self, req):

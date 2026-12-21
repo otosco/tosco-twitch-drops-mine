@@ -9,7 +9,7 @@ Minerador de drops da **Twitch** (twitch.tv) sem abrir vídeo, com painel web, l
 
 ## Baixar e usar (Windows 10/11)
 
-1. Baixe **`ToscoDropsMine-windows.exe`** em [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
+1. Baixe **`Tosco-Twitch-Drops-Mine-windows.exe`** em [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
 2. Dê dois cliques. Uma janela preta abre (deixe aberta) e o painel abre no navegador.
 3. Se aparecer "O Windows protegeu o computador": **Mais informações → Executar assim mesmo** (o arquivo não é assinado).
 

@@ -9,7 +9,7 @@
 
 ## 下载并使用（Windows 10/11）
 
-1. 在 [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) 下载 **`ToscoDropsMine-windows.exe`**。
+1. 在 [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) 下载 **`Tosco-Twitch-Drops-Mine-windows.exe`**。
 2. 双击运行。会出现黑色窗口（请保持打开），并在浏览器中打开面板。
 3. 如果 Windows 提示“已保护你的电脑”：点击 **更多信息 → 仍要运行**（文件未签名）。
 

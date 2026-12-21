@@ -8,7 +8,7 @@
 3. Mantenha a janela preta aberta enquanto minera. Fechar a janela para o bot.
 
 ## Linux / macOS
-Baixe `ToscoDropsMine-linux` ou `ToscoDropsMine-macos`, dê permissão (`chmod +x`) e execute.
+Baixe `Tosco-Twitch-Drops-Mine-linux` ou `Tosco-Twitch-Drops-Mine-macos`, dê permissão (`chmod +x`) e execute.
 
 ## Docker
 `docker compose up -d` e abra `http://127.0.0.1:8787`.

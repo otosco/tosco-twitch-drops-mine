@@ -9,7 +9,7 @@ Video açmadan çalışan **Twitch** (twitch.tv) drop madencisi: web paneli, tar
 
 ## İndir ve kullan (Windows 10/11)
 
-1. [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) sayfasından **`ToscoDropsMine-windows.exe`** dosyasını indirin.
+1. [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest) sayfasından **`Tosco-Twitch-Drops-Mine-windows.exe`** dosyasını indirin.
 2. Çift tıklayın. Siyah bir pencere açılır (açık bırakın) ve panel tarayıcıda açılır.
 3. Windows "PC'nizi korudu" derse: **Ek bilgi → Yine de çalıştır** (dosya imzasızdır).
 

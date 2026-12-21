@@ -9,7 +9,7 @@
 
 ## Download and run (Windows 10/11)
 
-1. Download **`ToscoDropsMine-windows.exe`** from [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
+1. Download **`Tosco-Twitch-Drops-Mine-windows.exe`** from [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
 2. Double-click it. A black window opens (leave it open) and the dashboard opens in your browser.
 3. If Windows shows "Windows protected your PC": **More info → Run anyway** (the file is unsigned).
 

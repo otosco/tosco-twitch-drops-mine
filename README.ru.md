@@ -9,7 +9,7 @@
 
 ## Скачать и запустить (Windows 10/11)
 
-1. Скачайте **`ToscoDropsMine-windows.exe`** на странице [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
+1. Скачайте **`Tosco-Twitch-Drops-Mine-windows.exe`** на странице [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
 2. Запустите двойным щелчком. Откроется чёрное окно (не закрывайте) и панель в браузере.
 3. Если Windows пишет «Система Windows защитила ваш компьютер»: **Подробнее → Выполнить в любом случае** (файл не подписан).
 
