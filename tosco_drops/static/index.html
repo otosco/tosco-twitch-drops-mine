@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tosco Drops Mine</title>
+<title>Tosco Twitch Drops Mine</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239147ff'/%3E%3Cpath d='M16 5l8 9-8 13-8-13z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#0a0a0d;--bg2:#101015;--card:#15151b;--card2:#1b1b23;--line:#262631;--fg:#f4f4f7;--mut:#9494a5;--pri:#9147ff;--pri2:#a970ff;--ok:#2ecc71;--warn:#f5a623;--err:#ff5b5b;--r:16px}
@@ -115,11 +115,27 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 #banner{display:none;background:linear-gradient(90deg,#6d28d9,#9147ff);padding:9px;text-align:center;font-weight:700}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#04210f;padding:10px 20px;border-radius:99px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;z-index:50}.toast.show{opacity:1;transform:translateX(-50%)}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2e2e3a;border-radius:9px}
+.glist{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.gr{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.gr img,.gr .ph3{width:36px;height:48px;border-radius:6px;object-fit:cover;background:#2a2a35;flex:none}.gr.off{opacity:.5}
+.tri{display:inline-flex;background:#0a0a0d;border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
+.tri button{background:none;border:0;color:var(--mut);padding:6px 11px;border-radius:7px;cursor:pointer;font:700 12px inherit}.tri button:hover{color:#fff}
+.tri button.on.p{background:#ffd54a;color:#241b00}.tri button.on.n{background:#33333f;color:#fff}.tri button.on.b{background:var(--err);color:#fff}
+.chips{display:flex;gap:7px;flex-wrap:wrap;min-height:34px}.chip{display:inline-flex;gap:6px;align-items:center;background:#9147ff26;border:1px solid #9147ff55;border-radius:99px;padding:4px 6px 4px 12px;font-size:13px}.chip.blk{background:#ff5b5b1f;border-color:#ff5b5b55}
+.chip button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;border-radius:50%;width:20px;height:20px}.chip button:hover{color:#fff;background:#ffffff1f}
+.cr{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:10px}.cr:hover{background:#ffffff08}
+.plat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.qa{display:flex;gap:6px;flex-wrap:wrap}.qa button:disabled{opacity:.3;cursor:default}.qa .b.xs{flex:none}
+.acc{position:relative}.accb{display:flex;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:12px;padding:4px 10px 4px 4px;cursor:pointer;color:var(--fg);font:inherit}.accb:hover{background:#ffffff0c;border-color:var(--line)}
+.accb b{font-size:13px;line-height:1.1;display:block}.accb small{color:var(--mut);font-size:11px}
+.accm{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 50px #000b;z-index:30}.accm.open{display:block}
+.accm hr{border:0;border-top:1px solid var(--line);margin:6px 0}.ai{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--fg);padding:9px 10px;border-radius:9px;cursor:pointer;font:600 13px inherit}.ai:hover{background:#ffffff10}.ai.cur{background:#9147ff22}.ai .d{width:9px;height:9px;border-radius:50%;flex:none}
+.acc{display:flex;align-items:center;gap:6px}.swb{white-space:nowrap}
 </style></head>
 <body>
 <div id="banner"></div>
 <header><div class="top">
- <div class="brand"><div class="lg"><svg viewBox="0 0 32 32"><path d="M16 4l9 10-9 14-9-14z"/></svg></div>Tosco Drops Mine</div>
+ <div class="brand"><div class="lg"><svg viewBox="0 0 32 32"><path d="M16 4l9 10-9 14-9-14z"/></svg></div><div style="line-height:1.15">Tosco <span style="color:#bf94ff">Twitch</span> Drops Mine<small style="display:block;font-weight:500;font-size:11px;color:var(--mut)">Farm de drops em twitch.tv</small></div></div>
  <nav id="nav"></nav>
  <div class="user" id="user"></div>
 </div></header>
@@ -146,13 +162,23 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
     <label class="opt"><input type="checkbox" id="auto_update_manifest" onchange="saveSoon()"><div><b>Corrigir sozinho quando a Twitch mudar</b><span class="sm">Baixa hashes novos do GitHub (apenas dados).</span></div></label>
     <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="sm">Próxima campanha:</span><select id="mode" onchange="saveSoon()"><option value="ending_soonest">a que termina primeiro</option><option value="low_availability">a que falta menos tempo</option></select></div></div>
   </div>
-  <details class="card" style="margin-top:18px"><summary style="font-size:15px;font-weight:700;color:var(--fg);margin:0">Avançado</summary>
-   <div class="two"><div><label class="l">🚫 Jogos que NUNCA devo minerar (um por linha)</label><textarea id="exclude" onchange="saveSoon()"></textarea></div>
-   <div><label class="l">💜 Canais favoritos</label><textarea id="favorite_channels" onchange="saveSoon()"></textarea></div>
-   <div><label class="l">⛔ Canais bloqueados</label><textarea id="blocked_channels" onchange="saveSoon()"></textarea></div>
-   <div><label class="l">⏰ Só minerar entre (hora inicial → final · -1 = o dia todo)</label><div style="display:flex;gap:8px;align-items:center"><input type="number" id="hours_start" min="-1" max="23" style="width:90px" onchange="saveSoon()"> → <input type="number" id="hours_end" min="-1" max="23" style="width:90px" onchange="saveSoon()"></div></div>
-   <div><label class="l">Discord webhook</label><input type="text" id="discord_webhook" style="width:100%" onchange="saveSoon()"></div>
-   <div><label class="l">ntfy (tópico)</label><input type="text" id="ntfy_topic" style="width:100%" onchange="saveSoon()"></div></div></details>
+  <div class="card" style="margin-top:18px"><h2>🎮 Jogos: o que minerar</h2>
+   <p class="hint">Todos os jogos com campanha aparecem aqui automaticamente. Escolha <b>⭐ Prioridade</b> (minera primeiro), <b>Normal</b> ou <b>🚫 Bloquear</b> (nunca minera).</p>
+   <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap"><input type="text" id="gq" placeholder="Buscar jogo…" oninput="renderGameList()" style="flex:1;min-width:200px">
+    <label style="display:flex;gap:7px;align-items:center;color:var(--mut);font-size:13px"><input type="checkbox" id="gLinked" checked onchange="renderGameList()"> só os que posso minerar</label></div>
+   <div id="gameList" class="glist"></div></div>
+  <div class="card" style="margin-top:18px"><h2>📺 Canais: favoritos e bloqueados</h2>
+   <p class="hint">Escolha um jogo, veja quem está ao vivo com drops agora e marque <b>♥ favorito</b> (o bot prefere esses) ou <b>⛔ bloquear</b> (nunca assiste).</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><select id="chGame" style="flex:1;min-width:220px"></select><button class="b" onclick="loadChannels()">Ver canais ao vivo</button></div>
+   <div id="chList"></div>
+   <div class="two" style="margin-top:14px"><div><label class="l">💜 Favoritos</label><div id="favChips" class="chips"></div></div><div><label class="l">⛔ Bloqueados</label><div id="blkChips" class="chips"></div></div></div>
+   <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input type="text" id="chManual" placeholder="Adicionar canal pelo nome…" style="flex:1;min-width:200px"><button class="b sec" onclick="addCh('fav')">♥ Favorito</button><button class="b sec" onclick="addCh('blk')">⛔ Bloquear</button></div></div>
+  <div class="card" style="margin-top:18px"><h2>⏰ Horário e avisos</h2>
+   <label class="opt" style="border:0;padding-top:0"><input type="checkbox" id="h24" onchange="hoursChange()"><div><b>Minerar o dia todo</b><span class="sm">Desmarque para escolher um horário.</span></div></label>
+   <div id="hoursBox" style="display:none;gap:10px;align-items:center;margin:4px 0 14px">Das <select id="hours_start" onchange="hoursChange()"></select> até <select id="hours_end" onchange="hoursChange()"></select></div>
+   <div style="margin:4px 0 16px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:0"><b>📁 Pasta de dados</b><div class="sm" id="dataPath" style="word-break:break-all"></div></div><button class="b sec xs" onclick="openData()">Abrir pasta</button></div>
+   <div class="two"><div><label class="l">Aviso no Discord (webhook)</label><input type="text" id="discord_webhook" style="width:100%" onchange="saveSoon()" placeholder="https://discord.com/api/webhooks/…"></div>
+   <div><label class="l">Aviso no celular (ntfy, tópico)</label><input type="text" id="ntfy_topic" style="width:100%" onchange="saveSoon()"></div></div></div>
  </section>
 </main>
 <div class="toast" id="toast"></div>
@@ -178,23 +204,32 @@ const fmtMin=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?`
 const fmtN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+"K":n;
 const fmtD=iso=>iso?new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
 const pct=d=>d.required?Math.min(100,d.current/d.required*100):0;
+const SHOT=location.search.includes("shot");const who=s=>SHOT?"seu_usuario":s;
+const ACC=()=>S.accounts.find(a=>a.name==localStorage.acc)||S.accounts[0];
 const prio=()=>(CFG?.priority||[]);const isPrio=g=>prio().some(x=>x.toLowerCase()==g.toLowerCase());
 const thumb=l=>`https://static-cdn.jtvnw.net/previews-ttv/live_user_${encodeURIComponent(l.toLowerCase())}-440x248.jpg`;
 const STATUS={mining:["ok","Minerando"],login_required:["bad","Desconectado"],paused:["mid","Pausado"],idle:["mid","Aguardando"],loading:["mid","Carregando"],starting:["mid","Iniciando"],no_channel:["mid","Sem canal"],outside_hours:["mid","Fora do horário"],needs_update:["bad","Atualizar hashes"],integrity:["bad","Anti-bot"]};
 
-function groups(){const m=new Map();S.accounts.forEach(a=>a.campaigns.forEach(c=>{let g=m.get(c.game);
+function groups(){const m=new Map();[ACC()].forEach(a=>a.campaigns.forEach(c=>{let g=m.get(c.game);
  if(!g)g=m.set(c.game,{game:c.game,box:c.box,camps:[],drops:[],linked:false,link:"",minutes:0,end:null,done:0}).get(c.game);
  if(g.camps.some(x=>x.id==c.id))return;g.camps.push(c);g.drops.push(...c.drops);
  if(c.linked){g.linked=true;g.minutes+=c.minutes_left}else if(!g.link)g.link=c.link||"";
  if(c.end&&(!g.end||c.end<g.end))g.end=c.end;g.done+=c.drops.filter(d=>d.claimed).length}));return[...m.values()]}
 
 /* ---------- topo ---------- */
-function paintTop(){const a=S.accounts[0];if(!a)return;const[st,lab]=STATUS[a.status]||["mid",a.status];
- $("user").innerHTML=(a.login?`${avatar(a.login)}<div><b>${esc(a.login)}</b><small>${S.accounts.length>1?S.accounts.length+" contas":"conta principal"}</small></div>`:"")+
+function paintTop(){const a=ACC();if(!a)return;const[st,lab]=STATUS[a.status]||["mid",a.status];
+ const dot=s=>({ok:"var(--ok)",bad:"var(--err)",mid:"var(--warn)"})[(STATUS[s]||["mid"])[0]];
+ $("user").innerHTML=`<div class="acc"><button class="accb" onclick="$('accm').classList.toggle('open')">${a.login?avatar(who(a.login)):avatar("?")}<div style="text-align:left"><b>${esc(who(a.login||a.name))}</b><small>${S.accounts.length>1?"conta "+(S.accounts.indexOf(a)+1)+" de "+S.accounts.length:"conta principal"}</small></div></button><button class="b sec xs swb" onclick="$('accm').classList.toggle('open')">⇄ Contas</button>
+  <div class="accm" id="accm"><div class="sm" style="padding:6px 10px">Suas contas</div>${S.accounts.map(x=>`<button class="ai ${x.name==a.name?"cur":""}" onclick="pickAcc(${jq(x.name)})"><span class="d" style="background:${dot(x.status)}"></span><span class="grow" style="text-align:left">${esc(who(x.login||x.name))}<small class="sm" style="display:block">${(STATUS[x.status]||["","?"])[1]}</small></span>${x.name==a.name?"✓":""}</button>`).join("")}<hr><button class="ai" onclick="addAcc()">＋ Adicionar outra conta</button><button class="ai" onclick="relogin()">↻ Entrar com outra conta da Twitch</button>${a.status!="login_required"?`<button class="ai" style="color:var(--err)" onclick="logout()">⎋ Desconectar esta conta</button>`:""}</div></div>`+
  `<span class="conn ${st}">${lab}</span>`+(a.status!="login_required"?`<select onchange="pauseSel(this)" title="Pausar"><option value="">⏸ Pausar…</option>${a.paused?'<option value="0">▶ Retomar</option>':""}<option value="30">30 min</option><option value="60">1 hora</option><option value="180">3 horas</option><option value="480">8 horas</option></select>`:"");
  if(S.update.latest){$("banner").style.display="block";$("banner").innerHTML=`Nova versão ${esc(S.update.latest)} disponível — <a style="color:#fff;text-decoration:underline" target="_blank" href="${esc(S.update.url)}">baixar</a>`}
  $("gamelist").innerHTML=groups().map(g=>`<option value="${esc(g.game)}">`).join("")}
-const pauseSel=s=>{if(s.value!=="")pause(S.accounts[0].name,+s.value);s.value=""};
+async function relogin(){$("accm").classList.remove("open");go("home");await api("/api/login",{account:ACC().name});toast("Abrindo o navegador para o login…");tick()}
+async function logout(){$("accm").classList.remove("open");if(!confirm("Desconectar esta conta da Twitch? O bot para de minerar nela."))return;await api("/api/logout",{account:ACC().name});tick()}
+function pickAcc(n){localStorage.acc=n;$("accm")?.classList.remove("open");paint()}
+document.addEventListener("click",e=>{if(!e.target.closest(".acc"))$("accm")?.classList.remove("open")});
+async function openData(){const r=await api("/api/open-data",{});r.error?alert(r.error):toast("📁 Pasta aberta")}
+const pauseSel=s=>{if(s.value!=="")pause(ACC().name,+s.value);s.value=""};
 
 /* ---------- início ---------- */
 function loginBlock(a){const li=a.login_info;
@@ -220,27 +255,34 @@ function hero(a){const c=a.current||{};
    <div class="sm" style="margin-top:10px">Sem baixar vídeo: o bot só avisa a Twitch que você está assistindo.</div>
    <a class="b sec xs" style="display:inline-block;margin-top:10px;text-decoration:none;color:#fff" target="_blank" rel="noopener" href="https://twitch.tv/${esc(c.channel)}">Abrir canal ↗</a></div></div>`}
 
-function queue(a){if(!a.queue||!a.queue.length)return "";
- return `<div class="card"><h2>Fila de mineração</h2><p class="hint">Nesta ordem. Mude com a ★ na aba Jogos ou em Ajustes.</p><div class="queue">${a.queue.map((q,i)=>`<div class="qc"><div class="qh" style="background-image:url('${esc(q.box)}')"><span class="rank">#${i+1}</span><b>${esc(q.game)}</b></div>
+function queueGames(a){const seen=new Set();return(a.queue||[]).filter(q=>!seen.has(q.game)&&seen.add(q.game))}
+async function moveQ(i,d){const a=ACC(),qg=queueGames(a).map(q=>q.game),j=i+d;if(j<0||j>=qg.length)return;[qg[i],qg[j]]=[qg[j],qg[i]];
+ const low=g=>g.toLowerCase();const rest=prio().filter(p=>!qg.some(g=>low(g)==low(p)));
+ CFG.priority=[...qg,...rest];renderPrio();await api("/api/settings",{priority:CFG.priority});toast("✔ Ordem alterada: o bot ajusta em até 1 minuto");tick()}
+async function topQ(i){const a=ACC(),qg=queueGames(a).map(q=>q.game);while(i>0){[qg[i],qg[i-1]]=[qg[i-1],qg[i]];i--}
+ const rest=prio().filter(p=>!qg.some(g=>g.toLowerCase()==p.toLowerCase()));CFG.priority=[...qg,...rest];renderPrio();await api("/api/settings",{priority:CFG.priority});toast("✔ Movido para o topo");tick()}
+function queue(a){const qs=queueGames(a);if(!qs.length)return "";
+ return `<div class="card"><h2>Fila de mineração</h2><p class="hint">É a ordem em que o bot minera. Use as setas <b>◀ ▶</b> para mudar: o que você colocar na frente vira prioridade.</p><div class="queue">${qs.map((q,i)=>`<div class="qc"><div class="qh" style="background-image:url('${esc(q.box)}')"><span class="rank">#${i+1}</span><b>${esc(q.game)}</b></div>
  <div class="qb"><div class="sm">${esc(q.name)}</div>${q.drop?`<div class="mini">${q.drop.image?`<img loading="lazy" src="${esc(q.drop.image)}">`:'<div class="ph2"></div>'}<div class="grow" style="min-width:0"><div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(q.drop.benefit||q.drop.name)}</div><div class="bar"><i style="width:${pct(q.drop)}%"></i></div><span class="sm">${q.drop.current}/${q.drop.required} min</span></div></div>`:""}
- <div class="sm" style="margin-top:8px">⏱ ${fmtMin(q.minutes_left)} no total</div></div></div>`).join("")}</div></div>`}
+ <div class="sm" style="margin:8px 0">⏱ ${fmtMin(q.minutes_left)} no total</div>
+ <div class="qa"><button class="b sec xs" title="Mover para trás" ${i==qs.length-1?"disabled":""} onclick="moveQ(${i},1)">▶</button><button class="b sec xs" title="Mover para frente" ${i==0?"disabled":""} onclick="moveQ(${i},-1)">◀</button>${i>0?`<button class="b xs" onclick="topQ(${i})">⏫ Minerar este primeiro</button>`:`<span class="sm" style="align-self:center">▶ próximo a minerar</span>`}</div></div></div>`).join("")}</div></div>`}
 
 function side(a){const c=a.current||{};
  const chs=(a.channels||[]).map(h=>`<div class="ch ${h.login==c.channel?"cur":""}">${avatar(h.login,40)}<div class="grow"><b><span>${esc(h.login)}</span><span class="tag">DROPS</span></b><div class="sm">${esc(h.game)} · ${esc(h.title)}</div></div><div class="view">${ico("eye")}${fmtN(h.viewers)}</div></div>`).join("");
- const logs=a.logs.map(l=>`<div class="${l.level=="error"?"e":l.level=="warn"?"w":""}"><span class="t">${l.t}</span> ${esc(l.msg)}</div>`).join("");
+ const logs=a.logs.filter(l=>!SHOT||!/Login ok/.test(l.msg)).map(l=>`<div class="${l.level=="error"?"e":l.level=="warn"?"w":""}"><span class="t">${l.t}</span> ${esc(l.msg)}</div>`).join("");
  return `<div class="card"><h2>Canais</h2>${chs||`<div class="sm" style="padding:10px 0">Nenhum canal sendo acompanhado agora.</div>`}</div>
   <div class="card"><h2>Saída</h2><div class="out" id="out">${logs}</div></div>`}
 
-function paintHome(){const gs=groups(),a=S.accounts[0],claimed=gs.reduce((n,g)=>n+g.done,0),hist=S.accounts.reduce((n,x)=>n+x.history.length,0);
+function paintHome(){const gs=groups(),a=ACC(),claimed=gs.reduce((n,g)=>n+g.done,0),hist=a.history.length;
  const stat=(ic,n,l)=>`<div class="stat"><div class="ic">${ico(ic)}</div><div><b>${n}</b><span>${l}</span></div></div>`;
  const keep=$("out"),atBottom=!keep||keep.scrollTop+keep.clientHeight>=keep.scrollHeight-30;
  $("t-home").innerHTML=`<div class="stats">${stat("ok",gs.filter(g=>g.linked).length,"jogos que posso minerar")}${stat("link",gs.filter(g=>!g.linked).length,"precisam vincular conta")}${stat("gift",hist||claimed,"drops resgatados")}${stat("games",gs.reduce((n,g)=>n+g.drops.length,0),"drops disponíveis")}</div>
   <div class="dash"><div class="stack"><div class="card"><h2>Progresso da campanha</h2>${hero(a)}</div>${queue(a)}${S.accounts.length>1?"":""}</div><div class="stack">${side(a)}</div></div>
-  <div style="margin-top:18px"><button class="b sec" onclick="addAcc()">+ Adicionar outra conta</button></div>`;
+  ${S.accounts.length>1?`<p class="hint" style="margin-top:16px">Você tem ${S.accounts.length} contas minerando ao mesmo tempo, cada uma com seus próprios jogos vinculados e progresso. Troque de conta no topo. Os <b>Ajustes</b> (prioridade, bloqueios) valem para todas.</p>`:`<p class="hint" style="margin-top:16px">Quer minerar com outra conta da Twitch também? Use <b>▾</b> no topo → <b>Adicionar outra conta</b>.</p>`}`;
  const o=$("out");if(o&&atBottom)o.scrollTop=o.scrollHeight}
 
 /* ---------- inventário ---------- */
-function paintInv(){const seen=new Map();S.accounts.forEach(a=>a.campaigns.forEach(c=>{if(c.linked&&!seen.has(c.id))seen.set(c.id,c)}));
+function paintInv(){const seen=new Map();[ACC()].forEach(a=>a.campaigns.forEach(c=>{if(c.linked&&!seen.has(c.id))seen.set(c.id,c)}));
  let list=[...seen.values()];const going=c=>c.drops.some(d=>d.current>0&&!d.claimed),won=c=>c.drops.some(d=>d.claimed);
  const cnt={going:list.filter(going).length,won:list.filter(won).length,all:list.length};
  let f=INVF;list=list.filter(c=>f=="all"||(f=="going"?going(c):won(c)));list.sort((a,b)=>(a.end||"z").localeCompare(b.end||"z"));
@@ -255,19 +297,30 @@ function renderCamps(){if(!S)return;let gs=groups();const q=$("q").value.toLower
  $("campHint").textContent={ready:"Contas já vinculadas: o bot minera estes. Clique na ★ para dar prioridade.",link:"Vincule sua conta do jogo na Twitch (botão no cartão); depois de vincular, aparece em “Posso minerar” em até 30 min.",all:""}[FILTER];
  gs=gs.filter(g=>(FILTER=="all"||(FILTER=="ready")==g.linked)&&(!q||g.game.toLowerCase().includes(q)));
  const s=$("sort").value;gs.sort((a,b)=>(isPrio(b.game)-isPrio(a.game))||(s=="az"?a.game.localeCompare(b.game):s=="min"?a.minutes-b.minutes:(a.end||"z").localeCompare(b.end||"z")));
- $("camps").innerHTML=gs.length?`<div class="grid">${gs.map(g=>`<div class="gc"><div class="gart">${esc(g.game[0]||"?")}${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:""}
+ const plat=FILTER=="link"?platforms(gs):"";
+ $("camps").innerHTML=plat+(gs.length?`<div class="grid">${gs.map(g=>`<div class="gc"><div class="gart">${esc(g.game[0]||"?")}${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:""}
   <button class="star ${isPrio(g.game)?"on":""}" title="Prioridade" onclick='toggleStar(${jq(g.game)})'>${isPrio(g.game)?"★":"☆"}</button>
   <span class="badge ${g.linked?"ok":"no"}">${g.linked?"✅ pronto":"🔗 vincular"}</span></div>
   <div class="ginfo"><b title="${esc(g.game)}">${esc(g.game)}</b><div class="sm">${g.drops.length} drops${g.end?" · até "+new Date(g.end).toLocaleDateString("pt-BR"):""}</div>
   ${g.linked?`<div class="sm">${fmtMin(g.minutes)} restantes</div>`:`<a class="b xs" style="display:inline-block;margin-top:8px;text-decoration:none;color:#fff" target="_blank" rel="noopener" href="${esc(g.link||"https://www.twitch.tv/drops/campaigns")}">Vincular conta ↗</a>`}
   <details><summary>Ver drops</summary><div class="drops">${g.drops.map(d=>`<div class="dr ${d.claimed?"done":""}">${d.image?`<img loading="lazy" src="${esc(d.image)}">`:""}<div class="grow"><div style="font-size:12.5px;font-weight:700">${esc(d.benefit||d.name)}</div><div class="bar"><i style="width:${pct(d)}%"></i></div><span class="sm">${d.current}/${d.required} min${d.claimed?" ✔":""}</span></div></div>`).join("")}</div></details></div></div>`).join("")}</div>`
-  :`<div class="empty"><span class="em">🎮</span>${S.accounts.some(a=>a.status=="login_required")?"Faça login para ver os jogos.":"Nenhum jogo aqui."}</div>`}
+  :`<div class="empty"><span class="em">🎮</span>${ACC().status=="login_required"?"Faça login para ver os jogos.":"Nenhum jogo aqui."}</div>`)}
+
+const PNAME={"ea":"EA","battle":"Battle.net","ubisoft":"Ubisoft","steampowered":"Steam","epicgames":"Epic Games","riotgames":"Riot Games","wargaming":"Wargaming","bungie":"Bungie","blizzard":"Blizzard"};
+function platOf(u){try{const h=new URL(u).hostname.split(".");const k=h.length>1?h[h.length-2]:h[0];return PNAME[k]||k.charAt(0).toUpperCase()+k.slice(1)}catch(e){return "Outros"}}
+function platforms(gs){const m=new Map();gs.forEach(g=>{const l=g.link||"https://www.twitch.tv/drops/campaigns",k=platOf(l);if(!m.has(k))m.set(k,{k,link:l,games:[]});m.get(k).games.push(g.game)});
+ const a=[...m.values()].sort((x,y)=>y.games.length-x.games.length);if(!a.length)return "";
+ return `<div class="card" style="margin-bottom:18px"><h2>🔗 Vincule por plataforma</h2><p class="hint">Uma vinculação vale para todos os jogos da mesma plataforma. Na página que abrir, <b>entre ou crie</b> a conta do jogo e autorize a Twitch. Depois volte aqui: o painel atualiza sozinho.</p>
+ <div class="plat">${a.map(p=>`<div class="pl"><div><b>${esc(p.k)}</b><div class="sm">${p.games.length} jogo${p.games.length>1?"s":""}: ${esc(p.games.slice(0,3).join(", "))}${p.games.length>3?"…":""}</div></div><a class="b xs" style="text-decoration:none;color:#fff" target="_blank" rel="noopener" href="${esc(p.link)}">Vincular / criar conta ↗</a></div>`).join("")}</div>
+ <div style="margin-top:12px"><button class="b sec xs" onclick="refreshCamps()">↻ Já vinculei, atualizar agora</button></div></div>`}
+async function refreshCamps(){await api("/api/refresh",{});toast("Atualizando campanhas…")}
+let LASTREF=0;window.addEventListener("focus",()=>{if(S&&FILTER=="link"&&CUR=="camps"&&Date.now()-LASTREF>45000){LASTREF=Date.now();refreshCamps()}});
 
 /* ---------- histórico ---------- */
-function paintHist(){const h=S.accounts.flatMap(a=>a.history.map(x=>({...x,acc:a.name}))).sort((a,b)=>b.ts-a.ts);
+function paintHist(){const h=[ACC()].flatMap(a=>a.history.map(x=>({...x,acc:a.name}))).sort((a,b)=>b.ts-a.ts);
  $("t-hist").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0">Drops resgatados pelo bot</h2>${h.length?`<button class="b sec xs" onclick="csv()">⬇ Exportar CSV</button>`:""}</div>`+
  (h.length?h.map(x=>`<div class="hrow">${x.image?`<img loading="lazy" src="${esc(x.image)}">`:'<div class="ph2"></div>'}<div class="grow"><b>${esc(x.benefit)}</b><div class="sm">${esc(x.game)} · ${esc(x.campaign)}</div></div><div class="sm">${new Date(x.ts*1000).toLocaleString("pt-BR")}</div></div>`).join(""):`<div class="empty"><span class="em">🎁</span>Nenhum resgate ainda. Quando o bot resgatar um drop, ele aparece aqui.</div>`)+`</div>`}
-function csv(){const h=S.accounts.flatMap(a=>a.history.map(x=>({...x,acc:a.name})));const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+function csv(){const h=[ACC()].flatMap(a=>a.history.map(x=>({...x,acc:a.name})));const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const t=["data,conta,jogo,campanha,drop"].concat(h.map(x=>[new Date(x.ts*1000).toISOString(),x.acc,x.game,x.campaign,x.benefit].map(q).join(","))).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="drops.csv";a.click()}
 
@@ -278,20 +331,49 @@ const mv=(i,d)=>{const p=[...prio()],j=i+d;if(j<0||j>=p.length)return;[p[i],p[j]
 const rm=i=>{const p=[...prio()];p.splice(i,1);setPrio(p)};
 function addPrio(){const v=$("padd").value.trim();if(!v||isPrio(v))return;$("padd").value="";setPrio([...prio(),v])}
 function toggleStar(g){const p=[...prio()],i=p.findIndex(x=>x.toLowerCase()==g.toLowerCase());i>=0?p.splice(i,1):p.push(g);setPrio(p)}
-async function loadSettings(){CFG=await api("/api/settings");const l=k=>$(k).value=(CFG[k]||[]).join("\n");
- ["exclude","favorite_channels","blocked_channels"].forEach(l);["mode","hours_start","hours_end","discord_webhook","ntfy_topic"].forEach(k=>$(k).value=CFG[k]);
- ["mine_others","only_favorites","auto_update_manifest"].forEach(k=>$(k).checked=CFG[k]);renderPrio()}
-function saveSoon(){clearTimeout(timer);timer=setTimeout(async()=>{const l=k=>$(k).value.split("\n").map(x=>x.trim()).filter(Boolean);
- await api("/api/settings",{exclude:l("exclude"),favorite_channels:l("favorite_channels"),blocked_channels:l("blocked_channels"),mode:$("mode").value,hours_start:+$("hours_start").value,hours_end:+$("hours_end").value,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});toast("✔ Salvo")},400)}
+async function loadSettings(){CFG=await api("/api/settings");
+ ["mode","discord_webhook","ntfy_topic"].forEach(k=>$(k).value=CFG[k]);
+ ["mine_others","only_favorites","auto_update_manifest"].forEach(k=>$(k).checked=CFG[k]);renderPrio();hoursInit();renderChips()}
+function saveSoon(){clearTimeout(timer);timer=setTimeout(async()=>{
+ await api("/api/settings",{mode:$("mode").value,hours_start:CFG.hours_start,hours_end:CFG.hours_end,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});toast("✔ Salvo")},400)}
+
+/* ---------- jogos & canais (Ajustes) ---------- */
+const lst=k=>CFG?.[k]||[];const inL=(k,v)=>lst(k).some(x=>x.toLowerCase()==v.toLowerCase());
+const state=g=>inL("priority",g)?"p":inL("exclude",g)?"b":"n";
+async function setGame(g,s){const f=k=>lst(k).filter(x=>x.toLowerCase()!=g.toLowerCase());
+ CFG.priority=f("priority");CFG.exclude=f("exclude");if(s=="p")CFG.priority.push(g);if(s=="b")CFG.exclude.push(g);
+ await api("/api/settings",{priority:CFG.priority,exclude:CFG.exclude});renderGameList();renderPrio();toast("✔ Salvo")}
+function renderGameList(){if(!S||!$("gameList"))return;const q=$("gq").value.toLowerCase(),only=$("gLinked").checked;
+ let gs=groups().filter(g=>(!only||g.linked)&&(!q||g.game.toLowerCase().includes(q)));
+ gs.sort((a,b)=>({p:0,n:1,b:2}[state(a.game)]-{p:0,n:1,b:2}[state(b.game)])||(b.linked-a.linked)||a.game.localeCompare(b.game));
+ $("gameList").innerHTML=gs.length?gs.map(g=>{const s=state(g.game);return `<div class="gr ${g.linked?"":"off"}">${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:'<div class="ph3"></div>'}<div class="grow" style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.game)}</b><span class="sm">${g.linked?g.drops.length+" drops · "+fmtMin(g.minutes):"🔗 conta não vinculada"}</span></div>
+  <div class="tri"><button class="p ${s=="p"?"on":""}" onclick='setGame(${jq(g.game)},"p")'>⭐ Prioridade</button><button class="n ${s=="n"?"on":""}" onclick='setGame(${jq(g.game)},"n")'>Normal</button><button class="b ${s=="b"?"on":""}" onclick='setGame(${jq(g.game)},"b")'>🚫 Bloquear</button></div></div>`}).join(""):`<div class="sm">${ACC().status=="login_required"?"Faça login para ver os jogos.":"Nenhum jogo encontrado."}</div>`;
+ const sel=$("chGame"),cur=sel.value;sel.innerHTML=groups().filter(g=>g.linked).map(g=>`<option>${esc(g.game)}</option>`).join("");if(cur)sel.value=cur}
+function renderChips(){const mk=(k,c)=>lst(k).map(x=>`<span class="chip ${c}">${esc(x)}<button title="Remover" onclick='rmCh(${jq(k)},${jq(x)})'>✕</button></span>`).join("")||'<span class="sm">Nenhum</span>';
+ $("favChips").innerHTML=mk("favorite_channels","");$("blkChips").innerHTML=mk("blocked_channels","blk")}
+async function chSet(k,v,on){const o=k=="favorite_channels"?"blocked_channels":"favorite_channels";
+ CFG[k]=lst(k).filter(x=>x.toLowerCase()!=v.toLowerCase());CFG[o]=lst(o).filter(x=>x.toLowerCase()!=v.toLowerCase());if(on)CFG[k].push(v);
+ await api("/api/settings",{favorite_channels:CFG.favorite_channels,blocked_channels:CFG.blocked_channels});renderChips();if(LASTCH)drawChannels();toast("✔ Salvo")}
+const rmCh=(k,v)=>chSet(k,v,false);
+function addCh(w){const v=$("chManual").value.trim().toLowerCase().replace(/^@/,"");if(!v)return;$("chManual").value="";chSet(w=="fav"?"favorite_channels":"blocked_channels",v,true)}
+let LASTCH=null;
+async function loadChannels(){const g=$("chGame").value;if(!g)return;$("chList").innerHTML='<div class="sm">Buscando…</div>';
+ const r=await api("/api/channels?game="+encodeURIComponent(g));LASTCH=r.error?[]:r.channels;if(r.error)$("chList").innerHTML='<div class="sm">Erro: '+esc(r.error)+"</div>";else drawChannels()}
+function drawChannels(){$("chList").innerHTML=LASTCH.length?LASTCH.map(c=>{const f=inL("favorite_channels",c.login),b=inL("blocked_channels",c.login);
+ return `<div class="cr">${avatar(c.login,38)}<div class="grow" style="min-width:0"><b>${esc(c.name)}</b><div class="sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</div></div><div class="view">${ico("eye")}${fmtN(c.viewers)}</div>
+ <button class="b xs ${f?"":"sec"}" onclick='chSet("favorite_channels",${jq(c.login)},${!f})'>${f?"♥ Favorito":"♡ Favoritar"}</button><button class="b xs ${b?"":"sec"}" style="${b?"background:var(--err)":""}" onclick='chSet("blocked_channels",${jq(c.login)},${!b})'>${b?"⛔ Bloqueado":"⛔"}</button></div>`}).join(""):'<div class="sm">Ninguém ao vivo com drops neste jogo agora.</div>'}
+function hoursInit(){const o=Array.from({length:24},(_,h)=>`<option value="${h}">${String(h).padStart(2,"0")}:00</option>`).join("");$("hours_start").innerHTML=o;$("hours_end").innerHTML=o;
+ const all=CFG.hours_start<0||CFG.hours_end<0;$("h24").checked=all;$("hoursBox").style.display=all?"none":"flex";if(!all){$("hours_start").value=CFG.hours_start;$("hours_end").value=CFG.hours_end}}
+function hoursChange(){const all=$("h24").checked;$("hoursBox").style.display=all?"none":"flex";CFG.hours_start=all?-1:+$("hours_start").value;CFG.hours_end=all?-1:+$("hours_end").value;saveSoon()}
 
 /* ---------- geral ---------- */
 function paint(){if(!S)return;paintTop();const t=CUR||"home";
  if(t=="home"&&!document.activeElement?.closest("#t-home input"))paintHome();
- if(t=="inv")paintInv();if(t=="camps"&&!document.activeElement?.matches("#q"))renderCamps();if(t=="hist")paintHist()}
-async function tick(){try{S=await api("/api/state");paint()}catch(e){}}
+ if(t=="inv")paintInv();if(t=="camps"&&!document.activeElement?.matches("#q"))renderCamps();if(t=="hist")paintHist();if(t=="cfg"&&!document.activeElement?.matches("#gq,#chManual,select,input"))renderGameList()}
+async function tick(){try{S=await api("/api/state");if($("dataPath"))$("dataPath").textContent=S.data_dir||"";paint()}catch(e){}}
 const login=a=>api("/api/login",{account:a}).then(tick);
 const pause=(a,m)=>api("/api/pause",{account:a,minutes:m}).then(tick);
 async function sendToken(a){const r=await api("/api/token",{account:a,token:$("tk-"+a).value});r.error?alert(r.error):toast("Token enviado");tick()}
 async function addAcc(){const n=prompt("Nome da nova conta (letras/números):");if(n){const r=await api("/api/account",{name:n});if(r.error)alert(r.error);tick()}}
-CUR="home";loadSettings();tick();setInterval(tick,3000);
+CUR="home";loadSettings();tick().then(()=>{const h=location.hash.slice(1);if(["inv","camps","hist","cfg"].includes(h))go(h)});setInterval(tick,3000);
 </script></body></html>

@@ -130,7 +130,10 @@ class App:
         r.add_post("/api/login", self.h_login)
         r.add_post("/api/account", self.h_account)
         r.add_post("/api/token", self.h_token)
+        r.add_post("/api/logout", self.h_logout)
         r.add_post("/api/pause", self.h_pause)
+        r.add_get("/api/channels", self.h_channels)
+        r.add_post("/api/open-data", self.h_open_data)
         r.add_get("/api/settings", self.h_get_settings)
         r.add_post("/api/settings", self.h_set_settings)
         r.add_post("/api/refresh", self.h_refresh)
@@ -153,7 +156,7 @@ class App:
 
     async def h_state(self, req):
         return web.json_response({
-            "version": __version__, "manifest": self.manifest.updated, "update": self.update_info,
+            "version": __version__, "data_dir": str(self.root), "manifest": self.manifest.updated, "update": self.update_info,
             "accounts": [m.snapshot() for m in self.miners.values()],
         })
 
@@ -170,11 +173,52 @@ class App:
         self.add_account(name).begin_login()
         return web.json_response({"ok": True})
 
+    async def h_logout(self, req):
+        self._miner(await req.json()).logout()
+        return web.json_response({"ok": True})
+
     async def h_token(self, req):
         j = await req.json()
         ok = await self._miner(j).submit_token(str(j.get("token", "")))
         return web.json_response({"ok": ok} if ok else {"error": "não achei um token válido no texto"},
                                  status=200 if ok else 400)
+
+    async def h_channels(self, req):
+        """Canais ao vivo com drops de um jogo (para escolher favoritos/bloqueados)."""
+        game = req.query.get("game", "").casefold()
+        for m in self.miners.values():
+            for c in m.campaigns:
+                if c.game.casefold() == game and c.slug:
+                    try:
+                        r = await m.gql.run("GameDirectory", slug=c.slug)
+                    except Exception as e:  # noqa: BLE001
+                        return web.json_response({"error": str(e)}, status=502)
+                    edges = (((r.get("data") or {}).get("game") or {}).get("streams") or {}).get("edges") or []
+                    out = []
+                    for e in edges:
+                        n = e.get("node") or {}
+                        b = n.get("broadcaster") or {}
+                        if b.get("login"):
+                            out.append({"login": b["login"].lower(), "name": b.get("displayName") or b["login"],
+                                        "viewers": n.get("viewersCount", 0), "title": n.get("title") or ""})
+                    return web.json_response({"channels": out})
+        return web.json_response({"channels": []})
+
+    async def h_open_data(self, req):
+        """Abre a pasta de dados no explorador de arquivos (só quando o painel é local)."""
+        import os
+        import subprocess
+        import sys
+        if self.settings.host not in ("127.0.0.1", "localhost", "::1") or req.remote not in ("127.0.0.1", "::1"):
+            return web.json_response({"error": "só disponível no próprio computador"}, status=403)
+        path = str(self.root)
+        if sys.platform == "win32":
+            os.startfile(path)  # noqa: S606
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", path])
+        else:
+            subprocess.Popen(["xdg-open", path])
+        return web.json_response({"ok": True, "path": path})
 
     async def h_pause(self, req):
         j = await req.json()
@@ -219,12 +263,13 @@ def run_server(host: str | None, port: int | None, open_browser: bool = True) ->
         raise SystemExit("Por segurança, defina uma senha em settings.json ('password') "
                          "antes de expor o painel fora do localhost.")
     if _port_busy(host, port):                      # já está rodando: só abre o painel
-        print(f"Tosco Drops Mine já está aberto em http://127.0.0.1:{port}")
+        print(f"Tosco Twitch Drops Mine já está aberto em http://127.0.0.1:{port}")
         if open_browser:
             webbrowser.open(f"http://127.0.0.1:{port}", new=2)
         return
     print("=" * 56)
-    print(f"  Tosco Drops Mine v{__version__}")
+    print(f"  Tosco Twitch Drops Mine v{__version__}")
+    print("  Farm de drops da Twitch (twitch.tv)")
     print(f"  Painel: http://127.0.0.1:{port}")
     print("  Deixe esta janela aberta enquanto minera.")
     print("  Para parar: feche esta janela (ou Ctrl+C).")

@@ -76,7 +76,7 @@ class Campaign:
         got = sum(min(d.current, d.required) if not d.claimed else d.required for d in self.drops)
         box = re.sub(r"-\d+x\d+(\.\w+)$", r"-285x380\1", self.box_url) if self.box_url else ""
         return {"id": self.id, "name": self.name, "game": self.game, "linked": self.linked,
-                "box": box, "link": self.link, "acl": [c["login"] for c in self.channels], "percent": round(got / total * 100),
+                "box": box, "slug": self.slug, "link": self.link, "acl": [c["login"] for c in self.channels], "percent": round(got / total * 100),
                 "end": self.end.isoformat() if self.end.year < 9999 else None,
                 "minutes_left": self.minutes_left(now), "drops": [d.to_json() for d in self.drops]}
 

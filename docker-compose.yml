@@ -4,6 +4,6 @@ services:
     container_name: tosco-drops
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8080:8080"   # só localhost; use proxy reverso + senha para acesso externo
+      - "127.0.0.1:8787:8787"   # só localhost; use proxy reverso + senha para acesso externo
     volumes:
       - ./data:/data

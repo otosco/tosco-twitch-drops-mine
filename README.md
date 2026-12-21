@@ -1,50 +1,47 @@
 # Tosco Twitch Drops Mine
 
-Minerador de drops da Twitch **sem abrir vídeo**, com painel web, login pelo navegador e multi-conta.
-Inspirado em [DevilXD/TwitchDropsMiner](https://github.com/DevilXD/TwitchDropsMiner),
-[rangermix](https://github.com/rangermix/TwitchDropsMiner) e
-[better-drops-miner](https://github.com/hannesweisbach/better-drops-miner).
+**Português** · [English](README.en.md) · [Español](README.es.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md)
+
+Minerador de drops da **Twitch** (twitch.tv) sem abrir vídeo, com painel web, login pelo navegador e multi-conta.
+
+<p align="center"><img src="docs/img/home.png" width="49%" alt="Dashboard"> <img src="docs/img/settings.png" width="49%" alt="Settings"></p>
+<p align="center"><img src="docs/img/games.png" width="49%" alt="Games"> <img src="docs/img/inventory.png" width="49%" alt="Inventory"></p>
 
 ## Baixar e usar (Windows 10/11)
 
-1. Vá em **[Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest)** e baixe **`ToscoDropsMine-windows.exe`**.
-2. Dê dois cliques. Uma janela preta aparece (deixe aberta enquanto minera) e o painel abre no navegador.
-3. Se o Windows mostrar "O Windows protegeu o computador" (o arquivo não é assinado digitalmente): **Mais informações → Executar assim mesmo**.
-
-Não precisa instalar Python nem nada. Para parar, feche a janela preta. Os dados ficam em `%APPDATA%\ToscoDropsMine`.
-
-Outras opções: **Linux/macOS** (arquivos na mesma página de Releases), **Docker** (`docker compose up -d`) ou **Python 3.10+** (`pip install .` e depois `tosco-drops`).
+1. Baixe **`ToscoDropsMine-windows.exe`** em [Releases](https://github.com/otosco/tosco-twitch-drops-mine/releases/latest).
+2. Dê dois cliques. Uma janela preta abre (deixe aberta) e o painel abre no navegador.
+3. Se aparecer "O Windows protegeu o computador": **Mais informações → Executar assim mesmo** (o arquivo não é assinado).
 
 ## Primeiro uso
 
-1. Abra o painel (`http://127.0.0.1:8787`).
-2. Clique em **Entrar na Twitch**: abre uma janela do Chrome/Edge/Brave (perfil limpo). Entre normalmente (senha + 2FA) **na página da Twitch**; a janela fecha sozinha e o app guarda só o token (permissão 600). Sem navegador disponível, há o modo de colar a URL final (`#access_token=…`).
-3. Na aba **Jogos → Precisa vincular**, vincule suas contas de jogo (a Twitch exige; o app não faz isso).
-4. Na aba **Jogos**, clique na ★ dos jogos que quer primeiro. Pronto: a **Fila de mineração** no Início mostra a ordem.
+1. Clique em **Entrar na Twitch** e faça login na página da Twitch (o app nunca vê sua senha).
+2. Em **Jogos → Precisa vincular**, vincule as contas dos jogos (a Twitch exige).
+3. Em **Ajustes**, escolha ⭐ prioridade ou 🚫 bloquear em cada jogo e ♥ favoritar canais.
+4. Pronto: a **Fila de mineração** mostra a ordem, e as setas ◀ ▶ mudam a prioridade.
 
-> Por que navegador e não "login por código"? A Twitch só libera a API de drops para tokens do fluxo do app Android; o token do login por código (TV) autentica mas recebe `dropCampaigns: null`.
+## Recursos
 
-## O que tem de diferente
+- Painel simples: Início, Inventário, Jogos, Histórico e Ajustes (salva sozinho)
+- Jogos e canais carregados automaticamente, com capas
+- Multi-conta com troca em 1 clique
+- Hashes da Twitch autoatualizáveis (só dados, nunca código)
+- Painel só local por padrão, com senha opcional
+- Avisos por Discord e ntfy
 
-- **Painel simples**: Início (fila e o que está minerando), Jogos (um cartão por jogo, filtro "posso minerar / precisa vincular"), Ajustes (salva sozinho).
-- **Hashes autoatualizáveis**: os IDs das consultas da Twitch ficam em `operations.json` (só dados). Quando a Twitch muda e o app recebe `PersistedQueryNotFound`, ele baixa o manifesto novo do repositório, valida o formato e continua, sem você reinstalar. Nunca baixa nem executa código.
-- **Multi-conta** (uma por aba/nome), cada uma com token próprio.
-- **Painel seguro**: escuta só em `127.0.0.1`; para expor na rede exige senha, e bloqueia POST de outras origens (CSRF).
-- Prioridade, exclusão, favoritos/bloqueados, horário de mineração, pausa rápida.
-- Notificações Discord/ntfy ao resgatar drop ou perder sessão.
-- Aviso de nova versão no painel (consulta a API de releases do GitHub).
-- Backoff exponencial, escrita atômica de arquivos, limite de ~6 req/s.
+## Guias
 
-## Ajustes antes de publicar
-
-Os links de atualização (manifesto e releases) apontam para este repositório; se fizer fork, troque `otosco` em `tosco_drops/config.py` e `docker-compose.yml`.
-
-Para lançar: `git tag v0.1.0 && git push --tags`; o workflow gera .exe/Linux/macOS + imagem Docker multi-arquitetura + SHA256.
+- [Instalação e atualizações](docs/pt/instalacao.md)
+- [Login na Twitch e recuperação](docs/pt/login.md)
+- [Jogos, campanhas, inventário e histórico](docs/pt/jogos.md)
+- [Senha do painel e proxy reverso](docs/pt/painel-seguro.md)
+- [Avisos no Discord e ntfy](docs/pt/avisos.md)
+- [Solução de problemas](docs/pt/problemas.md)
 
 ## Avisos honestos
 
-- Usar bot de drops **contraria os Termos da Twitch** na prática; o risco existe mesmo que você nunca tenha sido punido. Use por sua conta.
-- Os hashes embutidos vêm de projetos de referência (out/2026) e **podem estar velhos**; se aparecer "Precisa atualizar hashes", é só publicar um `operations.json` novo no repositório.
-- A Twitch pode pedir verificação anti-bot (`integrity`); o app pausa 30 min em vez de insistir.
+- Bots de drops contrariam os Termos da Twitch na prática; o risco existe mesmo que você nunca tenha sido punido.
+- Os hashes podem ficar velhos; o app tenta se corrigir sozinho.
+- O .exe não é assinado digitalmente.
 
-Veja `docs/MELHORIAS.md` para a análise dos outros projetos e o roadmap.
+MIT · [docs/MELHORIAS.md](docs/MELHORIAS.md)

@@ -48,6 +48,7 @@ class Miner:
         self._login_task: asyncio.Task | None = None
         self._manual: asyncio.Future | None = None
         self._wake = asyncio.Event()
+        self._nochan: dict[str, float] = {}         # campanha -> ignorar até (sem canal ao vivo)
         self._bad: dict[str, float] = {}            # canal -> ignorar até
         self._stream_urls: dict[str, str] = {}
         self._last_inv = self._last_camp = 0.0
@@ -114,6 +115,17 @@ class Miner:
             self.login_info = None
             self._manual = None
             self._wake.set()
+
+    def logout(self) -> None:
+        """Desconecta: apaga o token e para de minerar (para trocar de conta da Twitch)."""
+        self.account.access_token = ""
+        self.account.user_id = self.account.login = ""
+        self.account.save(self.root)
+        self.gql.token = ""
+        self.campaigns, self.channels, self.current = [], [], {}
+        self.status = "login_required"
+        self.say("Desconectado. Entre com outra conta quando quiser.")
+        self._wake.set()
 
     async def submit_token(self, text: str) -> bool:
         """Login manual: usuário cola a URL final ou o token."""
@@ -222,10 +234,13 @@ class Miner:
             return await self._sleep(300)
 
         for camp in ranked:
+            if self._nochan.get(camp.id, 0) > time.time():
+                continue
             ch = await self._pick_channel(camp)
             if ch:
                 await self._watch(camp, ch)
                 return
+            self._nochan[camp.id] = time.time() + 300
         self.status, self.current = "no_channel", {}
         self.say("Há campanhas, mas nenhum canal ao vivo com drops. Tentando em 2 min.")
         await self._sleep(120)
@@ -378,7 +393,7 @@ class Miner:
         login = ch["login"]
         self.status = "mining"
         self.say(f"⛏ Minerando {camp.game} em {login} ({ch['viewers']} viewers)")
-        last_check = 0.0
+        last_check = time.monotonic()
         fails = 0
         started = time.monotonic()
         first = next((d for d in camp.pending(now_utc())), None)
@@ -407,8 +422,12 @@ class Miner:
                         self.current.update({"campaign": camp.name, "game": camp.game, "channel": login,
                                              "drop": d.to_json()})
                 await self._claim_ready()
+                if self._last_camp == 0:          # pedido de recarregar (ex.: acabou de vincular conta)
+                    self.say("Recarregando campanhas…")
+                    return
                 # reavalia: ainda é a melhor campanha? acabou?
-                ranked = rank_campaigns(self.campaigns, self.settings, now_utc())
+                ranked = [c for c in rank_campaigns(self.campaigns, self.settings, now_utc())
+                          if self._nochan.get(c.id, 0) <= time.time() or c.id == camp.id]
                 if not ranked or ranked[0].id != camp.id or not camp.eligible(now_utc()):
                     self.say("Reavaliando campanhas…")
                     return
