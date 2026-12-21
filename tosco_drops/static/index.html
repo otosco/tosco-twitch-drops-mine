@@ -133,6 +133,7 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 .acc{display:flex;align-items:center;gap:6px}.swb{white-space:nowrap}
 .diagsum{padding:12px 14px;border-radius:12px;font-weight:700;margin-bottom:10px;background:#ffffff0a}.diagsum.ok{background:#27c46a22;color:#6fe0a0}.diagsum.warn{background:#ffb84a22;color:#ffd08a}.diagsum.bad{background:#ff5b5b22;color:#ff9a9a}
 .dg{display:flex;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}.fix{margin-top:4px;font-size:13px;color:#ffd08a}
+.alert{display:flex;gap:12px;align-items:center;max-width:1360px;margin:10px auto 0;padding:11px 16px;border-radius:12px;font-size:13.5px}.alert.bad{background:#ff5b5b24;border:1px solid #ff5b5b66;color:#ffb3b3}.alert.warn{background:#ffb84a1f;border:1px solid #ffb84a66;color:#ffd9a0}
 </style></head>
 <body>
 <div id="banner"></div>
@@ -141,6 +142,7 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
  <nav id="nav"></nav>
  <div class="user" id="user"></div>
 </div></header>
+<div id="alerts"></div>
 <main>
  <section class="tab on" id="t-home"></section>
  <section class="tab" id="t-inv"></section>
@@ -183,6 +185,10 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
    <label class="opt" style="border:0;padding-top:0"><input type="checkbox" id="h24" onchange="hoursChange()"><div><b>Minerar o dia todo</b><span class="sm">Desmarque para escolher um horário.</span></div></label>
    <div id="hoursBox" style="display:none;gap:10px;align-items:center;margin:4px 0 14px">Das <select id="hours_start" onchange="hoursChange()"></select> até <select id="hours_end" onchange="hoursChange()"></select></div>
    <div style="margin:4px 0 16px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="grow" style="min-width:0"><b>📁 Pasta de dados</b><div class="sm" id="dataPath" style="word-break:break-all"></div></div><button class="b sec xs" onclick="openData()">Abrir pasta</button></div>
+   <div style="margin:4px 0 16px;padding:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px"><b>✈️ Avisos no Telegram</b> <span class="sm">(o jeito mais fácil)</span>
+    <ol class="sm" style="margin:8px 0 10px 18px;line-height:1.7"><li>No Telegram, abra <a target="_blank" rel="noopener" href="https://t.me/BotFather" style="color:var(--accent2)">@BotFather</a>, mande <code>/newbot</code> e siga os passos.</li><li>Copie o <b>token</b> que ele mandar e cole abaixo.</li><li>Abra o seu bot no Telegram, toque em <b>Iniciar</b> e mande "oi".</li><li>Clique em <b>Conectar</b>: o app acha o seu chat sozinho.</li></ol>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="tgToken" placeholder="123456:ABC… (token do bot)" style="flex:1;min-width:220px" autocomplete="off"><button class="b xs" onclick="tgDo('detect')">Conectar</button><button class="b sec xs" onclick="tgDo('test')">Enviar teste</button><button class="b sec xs" onclick="tgDo('off')">Desligar</button></div>
+    <div class="sm" id="tgState" style="margin-top:8px"></div></div>
    <div class="two"><div><label class="l">Aviso no Discord (webhook)</label><input type="text" id="discord_webhook" style="width:100%" onchange="saveSoon()" placeholder="https://discord.com/api/webhooks/…"></div>
    <div><label class="l">Aviso no celular (ntfy, tópico)</label><input type="text" id="ntfy_topic" style="width:100%" onchange="saveSoon()"></div></div></div>
  </section>
@@ -223,6 +229,9 @@ function groups(){const m=new Map();[ACC()].forEach(a=>a.campaigns.forEach(c=>{l
  if(c.end&&(!g.end||c.end<g.end))g.end=c.end;g.done+=c.drops.filter(d=>d.claimed).length}));return[...m.values()]}
 
 /* ---------- topo ---------- */
+function paintAlerts(){const A=S.alerts||[];$("alerts").innerHTML=A.map(a=>`<div class="alert ${a.level}"><span>${a.level=="bad"?"🔴":"🟠"}</span><div class="grow"><b>${esc(a.title)}</b><div class="sm" style="color:inherit;opacity:.85">${esc(a.fix)}</div></div><button class="b xs sec" onclick="go('cfg');setTimeout(runDiag,300)">🩺 Diagnosticar</button></div>`).join("");
+ const bad=A.some(a=>a.level=="bad");document.title=(A.length?(bad?"🔴 ":"🟠 "):"")+"Tosco Twitch Drops Mine";
+ const sig=A.map(a=>a.id).join();if(sig&&sig!==window._asig&&"Notification"in window&&Notification.permission=="granted")A.forEach(a=>{if(!(window._asig||"").includes(a.id))new Notification(a.title,{body:a.fix})});window._asig=sig}
 function paintTop(){const a=ACC();if(!a)return;const[st,lab]=STATUS[a.status]||["mid",a.status];
  const dot=s=>({ok:"var(--ok)",bad:"var(--err)",mid:"var(--warn)"})[(STATUS[s]||["mid"])[0]];
  $("user").innerHTML=`<div class="acc"><button class="accb" onclick="$('accm').classList.toggle('open')">${a.login?avatar(who(a.login)):avatar("?")}<div style="text-align:left"><b>${esc(who(a.login||a.name))}</b><small>${S.accounts.length>1?"conta "+(S.accounts.indexOf(a)+1)+" de "+S.accounts.length:"conta principal"}</small></div></button><button class="b sec xs swb" onclick="$('accm').classList.toggle('open')">⇄ Contas</button>
@@ -233,7 +242,14 @@ function paintTop(){const a=ACC();if(!a)return;const[st,lab]=STATUS[a.status]||[
 async function relogin(){$("accm").classList.remove("open");go("home");await api("/api/login",{account:ACC().name});toast("Abrindo o navegador para o login…");tick()}
 async function logout(){$("accm").classList.remove("open");if(!confirm("Desconectar esta conta da Twitch? O bot para de minerar nela."))return;await api("/api/logout",{account:ACC().name});tick()}
 function pickAcc(n){localStorage.acc=n;$("accm")?.classList.remove("open");paint()}
+document.addEventListener("click",()=>{if("Notification"in window&&Notification.permission=="default")Notification.requestPermission()},{once:true});
 document.addEventListener("click",e=>{if(!e.target.closest(".acc"))$("accm")?.classList.remove("open")});
+function tgPaint(){$("tgState").innerHTML=CFG.telegram_chat?"🟢 Conectado. O bot manda avisos de drop resgatado, login caído e problemas.":"⚪ Não conectado."}
+async function tgDo(a){const tok=$("tgToken").value.trim();if(a=="detect"&&!tok)return toast("Cole o token do bot primeiro");
+ const r=await api("/api/telegram",{action:a,token:tok});
+ if(r.error){$("tgState").innerHTML="🔴 "+esc(r.error);return}
+ if(a=="detect"){$("tgToken").value="";toast("✈️ Conectado a @"+r.bot)}if(a=="off")toast("Telegram desligado");if(a=="test")toast("📨 Teste enviado");
+ CFG=await api("/api/settings");tgPaint()}
 let DIAG=null;
 async function runDiag(){const b=$("diagBtn");b.disabled=true;b.textContent="Testando…";$("diagOut").innerHTML="";
  try{DIAG=await api("/api/diagnose");const ic={ok:"✅",warn:"⚠️",bad:"❌"};
@@ -347,7 +363,7 @@ function addPrio(){const v=$("padd").value.trim();if(!v||isPrio(v))return;$("pad
 function toggleStar(g){const p=[...prio()],i=p.findIndex(x=>x.toLowerCase()==g.toLowerCase());i>=0?p.splice(i,1):p.push(g);setPrio(p)}
 async function loadSettings(){CFG=await api("/api/settings");
  ["mode","discord_webhook","ntfy_topic"].forEach(k=>$(k).value=CFG[k]);
- ["mine_others","only_favorites","auto_update_manifest"].forEach(k=>$(k).checked=CFG[k]);renderPrio();hoursInit();renderChips()}
+ ["mine_others","only_favorites","auto_update_manifest"].forEach(k=>$(k).checked=CFG[k]);renderPrio();hoursInit();renderChips();tgPaint()}
 function saveSoon(){clearTimeout(timer);timer=setTimeout(async()=>{
  await api("/api/settings",{mode:$("mode").value,hours_start:CFG.hours_start,hours_end:CFG.hours_end,discord_webhook:$("discord_webhook").value.trim(),ntfy_topic:$("ntfy_topic").value.trim(),mine_others:$("mine_others").checked,only_favorites:$("only_favorites").checked,auto_update_manifest:$("auto_update_manifest").checked});toast("✔ Salvo")},400)}
 
@@ -381,7 +397,7 @@ function hoursInit(){const o=Array.from({length:24},(_,h)=>`<option value="${h}"
 function hoursChange(){const all=$("h24").checked;$("hoursBox").style.display=all?"none":"flex";CFG.hours_start=all?-1:+$("hours_start").value;CFG.hours_end=all?-1:+$("hours_end").value;saveSoon()}
 
 /* ---------- geral ---------- */
-function paint(){if(!S)return;paintTop();const t=CUR||"home";
+function paint(){if(!S)return;paintTop();paintAlerts();const t=CUR||"home";
  if(t=="home"&&!document.activeElement?.closest("#t-home input"))paintHome();
  if(t=="inv")paintInv();if(t=="camps"&&!document.activeElement?.matches("#q"))renderCamps();if(t=="hist")paintHist();if(t=="cfg"&&!document.activeElement?.matches("#gq,#chManual,select,input"))renderGameList()}
 async function tick(){try{S=await api("/api/state");if($("dataPath"))$("dataPath").textContent=S.data_dir||"";paint()}catch(e){}}

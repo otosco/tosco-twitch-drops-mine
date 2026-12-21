@@ -41,7 +41,9 @@ class App:
         self.session = aiohttp.ClientSession()
         for name in Account.list_names(self.root) or ["principal"]:
             self.add_account(name)
-        self._bg = [asyncio.create_task(self._update_loop())]
+        from .health import Watchdog
+        self.watchdog = Watchdog(self)
+        self._bg = [asyncio.create_task(self._update_loop()), asyncio.create_task(self.watchdog.loop())]
 
     async def stop(self) -> None:
         for t in self._bg:
@@ -68,8 +70,48 @@ class App:
                 await self.session.post(s.discord_webhook, json={"content": text})
             if s.ntfy_topic:
                 await self.session.post(f"https://ntfy.sh/{s.ntfy_topic}", data=text.encode("utf8"))
+            if s.telegram_token and s.telegram_chat:
+                await self._telegram(s.telegram_token, "sendMessage", chat_id=s.telegram_chat, text=text)
         except aiohttp.ClientError as e:
-            log.warning("notificação falhou: %s", e)
+            log.warning("notificação falhou: %s", type(e).__name__)  # sem a URL (ela contém o token)
+
+    async def _telegram(self, token: str, method: str, **params) -> dict:
+        try:
+            async with self.session.post(f"https://api.telegram.org/bot{token}/{method}", json=params,
+                                         timeout=aiohttp.ClientTimeout(total=15)) as r:
+                return await r.json(content_type=None)
+        except Exception as e:  # noqa: BLE001
+            return {"ok": False, "description": type(e).__name__}
+
+    async def h_telegram(self, req):
+        """Configura o Telegram: 'detect' acha seu chat (você manda 1 mensagem ao bot), 'test' envia um aviso."""
+        d = await req.json()
+        tok = str(d.get("token") or self.settings.telegram_token).strip()
+        if d.get("action") == "detect":
+            me = await self._telegram(tok, "getMe")
+            if not me.get("ok"):
+                return web.json_response({"error": "Token inválido. Copie de novo do @BotFather."}, status=400)
+            ups = await self._telegram(tok, "getUpdates", limit=20)
+            chats = [((u.get("message") or {}).get("chat") or {}) for u in ups.get("result", [])]
+            chats = [c for c in chats if c.get("id")]
+            if not chats:
+                return web.json_response({"error": f"Abra o Telegram, procure @{me['result']['username']}, toque em Iniciar e mande 'oi'. Depois clique de novo.",
+                                          "bot": me["result"]["username"]}, status=404)
+            chat = str(chats[-1]["id"])
+            self.settings.apply({"telegram_token": tok, "telegram_chat": chat})
+            self.settings.save(self.settings_path)
+            await self._telegram(tok, "sendMessage", chat_id=chat, text="✅ Tosco Twitch Drops Mine conectado! Você receberá avisos aqui.")
+            return web.json_response({"ok": True, "bot": me["result"]["username"]})
+        if d.get("action") == "test":
+            if not (self.settings.telegram_token and self.settings.telegram_chat):
+                return web.json_response({"error": "Configure primeiro."}, status=400)
+            r = await self._telegram(self.settings.telegram_token, "sendMessage", chat_id=self.settings.telegram_chat, text="🔔 Teste de aviso")
+            return web.json_response({"ok": bool(r.get("ok")), "error": "" if r.get("ok") else r.get("description", "falhou")})
+        if d.get("action") == "off":
+            self.settings.apply({"telegram_token": "", "telegram_chat": ""})
+            self.settings.save(self.settings_path)
+            return web.json_response({"ok": True})
+        return web.json_response({"error": "ação inválida"}, status=400)
 
     # ---- autoatualização (dados, não código) ----
     async def refresh_manifest(self) -> bool:
@@ -131,6 +173,7 @@ class App:
         r.add_post("/api/account", self.h_account)
         r.add_post("/api/token", self.h_token)
         r.add_post("/api/logout", self.h_logout)
+        r.add_post("/api/telegram", self.h_telegram)
         r.add_post("/api/pause", self.h_pause)
         r.add_get("/api/channels", self.h_channels)
         r.add_get("/api/diagnose", self.h_diagnose)
@@ -157,7 +200,7 @@ class App:
 
     async def h_state(self, req):
         return web.json_response({
-            "version": __version__, "data_dir": str(self.root), "manifest": self.manifest.updated, "update": self.update_info,
+            "version": __version__, "data_dir": str(self.root), "manifest": self.manifest.updated, "update": self.update_info, "alerts": self.watchdog.snapshot(),
             "accounts": [m.snapshot() for m in self.miners.values()],
         })
 

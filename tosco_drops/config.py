@@ -58,6 +58,8 @@ class Settings:
     # --- notificações ---
     discord_webhook: str = ""
     ntfy_topic: str = ""
+    telegram_token: str = ""
+    telegram_chat: str = ""
     # --- web ---
     host: str = "127.0.0.1"
     port: int = 8787
