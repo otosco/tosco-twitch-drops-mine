@@ -133,6 +133,7 @@ class App:
         r.add_post("/api/logout", self.h_logout)
         r.add_post("/api/pause", self.h_pause)
         r.add_get("/api/channels", self.h_channels)
+        r.add_get("/api/diagnose", self.h_diagnose)
         r.add_post("/api/open-data", self.h_open_data)
         r.add_get("/api/settings", self.h_get_settings)
         r.add_post("/api/settings", self.h_set_settings)
@@ -182,6 +183,12 @@ class App:
         ok = await self._miner(j).submit_token(str(j.get("token", "")))
         return web.json_response({"ok": ok} if ok else {"error": "não achei um token válido no texto"},
                                  status=200 if ok else 400)
+
+    async def h_diagnose(self, req):
+        from . import diagnose
+        res = await diagnose.run(self)
+        worst = "bad" if any(x["status"] == "bad" for x in res) else "warn" if any(x["status"] == "warn" for x in res) else "ok"
+        return web.json_response({"overall": worst, "checks": res})
 
     async def h_channels(self, req):
         """Canais ao vivo com drops de um jogo (para escolher favoritos/bloqueados)."""

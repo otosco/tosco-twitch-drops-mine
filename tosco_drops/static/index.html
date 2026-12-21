@@ -131,6 +131,8 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 .accm{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:250px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 50px #000b;z-index:30}.accm.open{display:block}
 .accm hr{border:0;border-top:1px solid var(--line);margin:6px 0}.ai{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--fg);padding:9px 10px;border-radius:9px;cursor:pointer;font:600 13px inherit}.ai:hover{background:#ffffff10}.ai.cur{background:#9147ff22}.ai .d{width:9px;height:9px;border-radius:50%;flex:none}
 .acc{display:flex;align-items:center;gap:6px}.swb{white-space:nowrap}
+.diagsum{padding:12px 14px;border-radius:12px;font-weight:700;margin-bottom:10px;background:#ffffff0a}.diagsum.ok{background:#27c46a22;color:#6fe0a0}.diagsum.warn{background:#ffb84a22;color:#ffd08a}.diagsum.bad{background:#ff5b5b22;color:#ff9a9a}
+.dg{display:flex;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}.fix{margin-top:4px;font-size:13px;color:#ffd08a}
 </style></head>
 <body>
 <div id="banner"></div>
@@ -162,6 +164,10 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
     <label class="opt"><input type="checkbox" id="auto_update_manifest" onchange="saveSoon()"><div><b>Corrigir sozinho quando a Twitch mudar</b><span class="sm">Baixa hashes novos do GitHub (apenas dados).</span></div></label>
     <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="sm">Próxima campanha:</span><select id="mode" onchange="saveSoon()"><option value="ending_soonest">a que termina primeiro</option><option value="low_availability">a que falta menos tempo</option></select></div></div>
   </div>
+  <div class="card" style="margin-top:18px"><h2>🩺 Auto-diagnóstico</h2>
+   <p class="hint">Testa internet, Twitch, login, hashes, navegador, pasta de dados e jogos vinculados, e diz o que consertar.</p>
+   <button class="b" onclick="runDiag()" id="diagBtn">Executar diagnóstico</button> <button class="b sec" onclick="copyDiag()">Copiar relatório</button>
+   <div id="diagOut" style="margin-top:14px"></div></div>
   <div class="card" style="margin-top:18px"><h2>🎮 Jogos: o que minerar</h2>
    <p class="hint">Todos os jogos com campanha aparecem aqui automaticamente. Escolha <b>⭐ Prioridade</b> (minera primeiro), <b>Normal</b> ou <b>🚫 Bloquear</b> (nunca minera).</p>
    <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap"><input type="text" id="gq" placeholder="Buscar jogo…" oninput="renderGameList()" style="flex:1;min-width:200px">
@@ -228,6 +234,14 @@ async function relogin(){$("accm").classList.remove("open");go("home");await api
 async function logout(){$("accm").classList.remove("open");if(!confirm("Desconectar esta conta da Twitch? O bot para de minerar nela."))return;await api("/api/logout",{account:ACC().name});tick()}
 function pickAcc(n){localStorage.acc=n;$("accm")?.classList.remove("open");paint()}
 document.addEventListener("click",e=>{if(!e.target.closest(".acc"))$("accm")?.classList.remove("open")});
+let DIAG=null;
+async function runDiag(){const b=$("diagBtn");b.disabled=true;b.textContent="Testando…";$("diagOut").innerHTML="";
+ try{DIAG=await api("/api/diagnose");const ic={ok:"✅",warn:"⚠️",bad:"❌"};
+  const sum={ok:"Tudo certo.",warn:"Funciona, mas há avisos.",bad:"Há problemas que impedem a mineração."}[DIAG.overall];
+  $("diagOut").innerHTML=`<div class="diagsum ${DIAG.overall}">${ic[DIAG.overall]} ${sum}</div>`+DIAG.checks.map(c=>`<div class="dg ${c.status}"><span>${ic[c.status]}</span><div class="grow"><b>${esc(c.title)}</b><div class="sm">${esc(c.detail)}</div>${c.fix?`<div class="fix">👉 ${esc(c.fix)}</div>`:""}</div></div>`).join("")}
+ catch(e){$("diagOut").innerHTML='<div class="diagsum bad">❌ Não consegui falar com o programa.</div>'}
+ b.disabled=false;b.textContent="Executar diagnóstico"}
+function copyDiag(){if(!DIAG)return toast("Execute o diagnóstico primeiro");const t=DIAG.checks.map(c=>`[${c.status}] ${c.title}: ${c.detail}${c.fix?" -> "+c.fix:""}`).join("\n");navigator.clipboard.writeText(t).then(()=>toast("📋 Relatório copiado (sem senhas nem tokens)"))}
 async function openData(){const r=await api("/api/open-data",{});r.error?alert(r.error):toast("📁 Pasta aberta")}
 const pauseSel=s=>{if(s.value!=="")pause(ACC().name,+s.value);s.value=""};
 
