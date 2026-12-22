@@ -53,6 +53,8 @@ class Miner:
         self._nochan: dict[str, float] = {}         # campanha -> ignorar até (sem canal ao vivo)
         self._bad: dict[str, float] = {}            # canal -> ignorar até
         self._stream_urls: dict[str, str] = {}
+        self._seen_login = ""                       # canal a que _seen_chunks se refere
+        self._seen_chunks: set[str] = set()         # segmentos já "assistidos" (HEAD 200)
         self._last_inv = self._last_camp = 0.0
 
     # ---------- util ----------
@@ -71,7 +73,7 @@ class Miner:
         await asyncio.gather(*(t for t in (self._task, self._login_task) if t), return_exceptions=True)
 
     def _ranked(self, now) -> list[Campaign]:
-        ranked = self._ranked(now)
+        ranked = rank_campaigns(self.campaigns, self.settings, now)
         if self.forced:
             g = self.forced[1].casefold()
             ranked.sort(key=lambda c: c.game.casefold() != g)       # jogo do canal escolhido primeiro
@@ -244,7 +246,7 @@ class Miner:
         await self._claim_ready()
 
         now = now_utc()
-        ranked = rank_campaigns(self.campaigns, self.settings, now)
+        ranked = self._ranked(now)
         if not ranked:
             self.status, self.current = "idle", {}
             self.say("Nada para minerar agora. Verificando de novo em 5 min.")
@@ -410,8 +412,21 @@ class Miner:
         chunks = [l for l in body.strip().split("\n") if l.startswith("http")]
         if not chunks:
             return False
-        async with self.session.head(chunks[-1]) as r:     # um HEAD no último chunk basta
-            return r.status == 200
+        # HEAD em TODOS os segmentos novos (~10 a cada 20 s). Só no último não basta: a Twitch
+        # respondia 200, mas parava de creditar os minutos do drop.
+        if self._seen_login != login:
+            self._seen_login, self._seen_chunks = login, set()
+        ok = True
+        for chunk in chunks:
+            if chunk in self._seen_chunks:
+                continue
+            async with self.session.head(chunk) as r:
+                if r.status == 200:
+                    self._seen_chunks.add(chunk)
+                else:
+                    ok = False
+        self._seen_chunks.intersection_update(chunks)      # só o que ainda está na playlist: memória limitada
+        return ok
 
     async def _watch(self, camp: Campaign, ch: dict) -> None:
         login = ch["login"]
@@ -441,6 +456,16 @@ class Miner:
                 return
             if time.monotonic() - last_check >= 60:
                 last_check = time.monotonic()
+                # o streamer pode ter saído do jogo (ou ficado offline): sem isso os minutos não contam
+                st = await self._stream(login)
+                if not st or (not camp.acl and st["game"].casefold() != camp.game.casefold()):
+                    why = "ficou offline" if not st else f"mudou para «{st['game']}»"
+                    self.say(f"{login} {why}; trocando de canal", "warn")
+                    self._bad[login] = time.time() + 900
+                    self._stream_urls.pop(login, None)
+                    if self.forced and self.forced[0] == login:
+                        self.forced = None
+                    return
                 cur = await self.gql.run("CurrentDrop", channelID=ch["id"])
                 sess = ((cur.get("data") or {}).get("currentUser") or {}).get("dropCurrentSession") or {}
                 for d in camp.drops:
@@ -461,4 +486,9 @@ class Miner:
                 if time.monotonic() - self._last_inv > INVENTORY_EVERY:
                     await self._refresh_progress()
                     self._last_inv = time.monotonic()
+                    # dropCurrentSession pode apontar um drop de OUTRA campanha (o painel ficaria
+                    # parado); o inventário é a fonte confiável dos minutos desta.
+                    nxt = next((d for d in camp.pending(now_utc())), None)
+                    if nxt:
+                        self.current["drop"] = nxt.to_json()
             await self._sleep(WATCH_EVERY)

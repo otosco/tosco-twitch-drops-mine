@@ -98,3 +98,66 @@ def test_account_store(tmp_path):
     a.save(tmp_path)
     assert Account.list_names(tmp_path) == ["x"]            # nome sanitizado, sem path traversal
     assert Account.load(tmp_path, "../x").access_token == "t"
+
+
+def test_miner_ranked_respects_forced_channel_without_recursion(tmp_path):
+    """Regressão: _ranked chamava a si mesmo (RecursionError) e parava a mineração."""
+    import asyncio
+    import aiohttp
+    from tosco_drops.config import Account, Settings
+    from tosco_drops.gql import Manifest
+    from tosco_drops.miner import Miner
+
+    async def go():
+        async with aiohttp.ClientSession() as s:
+            m = Miner(tmp_path, Account(name="t"), Settings(), Manifest.load(tmp_path), s, lambda *_: None, lambda *_: None)
+            from datetime import datetime, timezone
+            now = datetime.now(timezone.utc)
+            assert m._ranked(now) == []          # sem campanhas, sem erro
+            m.forced = ("canal", "Jogo")
+            assert m._ranked(now) == []
+    asyncio.run(go())
+
+
+def test_heartbeat_heads_every_new_segment_once(tmp_path):
+    """Regressão: HEAD só no último segmento fazia a Twitch parar de creditar minutos."""
+    import asyncio
+    from tosco_drops.miner import Miner
+
+    class Resp:
+        def __init__(self, status=200, body=""):
+            self.status, self._body = status, body
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *_):
+            return False
+
+        async def text(self):
+            return self._body
+
+    class Session:
+        def __init__(self):
+            self.playlist, self.heads, self.bad = [], [], set()
+
+        def get(self, url, **_):
+            return Resp(body="#EXTM3U\n" + "\n".join(f"#EXTINF:2.0,\n{u}" for u in self.playlist))
+
+        def head(self, url, **_):
+            self.heads.append(url)
+            return Resp(404 if url in self.bad else 200)
+
+    async def go():
+        s = Session()
+        m = Miner(tmp_path, Account(name="t"), Settings(), Manifest.load(tmp_path), s, lambda *_: None, lambda *_: None)
+        m._stream_urls["canal"] = "https://x/playlist"
+        a, b, c, d = (f"https://x/{i}.ts" for i in range(4))
+        s.playlist = [a, b, c]
+        assert await m._heartbeat("canal") and s.heads == [a, b, c]
+        s.heads, s.playlist, s.bad = [], [b, c, d], {d}
+        assert not await m._heartbeat("canal") and s.heads == [d]     # repetidos não são reenviados
+        s.heads, s.bad = [], set()
+        assert await m._heartbeat("canal") and s.heads == [d]         # o que falhou é tentado de novo
+        assert m._seen_chunks == {b, c, d}                            # não cresce sem limite
+    asyncio.run(go())

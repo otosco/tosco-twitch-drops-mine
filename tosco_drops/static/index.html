@@ -117,14 +117,14 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2e2e3a;border-radius:9px}
 .glist{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
 .gr{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.gr img,.gr .ph3{width:36px;height:48px;border-radius:6px;object-fit:cover;background:#2a2a35;flex:none}.gr.off{opacity:.5}
+.gr img,.gr .ph3{width:36px;height:48px;border-radius:6px;object-fit:cover;background:#2a2a35;flex:none}.gr.off img,.gr.off .grow,.gr.off .tri{opacity:.55}
 .tri{display:inline-flex;background:#0a0a0d;border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
 .tri button{background:none;border:0;color:var(--mut);padding:6px 11px;border-radius:7px;cursor:pointer;font:700 12px inherit}.tri button:hover{color:#fff}
 .tri button.on.p{background:#ffd54a;color:#241b00}.tri button.on.n{background:#33333f;color:#fff}.tri button.on.b{background:var(--err);color:#fff}
 .chips{display:flex;gap:7px;flex-wrap:wrap;min-height:34px}.chip{display:inline-flex;gap:6px;align-items:center;background:#9147ff26;border:1px solid #9147ff55;border-radius:99px;padding:4px 6px 4px 12px;font-size:13px}.chip.blk{background:#ff5b5b1f;border-color:#ff5b5b55}
 .chip button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;border-radius:50%;width:20px;height:20px}.chip button:hover{color:#fff;background:#ffffff1f}
 .cr{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:10px}.cr:hover{background:#ffffff08}
-.plat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.plat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pl{display:flex;flex-direction:column;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .qa{display:flex;gap:6px;flex-wrap:wrap}.qa button:disabled{opacity:.3;cursor:default}.qa .b.xs{flex:none}
 .acc{position:relative}.accb{display:flex;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:12px;padding:4px 10px 4px 4px;cursor:pointer;color:var(--fg);font:inherit}.accb:hover{background:#ffffff0c;border-color:var(--line)}
 .accb b{font-size:13px;line-height:1.1;display:block}.accb small{color:var(--mut);font-size:11px}
@@ -134,6 +134,8 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 .diagsum{padding:12px 14px;border-radius:12px;font-weight:700;margin-bottom:10px;background:#ffffff0a}.diagsum.ok{background:#27c46a22;color:#6fe0a0}.diagsum.warn{background:#ffb84a22;color:#ffd08a}.diagsum.bad{background:#ff5b5b22;color:#ff9a9a}
 .dg{display:flex;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line)}.fix{margin-top:4px;font-size:13px;color:#ffd08a}
 .alert{display:flex;gap:12px;align-items:center;max-width:1360px;margin:10px auto 0;padding:11px 16px;border-radius:12px;font-size:13.5px}.alert.bad{background:#ff5b5b24;border:1px solid #ff5b5b66;color:#ffb3b3}.alert.warn{background:#ffb84a1f;border:1px solid #ffb84a66;color:#ffd9a0}
+.covers{display:flex;flex:none;padding-left:10px}.covers img{width:38px;height:51px;border-radius:7px;object-fit:cover;margin-left:-10px;border:2px solid var(--bg2);box-shadow:0 2px 8px #0008;background:#2a2a35}.pl .b{flex:none}
+.plh{display:flex;gap:12px;align-items:center;min-width:0}.pl .plb{text-align:center;padding:9px 12px;width:100%;box-sizing:border-box}
 </style></head>
 <body>
 <div id="banner"></div>
@@ -339,10 +341,10 @@ function renderCamps(){if(!S)return;let gs=groups();const q=$("q").value.toLower
 
 const PNAME={"ea":"EA","battle":"Battle.net","ubisoft":"Ubisoft","steampowered":"Steam","epicgames":"Epic Games","riotgames":"Riot Games","wargaming":"Wargaming","bungie":"Bungie","blizzard":"Blizzard"};
 function platOf(u){try{const h=new URL(u).hostname.split(".");const k=h.length>1?h[h.length-2]:h[0];return PNAME[k]||k.charAt(0).toUpperCase()+k.slice(1)}catch(e){return "Outros"}}
-function platforms(gs){const m=new Map();gs.forEach(g=>{const l=g.link||"https://www.twitch.tv/drops/campaigns",k=platOf(l);if(!m.has(k))m.set(k,{k,link:l,games:[]});m.get(k).games.push(g.game)});
+function platforms(gs){const m=new Map();gs.forEach(g=>{const l=g.link||"https://www.twitch.tv/drops/campaigns",k=platOf(l);if(!m.has(k))m.set(k,{k,link:l,games:[],boxes:[]});m.get(k).games.push(g.game);if(g.box)m.get(k).boxes.push(g.box)});
  const a=[...m.values()].sort((x,y)=>y.games.length-x.games.length);if(!a.length)return "";
  return `<div class="card" style="margin-bottom:18px"><h2>🔗 Vincule por plataforma</h2><p class="hint">Uma vinculação vale para todos os jogos da mesma plataforma. Na página que abrir, <b>entre ou crie</b> a conta do jogo e autorize a Twitch. Depois volte aqui: o painel atualiza sozinho.</p>
- <div class="plat">${a.map(p=>`<div class="pl"><div><b>${esc(p.k)}</b><div class="sm">${p.games.length} jogo${p.games.length>1?"s":""}: ${esc(p.games.slice(0,3).join(", "))}${p.games.length>3?"…":""}</div></div><a class="b xs" style="text-decoration:none;color:#fff" target="_blank" rel="noopener" href="${esc(p.link)}">Vincular / criar conta ↗</a></div>`).join("")}</div>
+ <div class="plat">${a.map(p=>`<div class="pl"><div class="plh"><div class="covers">${p.boxes.slice(0,4).map((b,i)=>`<img loading="lazy" src="${esc(b)}" style="z-index:${4-i}" onerror="this.remove()">`).join("")}</div><div class="grow" style="min-width:0"><b>${esc(p.k)}</b><div class="sm">${p.games.length} jogo${p.games.length>1?"s":""}: ${esc(p.games.slice(0,3).join(", "))}${p.games.length>3?"…":""}</div></div></div><a class="b xs plb" style="text-decoration:none;color:#fff" target="_blank" rel="noopener" href="${esc(p.link)}">Vincular / criar conta ↗</a></div>`).join("")}</div>
  <div style="margin-top:12px"><button class="b sec xs" onclick="refreshCamps()">↻ Já vinculei, atualizar agora</button></div></div>`}
 async function refreshCamps(){await api("/api/refresh",{});toast("Atualizando campanhas…")}
 let LASTREF=0;window.addEventListener("focus",()=>{if(S&&FILTER=="link"&&CUR=="camps"&&Date.now()-LASTREF>45000){LASTREF=Date.now();refreshCamps()}});
@@ -378,6 +380,7 @@ function renderGameList(){if(!S||!$("gameList"))return;const q=$("gq").value.toL
  let gs=groups().filter(g=>(!only||g.linked)&&(!q||g.game.toLowerCase().includes(q)));
  gs.sort((a,b)=>({p:0,n:1,b:2}[state(a.game)]-{p:0,n:1,b:2}[state(b.game)])||(b.linked-a.linked)||a.game.localeCompare(b.game));
  $("gameList").innerHTML=gs.length?gs.map(g=>{const s=state(g.game);return `<div class="gr ${g.linked?"":"off"}">${g.box?`<img loading="lazy" src="${esc(g.box)}" onerror="this.remove()">`:'<div class="ph3"></div>'}<div class="grow" style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(g.game)}</b><span class="sm">${g.linked?g.drops.length+" drops · "+fmtMin(g.minutes):"🔗 conta não vinculada"}</span></div>
+  ${g.linked?"":`<a class="b xs" style="text-decoration:none;color:#fff;white-space:nowrap" target="_blank" rel="noopener" href="${esc(g.link||"https://www.twitch.tv/drops/campaigns")}" title="Abre a página para criar/vincular a conta deste jogo">🔗 Vincular ↗</a>`}
   <div class="tri"><button class="p ${s=="p"?"on":""}" onclick='setGame(${jq(g.game)},"p")'>⭐ Prioridade</button><button class="n ${s=="n"?"on":""}" onclick='setGame(${jq(g.game)},"n")'>Normal</button><button class="b ${s=="b"?"on":""}" onclick='setGame(${jq(g.game)},"b")'>🚫 Bloquear</button></div></div>`}).join(""):`<div class="sm">${ACC().status=="login_required"?"Faça login para ver os jogos.":"Nenhum jogo encontrado."}</div>`;
  const sel=$("chGame"),cur=sel.value;sel.innerHTML=groups().filter(g=>g.linked).map(g=>`<option>${esc(g.game)}</option>`).join("");if(cur)sel.value=cur}
 function renderChips(){const mk=(k,c)=>lst(k).map(x=>`<span class="chip ${c}">${esc(x)}<button title="Remover" onclick='rmCh(${jq(k)},${jq(x)})'>✕</button></span>`).join("")||'<span class="sm">Nenhum</span>';
