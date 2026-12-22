@@ -168,6 +168,7 @@ class App:
         app = web.Application(middlewares=[self._auth])
         r = app.router
         r.add_get("/", lambda req: web.FileResponse(STATIC / "index.html"))
+        r.add_get("/i18n.json", lambda req: web.FileResponse(STATIC / "i18n.json"))
         r.add_get("/api/state", self.h_state)
         r.add_post("/api/login", self.h_login)
         r.add_post("/api/account", self.h_account)

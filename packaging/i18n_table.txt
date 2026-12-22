@@ -1,0 +1,230 @@
+# Tabela de tradução do painel. Colunas: pt | en | es | ru | zh-CN | de | fr | tr | ja
+Farm de drops em twitch.tv|Drops farming on twitch.tv|Farmeo de drops en twitch.tv|Фарм дропов на twitch.tv|在 twitch.tv 挂机领掉宝|Drops-Farming auf twitch.tv|Farm de drops sur twitch.tv|twitch.tv'de drop kasma|twitch.tv のドロップ自動収集
+Termina primeiro|Ends first|Termina primero|Сначала заканчивающиеся|最先结束|Endet zuerst|Se termine en premier|Önce biten|終了が早い順
+Menos tempo|Least time|Menos tiempo|Меньше времени|剩余时间最少|Wenigste Zeit|Moins de temps|En az süre|残り時間が短い順
+Início|Home|Inicio|Главная|首页|Start|Accueil|Ana sayfa|ホーム
+Inventário|Inventory|Inventario|Инвентарь|库存|Inventar|Inventaire|Envanter|インベントリ
+Jogos|Games|Juegos|Игры|游戏|Spiele|Jeux|Oyunlar|ゲーム
+Histórico|History|Historial|История|历史|Verlauf|Historique|Geçmiş|履歴
+Ajustes|Settings|Ajustes|Настройки|设置|Einstellungen|Réglages|Ayarlar|設定
+⭐ Ordem de prioridade|⭐ Priority order|⭐ Orden de prioridad|⭐ Порядок приоритета|⭐ 优先顺序|⭐ Prioritätsreihenfolge|⭐ Ordre de priorité|⭐ Öncelik sırası|⭐ 優先順位
+O bot minera de cima para baixo. Atalho: clique na ★ de um jogo na aba|The bot mines from top to bottom. Shortcut: click the ★ on a game in the|El bot mina de arriba hacia abajo. Atajo: pulsa la ★ de un juego en la pestaña|Бот майнит сверху вниз. Быстро: нажмите ★ у игры на вкладке|机器人从上到下挖取。快捷方式：在以下标签页点击游戏的 ★|Der Bot arbeitet von oben nach unten. Tipp: Klicke auf das ★ eines Spiels im Tab|Le bot mine de haut en bas. Raccourci : cliquez sur ★ d'un jeu dans l'onglet|Bot yukarıdan aşağıya doğru kazar. Kısayol: şu sekmede bir oyunun ★ simgesine tıklayın:|ボットは上から順に採掘します。ショートカット：次のタブでゲームの ★ をクリック
+Adicionar|Add|Añadir|Добавить|添加|Hinzufügen|Ajouter|Ekle|追加
+Como minerar|How to mine|Cómo minar|Как майнить|挖取方式|Wie gemined wird|Comment miner|Nasıl kazılır|採掘の方法
+Minerar outros jogos quando os prioritários acabarem|Mine other games when the priority ones are done|Minar otros juegos cuando terminen los prioritarios|Майнить другие игры, когда приоритетные закончатся|优先游戏完成后挖取其他游戏|Andere Spiele minen, wenn die priorisierten fertig sind|Miner d'autres jeux quand les prioritaires sont finis|Öncelikliler bitince diğer oyunları kaz|優先ゲームが終わったら他のゲームも採掘する
+Desligado = só os da lista ao lado.|Off = only the ones in the list next to it.|Desactivado = solo los de la lista de al lado.|Выкл. = только игры из списка рядом.|关闭 = 只挖旁边列表中的游戏。|Aus = nur die aus der Liste daneben.|Désactivé = seulement ceux de la liste à côté.|Kapalı = yalnızca yandaki listedekiler.|オフ＝横のリストのゲームだけ。
+Assistir só meus canais favoritos|Watch only my favorite channels|Ver solo mis canales favoritos|Смотреть только избранные каналы|只观看我收藏的频道|Nur meine Lieblingskanäle ansehen|Regarder seulement mes chaînes favorites|Yalnızca favori kanallarımı izle|お気に入りのチャンネルだけ視聴する
+Configure em Avançado.|Set it under Advanced.|Configúralo en Avanzado.|Настраивается в разделе «Дополнительно».|在“高级”中设置。|Unter „Erweitert“ einstellen.|À régler dans Avancé.|Gelişmiş bölümünden ayarlayın.|「詳細設定」で設定します。
+Corrigir sozinho quando a Twitch mudar|Self-repair when Twitch changes|Corregirse solo cuando Twitch cambie|Самовосстановление при изменениях Twitch|Twitch 变更时自动修复|Selbst reparieren, wenn Twitch sich ändert|Se réparer seul quand Twitch change|Twitch değişince kendini düzelt|Twitch の変更時に自動修復する
+Baixa hashes novos do GitHub (apenas dados).|Downloads new hashes from GitHub (data only).|Descarga hashes nuevos de GitHub (solo datos).|Загружает новые хеши с GitHub (только данные).|从 GitHub 下载新的哈希（仅数据）。|Lädt neue Hashes von GitHub (nur Daten).|Télécharge de nouveaux hashs depuis GitHub (données seulement).|GitHub'dan yeni hash'leri indirir (yalnızca veri).|GitHub から新しいハッシュを取得します（データのみ）。
+Próxima campanha:|Next campaign:|Próxima campaña:|Следующая кампания:|下一个活动：|Nächste Kampagne:|Prochaine campagne :|Sonraki kampanya:|次のキャンペーン：
+a que termina primeiro|the one that ends first|la que termina primero|та, что заканчивается раньше|最先结束的|die, die zuerst endet|celle qui se termine en premier|ilk biten|最初に終わるもの
+a que falta menos tempo|the one with least time left|la que menos tiempo falta|та, где осталось меньше времени|剩余时间最少的|die mit der wenigsten Restzeit|celle avec le moins de temps restant|en az süresi kalan|残り時間が最も短いもの
+🩺 Auto-diagnóstico|🩺 Self-diagnosis|🩺 Autodiagnóstico|🩺 Самодиагностика|🩺 自动诊断|🩺 Selbstdiagnose|🩺 Auto-diagnostic|🩺 Kendi kendine teşhis|🩺 自己診断
+Testa internet, Twitch, login, hashes, navegador, pasta de dados e jogos vinculados, e diz o que consertar.|Tests internet, Twitch, login, hashes, browser, data folder and linked games, and tells you what to fix.|Prueba internet, Twitch, inicio de sesión, hashes, navegador, carpeta de datos y juegos vinculados, y dice qué arreglar.|Проверяет интернет, Twitch, вход, хеши, браузер, папку данных и привязанные игры и подсказывает, что исправить.|检测网络、Twitch、登录、哈希、浏览器、数据文件夹和已绑定游戏，并告诉你如何修复。|Prüft Internet, Twitch, Login, Hashes, Browser, Datenordner und verknüpfte Spiele und sagt, was zu beheben ist.|Teste internet, Twitch, connexion, hashs, navigateur, dossier de données et jeux liés, et indique quoi corriger.|İnternet, Twitch, giriş, hash'ler, tarayıcı, veri klasörü ve bağlı oyunları test eder ve neyin düzeltileceğini söyler.|インターネット、Twitch、ログイン、ハッシュ、ブラウザ、データフォルダ、連携済みゲームを調べ、直すべき点を教えます。
+Executar diagnóstico|Run diagnosis|Ejecutar diagnóstico|Запустить диагностику|运行诊断|Diagnose starten|Lancer le diagnostic|Teşhisi çalıştır|診断を実行
+Copiar relatório|Copy report|Copiar informe|Копировать отчёт|复制报告|Bericht kopieren|Copier le rapport|Raporu kopyala|レポートをコピー
+🎮 Jogos: o que minerar|🎮 Games: what to mine|🎮 Juegos: qué minar|🎮 Игры: что майнить|🎮 游戏：挖什么|🎮 Spiele: was gemined wird|🎮 Jeux : quoi miner|🎮 Oyunlar: ne kazılacak|🎮 ゲーム：何を採掘するか
+Todos os jogos com campanha aparecem aqui automaticamente. Escolha|Every game with a campaign appears here automatically. Choose|Todos los juegos con campaña aparecen aquí automáticamente. Elige|Все игры с кампаниями появляются здесь автоматически. Выберите|所有有活动的游戏会自动显示在这里。请选择|Alle Spiele mit Kampagne erscheinen hier automatisch. Wähle|Tous les jeux avec campagne apparaissent ici automatiquement. Choisissez|Kampanyası olan tüm oyunlar burada otomatik görünür. Seçin:|キャンペーンのあるゲームはすべて自動で表示されます。選択：
+⭐ Prioridade|⭐ Priority|⭐ Prioridad|⭐ Приоритет|⭐ 优先|⭐ Priorität|⭐ Priorité|⭐ Öncelik|⭐ 優先
+(minera primeiro),|(mines first),|(mina primero),|(майнится первым),|（最先挖取），|(wird zuerst gemined),|(miné en premier),|(önce kazılır),|（最初に採掘）、
+Normal|Normal|Normal|Обычный|普通|Normal|Normal|Normal|通常
+🚫 Bloquear|🚫 Block|🚫 Bloquear|🚫 Блок|🚫 屏蔽|🚫 Sperren|🚫 Bloquer|🚫 Engelle|🚫 ブロック
+(nunca minera).|(never mines).|(nunca mina).|(никогда не майнится).|（从不挖取）。|(wird nie gemined).|(jamais miné).|(asla kazılmaz).|（採掘しない）。
+só os que posso minerar|only the ones I can mine|solo los que puedo minar|только доступные мне|只显示我能挖的|nur die, die ich minen kann|seulement ceux que je peux miner|yalnızca kazabildiklerim|採掘できるものだけ
+📺 Canais: favoritos e bloqueados|📺 Channels: favorites and blocked|📺 Canales: favoritos y bloqueados|📺 Каналы: избранные и заблокированные|📺 频道：收藏与屏蔽|📺 Kanäle: Favoriten und gesperrt|📺 Chaînes : favorites et bloquées|📺 Kanallar: favoriler ve engelliler|📺 チャンネル：お気に入りとブロック
+Escolha um jogo, veja quem está ao vivo com drops agora e marque|Pick a game, see who is live with drops now and mark|Elige un juego, mira quién está en directo con drops ahora y marca|Выберите игру, посмотрите, кто сейчас в эфире с дропами, и отметьте|选择游戏，查看现在带掉宝直播的人，然后标记|Wähle ein Spiel, sieh, wer gerade mit Drops live ist, und markiere|Choisissez un jeu, voyez qui est en direct avec des drops et marquez|Bir oyun seçin, şu an drop'lu yayın yapanları görün ve işaretleyin:|ゲームを選び、今ドロップ付きで配信中の人を見て、次を選びます：
+♥ favorito|♥ favorite|♥ favorito|♥ избранное|♥ 收藏|♥ Favorit|♥ favori|♥ favori|♥ お気に入り
+(o bot prefere esses) ou|(the bot prefers those) or|(el bot prefiere esos) o|(бот предпочитает их) или|（机器人优先选这些）或|(der Bot bevorzugt diese) oder|(le bot les préfère) ou|(bot bunları tercih eder) veya|（ボットが優先します）または
+⛔ bloquear|⛔ block|⛔ bloquear|⛔ блок|⛔ 屏蔽|⛔ sperren|⛔ bloquer|⛔ engelle|⛔ ブロック
+(nunca assiste).|(never watches).|(nunca ve).|(никогда не смотрит).|（从不观看）。|(wird nie angesehen).|(ne regarde jamais).|(asla izlemez).|（視聴しません）。
+Ver canais ao vivo|See live channels|Ver canales en directo|Показать каналы в эфире|查看直播频道|Live-Kanäle anzeigen|Voir les chaînes en direct|Canlı kanalları gör|ライブ中のチャンネルを見る
+💜 Favoritos|💜 Favorites|💜 Favoritos|💜 Избранные|💜 收藏|💜 Favoriten|💜 Favoris|💜 Favoriler|💜 お気に入り
+⛔ Bloqueados|⛔ Blocked|⛔ Bloqueados|⛔ Заблокированные|⛔ 已屏蔽|⛔ Gesperrt|⛔ Bloquées|⛔ Engelliler|⛔ ブロック中
+♥ Favorito|♥ Favorite|♥ Favorito|♥ Избранное|♥ 收藏|♥ Favorit|♥ Favori|♥ Favori|♥ お気に入り
+⛔ Bloquear|⛔ Block|⛔ Bloquear|⛔ Блок|⛔ 屏蔽|⛔ Sperren|⛔ Bloquer|⛔ Engelle|⛔ ブロック
+⏰ Horário e avisos|⏰ Schedule and alerts|⏰ Horario y avisos|⏰ Расписание и уведомления|⏰ 时间与通知|⏰ Zeitplan und Hinweise|⏰ Horaires et alertes|⏰ Zamanlama ve bildirimler|⏰ スケジュールと通知
+Minerar o dia todo|Mine all day|Minar todo el día|Майнить весь день|全天挖取|Den ganzen Tag minen|Miner toute la journée|Gün boyu kaz|一日中採掘する
+Desmarque para escolher um horário.|Uncheck to choose a time window.|Desmarca para elegir un horario.|Снимите галочку, чтобы выбрать часы.|取消勾选以选择时间段。|Abwählen, um Zeiten zu wählen.|Décochez pour choisir des horaires.|Saat seçmek için işareti kaldırın.|チェックを外すと時間帯を選べます。
+Das|From|De|С|从|Von|De|Başlangıç|開始
+até|to|a|до|到|bis|à|bitiş|終了
+📁 Pasta de dados|📁 Data folder|📁 Carpeta de datos|📁 Папка данных|📁 数据文件夹|📁 Datenordner|📁 Dossier de données|📁 Veri klasörü|📁 データフォルダ
+Abrir pasta|Open folder|Abrir carpeta|Открыть папку|打开文件夹|Ordner öffnen|Ouvrir le dossier|Klasörü aç|フォルダを開く
+✈️ Avisos no Telegram|✈️ Telegram alerts|✈️ Avisos en Telegram|✈️ Уведомления в Telegram|✈️ Telegram 通知|✈️ Telegram-Hinweise|✈️ Alertes Telegram|✈️ Telegram bildirimleri|✈️ Telegram 通知
+(o jeito mais fácil)|(the easiest way)|(la forma más fácil)|(самый простой способ)|（最简单的方式）|(der einfachste Weg)|(le plus simple)|(en kolay yol)|（いちばん簡単）
+No Telegram, abra|In Telegram, open|En Telegram, abre|В Telegram откройте|在 Telegram 中打开|Öffne in Telegram|Dans Telegram, ouvrez|Telegram'da şunu açın:|Telegram で次を開く：
+, mande|, send|, envía|, отправьте|，发送|, sende|, envoyez|, gönderin:|、送信：
+e siga os passos.|and follow the steps.|y sigue los pasos.|и следуйте шагам.|并按步骤操作。|und folge den Schritten.|et suivez les étapes.|ve adımları izleyin.|して手順に従います。
+Copie o|Copy the|Copia el|Скопируйте|复制|Kopiere den|Copiez le|Botun verdiği|BotFather が送る
+que ele mandar e cole abaixo.|that it sends and paste it below.|que te envíe y pégalo abajo.|который он пришлёт, и вставьте ниже.|它发来的内容并粘贴到下方。|den er schickt, und füge ihn unten ein.|qu'il envoie et collez-le ci-dessous.|token'ı kopyalayıp aşağıya yapıştırın.|トークンをコピーして下に貼り付けます。
+Abra o seu bot no Telegram, toque em|Open your bot in Telegram, tap|Abre tu bot en Telegram, pulsa|Откройте своего бота в Telegram, нажмите|在 Telegram 中打开你的机器人，点击|Öffne deinen Bot in Telegram, tippe auf|Ouvrez votre bot dans Telegram, touchez|Telegram'da botunuzu açın, şuna dokunun:|Telegram でボットを開き、次をタップ：
+Iniciar|Start|Iniciar|Старт|开始|Start|Démarrer|Başlat|開始
+e mande "oi".|and send "hi".|y envía "hola".|и отправьте «привет».|并发送“你好”。|und sende „hi“.|et envoyez « salut ».|ve "merhaba" yazın.|して「hi」と送ります。
+Clique em|Click|Pulsa|Нажмите|点击|Klicke auf|Cliquez sur|Şuna tıklayın:|クリック：
+Conectar|Connect|Conectar|Подключить|连接|Verbinden|Connecter|Bağlan|接続
+: o app acha o seu chat sozinho.|: the app finds your chat by itself.|: la app encuentra tu chat sola.|: приложение само найдёт ваш чат.|：应用会自动找到你的聊天。|: Die App findet deinen Chat selbst.|: l'app trouve votre chat toute seule.|: uygulama sohbetinizi kendisi bulur.|：アプリがチャットを自動で見つけます。
+Enviar teste|Send test|Enviar prueba|Отправить тест|发送测试|Test senden|Envoyer un test|Test gönder|テスト送信
+Desligar|Turn off|Desactivar|Отключить|关闭|Ausschalten|Désactiver|Kapat|オフにする
+Aviso no Discord (webhook)|Discord alert (webhook)|Aviso en Discord (webhook)|Уведомление в Discord (вебхук)|Discord 通知（webhook）|Discord-Hinweis (Webhook)|Alerte Discord (webhook)|Discord bildirimi (webhook)|Discord 通知（Webhook）
+Aviso no celular (ntfy, tópico)|Phone alert (ntfy, topic)|Aviso en el móvil (ntfy, tema)|Уведомление на телефон (ntfy, тема)|手机通知（ntfy，主题）|Handy-Hinweis (ntfy, Thema)|Alerte sur téléphone (ntfy, sujet)|Telefon bildirimi (ntfy, konu)|スマホ通知（ntfy、トピック）
+Buscar jogo…|Search game…|Buscar juego…|Поиск игры…|搜索游戏…|Spiel suchen…|Chercher un jeu…|Oyun ara…|ゲームを検索…
+Adicionar jogo…|Add game…|Añadir juego…|Добавить игру…|添加游戏…|Spiel hinzufügen…|Ajouter un jeu…|Oyun ekle…|ゲームを追加…
+Adicionar canal pelo nome…|Add channel by name…|Añadir canal por nombre…|Добавить канал по имени…|按名称添加频道…|Kanal per Name hinzufügen…|Ajouter une chaîne par nom…|Kanalı adıyla ekle…|名前でチャンネルを追加…
+123456:ABC… (token do bot)|123456:ABC… (bot token)|123456:ABC… (token del bot)|123456:ABC… (токен бота)|123456:ABC…（机器人令牌）|123456:ABC… (Bot-Token)|123456:ABC… (jeton du bot)|123456:ABC… (bot token'ı)|123456:ABC…（ボットのトークン）
+🩺 Diagnosticar|🩺 Diagnose|🩺 Diagnosticar|🩺 Диагностика|🩺 诊断|🩺 Diagnose|🩺 Diagnostiquer|🩺 Teşhis et|🩺 診断する
+⇄ Contas|⇄ Accounts|⇄ Cuentas|⇄ Аккаунты|⇄ 账号|⇄ Konten|⇄ Comptes|⇄ Hesaplar|⇄ アカウント
+Suas contas|Your accounts|Tus cuentas|Ваши аккаунты|你的账号|Deine Konten|Vos comptes|Hesaplarınız|アカウント一覧
+＋ Adicionar outra conta|＋ Add another account|＋ Añadir otra cuenta|＋ Добавить аккаунт|＋ 添加其他账号|＋ Weiteres Konto hinzufügen|＋ Ajouter un autre compte|＋ Başka hesap ekle|＋ 別のアカウントを追加
+↻ Entrar com outra conta da Twitch|↻ Sign in with another Twitch account|↻ Entrar con otra cuenta de Twitch|↻ Войти другим аккаунтом Twitch|↻ 用其他 Twitch 账号登录|↻ Mit anderem Twitch-Konto anmelden|↻ Se connecter avec un autre compte Twitch|↻ Başka bir Twitch hesabıyla giriş yap|↻ 別の Twitch アカウントでログイン
+⎋ Desconectar esta conta|⎋ Disconnect this account|⎋ Desconectar esta cuenta|⎋ Отключить этот аккаунт|⎋ 断开此账号|⎋ Dieses Konto trennen|⎋ Déconnecter ce compte|⎋ Bu hesabın bağlantısını kes|⎋ このアカウントを切断
+⏸ Pausar…|⏸ Pause…|⏸ Pausar…|⏸ Пауза…|⏸ 暂停…|⏸ Pausieren…|⏸ Pause…|⏸ Duraklat…|⏸ 一時停止…
+▶ Retomar|▶ Resume|▶ Reanudar|▶ Продолжить|▶ 继续|▶ Fortsetzen|▶ Reprendre|▶ Devam et|▶ 再開
+30 min|30 min|30 min|30 мин|30 分钟|30 Min.|30 min|30 dk|30分
+1 hora|1 hour|1 hora|1 час|1 小时|1 Stunde|1 heure|1 saat|1時間
+3 horas|3 hours|3 horas|3 часа|3 小时|3 Stunden|3 heures|3 saat|3時間
+8 horas|8 hours|8 horas|8 часов|8 小时|8 Stunden|8 heures|8 saat|8時間
+❌ Não consegui falar com o programa.|❌ Could not reach the program.|❌ No pude comunicarme con el programa.|❌ Не удалось связаться с программой.|❌ 无法连接到程序。|❌ Keine Verbindung zum Programm.|❌ Impossible de joindre le programme.|❌ Programa ulaşılamadı.|❌ プログラムに接続できませんでした。
+Conecte sua conta da Twitch|Connect your Twitch account|Conecta tu cuenta de Twitch|Подключите аккаунт Twitch|连接你的 Twitch 账号|Verbinde dein Twitch-Konto|Connectez votre compte Twitch|Twitch hesabınızı bağlayın|Twitch アカウントを接続
+Uma janela do navegador abre para você entrar com segurança. O app nunca vê sua senha.|A browser window opens so you can sign in safely. The app never sees your password.|Se abre una ventana del navegador para que entres con seguridad. La app nunca ve tu contraseña.|Откроется окно браузера для безопасного входа. Приложение никогда не видит ваш пароль.|会打开浏览器窗口让你安全登录。应用永远看不到你的密码。|Ein Browserfenster öffnet sich für die sichere Anmeldung. Die App sieht dein Passwort nie.|Une fenêtre de navigateur s'ouvre pour vous connecter en toute sécurité. L'app ne voit jamais votre mot de passe.|Güvenle giriş yapmanız için bir tarayıcı penceresi açılır. Uygulama parolanızı asla görmez.|ブラウザのウィンドウが開き、安全にログインできます。アプリがパスワードを見ることはありません。
+Entrar na Twitch|Sign in to Twitch|Entrar en Twitch|Войти в Twitch|登录 Twitch|Bei Twitch anmelden|Se connecter à Twitch|Twitch'e giriş yap|Twitch にログイン
+Abra|Open|Abre|Откройте|打开|Öffne|Ouvrez|Açın:|開く：
+a página de login da Twitch|the Twitch login page|la página de inicio de sesión de Twitch|страницу входа Twitch|Twitch 登录页面|die Twitch-Anmeldeseite|la page de connexion Twitch|Twitch giriş sayfasını|Twitch のログインページ
+e entre.|and sign in.|e inicia sesión.|и войдите.|并登录。|und melde dich an.|et connectez-vous.|ve giriş yapın.|してログインします。
+endereço completo|full address|dirección completa|полный адрес|完整地址|vollständige Adresse|adresse complète|tam adres|完全なアドレス
+da barra (tem|from the bar (it has|de la barra (tiene|из адресной строки (содержит|地址栏中的（包含|aus der Leiste (sie enthält|de la barre (elle contient|çubuktan (şunu içerir:|アドレスバーの（次を含む：
+) e cole abaixo.|) and paste it below.|) y pégala abajo.|) и вставьте ниже.|）并粘贴到下方。|) und füge sie unten ein.|) et collez-la ci-dessous.|) ve aşağıya yapıştırın.|）を下に貼り付けます。
+Enviar|Send|Enviar|Отправить|提交|Senden|Envoyer|Gönder|送信
+Uma janela do navegador foi aberta|A browser window was opened|Se abrió una ventana del navegador|Открыто окно браузера|已打开浏览器窗口|Ein Browserfenster wurde geöffnet|Une fenêtre de navigateur a été ouverte|Bir tarayıcı penceresi açıldı|ブラウザのウィンドウが開きました
+Entre na Twitch nela (senha + 2FA). Ela fecha sozinha quando terminar.|Sign in to Twitch there (password + 2FA). It closes by itself when done.|Entra en Twitch en ella (contraseña + 2FA). Se cierra sola al terminar.|Войдите в Twitch в нём (пароль + 2FA). Окно закроется само.|在其中登录 Twitch（密码 + 双重验证）。完成后会自动关闭。|Melde dich dort bei Twitch an (Passwort + 2FA). Es schließt sich von selbst.|Connectez-vous à Twitch dedans (mot de passe + 2FA). Elle se ferme toute seule.|Orada Twitch'e giriş yapın (parola + 2FA). İşlem bitince kendiliğinden kapanır.|その中で Twitch にログインします（パスワード＋2FA）。完了すると自動で閉じます。
+A janela não abriu? Entrar manualmente|Window did not open? Sign in manually|¿No se abrió la ventana? Entrar manualmente|Окно не открылось? Войти вручную|窗口没打开？手动登录|Fenster nicht geöffnet? Manuell anmelden|La fenêtre ne s'est pas ouverte ? Connexion manuelle|Pencere açılmadı mı? Elle giriş yap|ウィンドウが開かない？手動でログイン
+Login manual|Manual login|Inicio manual|Ручной вход|手动登录|Manuelle Anmeldung|Connexion manuelle|Manuel giriş|手動ログイン
+Carregando campanhas…|Loading campaigns…|Cargando campañas…|Загрузка кампаний…|正在加载活动…|Kampagnen werden geladen…|Chargement des campagnes…|Kampanyalar yükleniyor…|キャンペーンを読み込み中…
+Buscando os detalhes de cada campanha na Twitch. Leva cerca de 30 segundos.|Fetching the details of each campaign from Twitch. Takes about 30 seconds.|Buscando los detalles de cada campaña en Twitch. Tarda unos 30 segundos.|Получаем данные каждой кампании с Twitch. Около 30 секунд.|正在从 Twitch 获取每个活动的详情，约需 30 秒。|Details jeder Kampagne werden von Twitch geholt. Dauert etwa 30 Sekunden.|Récupération des détails de chaque campagne sur Twitch. Environ 30 secondes.|Her kampanyanın ayrıntıları Twitch'ten alınıyor. Yaklaşık 30 saniye sürer.|各キャンペーンの詳細を Twitch から取得中です。約30秒かかります。
+Mineração pausada|Mining paused|Minería en pausa|Майнинг приостановлен|挖取已暂停|Mining pausiert|Minage en pause|Kazma duraklatıldı|採掘は一時停止中
+Vincule suas contas de jogo em|Link your game accounts in|Vincula tus cuentas de juego en|Привяжите игровые аккаунты в разделе|在以下位置绑定游戏账号：|Verknüpfe deine Spielkonten unter|Liez vos comptes de jeu dans|Oyun hesaplarınızı şuradan bağlayın:|ゲームアカウントの連携は次から：
+Jogos → Precisa vincular|Games → Needs linking|Juegos → Requiere vincular|Игры → Нужна привязка|游戏 → 需要绑定|Spiele → Verknüpfung nötig|Jeux → À lier|Oyunlar → Bağlanmalı|ゲーム → 連携が必要
+MINERANDO|MINING|MINANDO|МАЙНИНГ|挖取中|MINING|MINAGE|KAZIYOR|採掘中
+Tempo restante:|Time left:|Tiempo restante:|Осталось:|剩余时间：|Verbleibend:|Temps restant :|Kalan süre:|残り時間：
+AO VIVO|LIVE|EN VIVO|В ЭФИРЕ|直播中|LIVE|EN DIRECT|CANLI|ライブ
+Assistindo agora|Watching now|Viendo ahora|Смотрим сейчас|正在观看|Aktuell angesehen|En cours de visionnage|Şu an izleniyor|視聴中
+Sem baixar vídeo: o bot só avisa a Twitch que você está assistindo.|No video download: the bot only tells Twitch you are watching.|Sin descargar vídeo: el bot solo avisa a Twitch de que estás viendo.|Без загрузки видео: бот лишь сообщает Twitch, что вы смотрите.|不下载视频：机器人只是告诉 Twitch 你在观看。|Ohne Video-Download: Der Bot meldet Twitch nur, dass du zuschaust.|Sans télécharger de vidéo : le bot signale seulement à Twitch que vous regardez.|Video indirmeden: bot yalnızca Twitch'e izlediğinizi bildirir.|動画はダウンロードしません。ボットは視聴中であることを Twitch に伝えるだけです。
+Abrir canal ↗|Open channel ↗|Abrir canal ↗|Открыть канал ↗|打开频道 ↗|Kanal öffnen ↗|Ouvrir la chaîne ↗|Kanalı aç ↗|チャンネルを開く ↗
+Fila de mineração|Mining queue|Cola de minería|Очередь майнинга|挖取队列|Mining-Warteschlange|File de minage|Kazma sırası|採掘キュー
+É a ordem em que o bot minera. Use as setas|This is the order the bot mines in. Use the arrows|Es el orden en que el bot mina. Usa las flechas|Это порядок, в котором бот майнит. Используйте стрелки|这是机器人挖取的顺序。使用箭头|Das ist die Reihenfolge, in der der Bot minet. Nutze die Pfeile|C'est l'ordre dans lequel le bot mine. Utilisez les flèches|Botun kazma sırası budur. Okları kullanın:|ボットが採掘する順番です。矢印を使って
+para mudar: o que você colocar na frente vira prioridade.|to change it: whatever you put first becomes the priority.|para cambiarlo: lo que pongas primero será la prioridad.|чтобы изменить: то, что вы поставите первым, станет приоритетом.|来调整：放在最前面的就是优先。|um sie zu ändern: Was vorne steht, hat Priorität.|pour la changer : ce que vous mettez en premier devient prioritaire.|değiştirmek için: öne koyduğunuz öncelik olur.|変更できます。先頭にしたものが優先になります。
+no total|total|en total|всего|总计|insgesamt|au total|toplam|合計
+⏫ Minerar este primeiro|⏫ Mine this first|⏫ Minar este primero|⏫ Майнить это первым|⏫ 先挖这个|⏫ Dieses zuerst minen|⏫ Miner celui-ci en premier|⏫ Önce bunu kaz|⏫ これを最初に採掘
+▶ próximo a minerar|▶ next to mine|▶ el siguiente a minar|▶ следующий в очереди|▶ 下一个挖取|▶ als Nächstes dran|▶ prochain à miner|▶ sıradaki|▶ 次に採掘
+DROPS|DROPS|DROPS|ДРОПЫ|掉宝|DROPS|DROPS|DROP|ドロップ
+Assistir|Watch|Ver|Смотреть|观看|Ansehen|Regarder|İzle|視聴
+Canais|Channels|Canales|Каналы|频道|Kanäle|Chaînes|Kanallar|チャンネル
+Nenhum canal sendo acompanhado agora.|No channel is being followed right now.|Ningún canal en seguimiento ahora.|Сейчас ни один канал не отслеживается.|目前没有正在观看的频道。|Aktuell wird kein Kanal verfolgt.|Aucune chaîne suivie pour le moment.|Şu an takip edilen kanal yok.|現在視聴中のチャンネルはありません。
+Saída|Output|Salida|Вывод|输出|Ausgabe|Sortie|Çıktı|出力
+Progresso da campanha|Campaign progress|Progreso de la campaña|Прогресс кампании|活动进度|Kampagnenfortschritt|Progression de la campagne|Kampanya ilerlemesi|キャンペーンの進捗
+Você tem|You have|Tienes|У вас|你有|Du hast|Vous avez|Şu kadar hesabınız var:|アカウント数：
+contas minerando ao mesmo tempo, cada uma com seus próprios jogos vinculados e progresso. Troque de conta no topo. Os|accounts mining at the same time, each with its own linked games and progress. Switch accounts at the top. The|cuentas minando a la vez, cada una con sus juegos vinculados y progreso. Cambia de cuenta arriba. Los|аккаунтов майнят одновременно, у каждого свои привязанные игры и прогресс. Переключайтесь вверху. Раздел|个账号同时挖取，各自有独立的已绑定游戏和进度。在顶部切换账号。|Konten minen gleichzeitig, jedes mit eigenen verknüpften Spielen und Fortschritt. Wechsle oben das Konto. Die|comptes minent en même temps, chacun avec ses jeux liés et sa progression. Changez de compte en haut. Les|hesap aynı anda kazıyor; her birinin kendi bağlı oyunları ve ilerlemesi var. Hesabı üstten değiştirin.|個のアカウントが同時に採掘中で、それぞれ連携済みゲームと進捗があります。上部で切り替えられます。
+(prioridade, bloqueios) valem para todas.|(priority, blocks) apply to all.|(prioridad, bloqueos) valen para todas.|(приоритет, блокировки) действуют для всех.|（优先、屏蔽）对所有账号生效。|(Priorität, Sperren) gelten für alle.|(priorité, blocages) valent pour tous.|(öncelik, engeller) hepsi için geçerlidir.|（優先・ブロック）はすべてのアカウントに適用されます。
+Quer minerar com outra conta da Twitch também? Use|Want to mine with another Twitch account too? Use|¿Quieres minar también con otra cuenta de Twitch? Usa|Хотите майнить и другим аккаунтом Twitch? Нажмите|也想用另一个 Twitch 账号挖取？使用|Willst du auch mit einem anderen Twitch-Konto minen? Nutze|Envie de miner aussi avec un autre compte Twitch ? Utilisez|Başka bir Twitch hesabıyla da kazmak ister misiniz? Şunu kullanın:|別の Twitch アカウントでも採掘しますか？次を使用：
+no topo →|at the top →|arriba →|вверху →|在顶部 →|oben →|en haut →|üstte →|上部の →
+Adicionar outra conta|Add another account|Añadir otra cuenta|Добавить аккаунт|添加其他账号|Weiteres Konto hinzufügen|Ajouter un autre compte|Başka hesap ekle|別のアカウントを追加
+Status:|Status:|Estado:|Статус:|状态：|Status:|Statut :|Durum:|状態：
+Ativa ✓|Active ✓|Activa ✓|Активна ✓|进行中 ✓|Aktiv ✓|Active ✓|Aktif ✓|開催中 ✓
+Termina:|Ends:|Termina:|Заканчивается:|结束：|Endet:|Fin :|Biter:|終了：
+Canais:|Channels:|Canales:|Каналы:|频道：|Kanäle:|Chaînes :|Kanallar:|チャンネル：
+Resgatado ✓|Claimed ✓|Canjeado ✓|Получено ✓|已领取 ✓|Eingelöst ✓|Récupéré ✓|Alındı ✓|受け取り済み ✓
+Todos|All|Todos|Все|全部|Alle|Tous|Tümü|すべて
+Em andamento|In progress|En curso|В процессе|进行中|Laufend|En cours|Devam eden|進行中
+Com resgates|With claims|Con canjes|С наградами|有领取|Mit Einlösungen|Avec récupérations|Alınanlarla|受け取りあり
+Todas|All|Todas|Все|全部|Alle|Toutes|Tümü|すべて
+Nada aqui ainda. Os drops aparecem quando o bot começa a minerar.|Nothing here yet. Drops appear when the bot starts mining.|Nada aquí todavía. Los drops aparecen cuando el bot empieza a minar.|Здесь пока пусто. Дропы появятся, когда бот начнёт майнить.|这里还没有内容。机器人开始挖取后掉宝会显示。|Noch nichts hier. Drops erscheinen, sobald der Bot mit dem Minen beginnt.|Rien ici pour l'instant. Les drops apparaissent quand le bot commence à miner.|Henüz bir şey yok. Bot kazmaya başlayınca drop'lar görünür.|まだ何もありません。ボットが採掘を始めるとドロップが表示されます。
+Vincular conta ↗|Link account ↗|Vincular cuenta ↗|Привязать аккаунт ↗|绑定账号 ↗|Konto verknüpfen ↗|Lier le compte ↗|Hesabı bağla ↗|アカウントを連携 ↗
+Ver drops|See drops|Ver drops|Показать дропы|查看掉宝|Drops ansehen|Voir les drops|Drop'lara bak|ドロップを見る
+🔗 Vincule por plataforma|🔗 Link by platform|🔗 Vincula por plataforma|🔗 Привязка по платформам|🔗 按平台绑定|🔗 Nach Plattform verknüpfen|🔗 Lier par plateforme|🔗 Platforma göre bağla|🔗 プラットフォーム別に連携
+Uma vinculação vale para todos os jogos da mesma plataforma. Na página que abrir,|One link works for all games on the same platform. On the page that opens,|Una vinculación sirve para todos los juegos de la misma plataforma. En la página que se abra,|Одна привязка действует для всех игр одной платформы. На открывшейся странице|一次绑定对同一平台的所有游戏有效。在打开的页面中，|Eine Verknüpfung gilt für alle Spiele derselben Plattform. Auf der geöffneten Seite|Une liaison vaut pour tous les jeux de la même plateforme. Sur la page qui s'ouvre,|Bir bağlantı aynı platformdaki tüm oyunlar için geçerlidir. Açılan sayfada|1回の連携で同じプラットフォームのすべてのゲームが対象です。開いたページで
+entre ou crie|sign in or create|inicia sesión o crea|войдите или создайте|登录或创建|melde dich an oder erstelle|connectez-vous ou créez|giriş yapın veya oluşturun:|ログインまたは作成
+a conta do jogo e autorize a Twitch. Depois volte aqui: o painel atualiza sozinho.|the game account and authorize Twitch. Then come back here: the panel updates by itself.|la cuenta del juego y autoriza a Twitch. Luego vuelve aquí: el panel se actualiza solo.|аккаунт игры и разрешите доступ Twitch. Затем вернитесь: панель обновится сама.|游戏账号并授权 Twitch。然后回到这里：面板会自动更新。|das Spielkonto und autorisiere Twitch. Komm dann zurück: Das Panel aktualisiert sich selbst.|le compte du jeu et autorisez Twitch. Revenez ensuite ici : le panneau se met à jour seul.|oyun hesabını ve Twitch'e izin verin. Sonra buraya dönün: panel kendiliğinden güncellenir.|ゲームアカウントにして Twitch を許可します。戻ってくるとパネルが自動で更新されます。
+Vincular / criar conta ↗|Link / create account ↗|Vincular / crear cuenta ↗|Привязать / создать аккаунт ↗|绑定 / 创建账号 ↗|Verknüpfen / Konto erstellen ↗|Lier / créer un compte ↗|Bağla / hesap oluştur ↗|連携 / アカウント作成 ↗
+↻ Já vinculei, atualizar agora|↻ I linked it, refresh now|↻ Ya vinculé, actualizar ahora|↻ Я привязал(а), обновить|↻ 我已绑定，立即刷新|↻ Ich habe verknüpft, jetzt aktualisieren|↻ J'ai lié, actualiser maintenant|↻ Bağladım, şimdi yenile|↻ 連携しました、今すぐ更新
+Drops resgatados pelo bot|Drops claimed by the bot|Drops canjeados por el bot|Дропы, полученные ботом|机器人已领取的掉宝|Vom Bot eingelöste Drops|Drops récupérés par le bot|Botun aldığı drop'lar|ボットが受け取ったドロップ
+⬇ Exportar CSV|⬇ Export CSV|⬇ Exportar CSV|⬇ Экспорт CSV|⬇ 导出 CSV|⬇ CSV exportieren|⬇ Exporter en CSV|⬇ CSV olarak dışa aktar|⬇ CSV を書き出す
+Nenhum resgate ainda. Quando o bot resgatar um drop, ele aparece aqui.|No claims yet. When the bot claims a drop, it shows up here.|Ningún canje todavía. Cuando el bot canjee un drop, aparecerá aquí.|Пока ничего не получено. Когда бот получит дроп, он появится здесь.|暂无领取记录。机器人领取掉宝后会显示在这里。|Noch keine Einlösungen. Sobald der Bot einen Drop einlöst, erscheint er hier.|Aucune récupération pour l'instant. Quand le bot récupérera un drop, il apparaîtra ici.|Henüz alınan yok. Bot bir drop alınca burada görünür.|まだ受け取りはありません。ボットが受け取るとここに表示されます。
+Nenhum jogo prioritário: o bot escolhe pela data de término.|No priority game: the bot picks by end date.|Ningún juego prioritario: el bot elige por fecha de fin.|Приоритетных игр нет: бот выбирает по дате окончания.|没有优先游戏：机器人按结束日期选择。|Kein priorisiertes Spiel: Der Bot wählt nach Enddatum.|Aucun jeu prioritaire : le bot choisit selon la date de fin.|Öncelikli oyun yok: bot bitiş tarihine göre seçer.|優先ゲームなし：ボットは終了日で選びます。
+🔗 Vincular ↗|🔗 Link ↗|🔗 Vincular ↗|🔗 Привязать ↗|🔗 绑定 ↗|🔗 Verknüpfen ↗|🔗 Lier ↗|🔗 Bağla ↗|🔗 連携 ↗
+Nenhum|None|Ninguno|Нет|无|Keine|Aucun|Yok|なし
+Buscando…|Searching…|Buscando…|Поиск…|搜索中…|Suche läuft…|Recherche…|Aranıyor…|検索中…
+▶ Assistir|▶ Watch|▶ Ver|▶ Смотреть|▶ 观看|▶ Ansehen|▶ Regarder|▶ İzle|▶ 視聴
+Ninguém ao vivo com drops neste jogo agora.|Nobody is live with drops in this game right now.|Nadie en directo con drops en este juego ahora.|Сейчас никто не стримит эту игру с дропами.|目前没有人直播此游戏的掉宝。|Niemand ist gerade mit Drops in diesem Spiel live.|Personne n'est en direct avec des drops sur ce jeu pour l'instant.|Şu an bu oyunda drop'lu yayın yapan yok.|このゲームでドロップ付きの配信は今ありません。
+Pausar|Pause|Pausar|Пауза|暂停|Pausieren|Pause|Duraklat|一時停止
+Mover para trás|Move back|Mover atrás|Сдвинуть назад|后移|Nach hinten|Reculer|Geriye taşı|後ろへ
+Mover para frente|Move forward|Mover adelante|Сдвинуть вперёд|前移|Nach vorne|Avancer|İleri taşı|前へ
+Assistindo|Watching|Viendo|Смотрим|观看中|Angesehen|Visionnage|İzleniyor|視聴中
+Assistir este canal agora|Watch this channel now|Ver este canal ahora|Смотреть этот канал сейчас|立即观看此频道|Diesen Kanal jetzt ansehen|Regarder cette chaîne maintenant|Bu kanalı şimdi izle|このチャンネルを今すぐ視聴
+Prioridade|Priority|Prioridad|Приоритет|优先|Priorität|Priorité|Öncelik|優先
+Abre a página para criar/vincular a conta deste jogo|Opens the page to create/link this game's account|Abre la página para crear/vincular la cuenta de este juego|Открывает страницу для создания/привязки аккаунта игры|打开页面以创建/绑定此游戏的账号|Öffnet die Seite zum Erstellen/Verknüpfen des Spielkontos|Ouvre la page pour créer/lier le compte de ce jeu|Bu oyunun hesabını oluşturma/bağlama sayfasını açar|このゲームのアカウント作成・連携ページを開きます
+Remover|Remove|Quitar|Удалить|移除|Entfernen|Retirer|Kaldır|削除
+Assistir agora|Watch now|Ver ahora|Смотреть сейчас|立即观看|Jetzt ansehen|Regarder maintenant|Şimdi izle|今すぐ視聴
+▶ Trocando para|▶ Switching to|▶ Cambiando a|▶ Переключаюсь на|▶ 正在切换到|▶ Wechsle zu|▶ Passage à|▶ Şuna geçiliyor:|▶ 切り替え中：
+Abrindo o navegador para o login…|Opening the browser to sign in…|Abriendo el navegador para iniciar sesión…|Открываю браузер для входа…|正在打开浏览器登录…|Browser wird zur Anmeldung geöffnet…|Ouverture du navigateur pour la connexion…|Giriş için tarayıcı açılıyor…|ログイン用にブラウザを開いています…
+Desconectar esta conta da Twitch? O bot para de minerar nela.|Disconnect this account from Twitch? The bot stops mining on it.|¿Desconectar esta cuenta de Twitch? El bot dejará de minar en ella.|Отключить этот аккаунт от Twitch? Бот перестанет майнить на нём.|断开此 Twitch 账号？机器人将停止在该账号上挖取。|Dieses Konto von Twitch trennen? Der Bot hört auf, damit zu minen.|Déconnecter ce compte de Twitch ? Le bot cessera de miner dessus.|Bu hesabın Twitch bağlantısı kesilsin mi? Bot bu hesapta kazmayı bırakır.|この Twitch アカウントを切断しますか？ボットはこのアカウントでの採掘を停止します。
+Cole o token do bot primeiro|Paste the bot token first|Pega primero el token del bot|Сначала вставьте токен бота|请先粘贴机器人令牌|Füge zuerst den Bot-Token ein|Collez d'abord le jeton du bot|Önce bot token'ını yapıştırın|先にボットのトークンを貼り付けてください
+✈️ Conectado a @|✈️ Connected to @|✈️ Conectado a @|✈️ Подключено к @|✈️ 已连接到 @|✈️ Verbunden mit @|✈️ Connecté à @|✈️ Şuna bağlandı: @|✈️ 接続しました：@
+Telegram desligado|Telegram turned off|Telegram desactivado|Telegram отключён|Telegram 已关闭|Telegram ausgeschaltet|Telegram désactivé|Telegram kapatıldı|Telegram をオフにしました
+📨 Teste enviado|📨 Test sent|📨 Prueba enviada|📨 Тест отправлен|📨 测试已发送|📨 Test gesendet|📨 Test envoyé|📨 Test gönderildi|📨 テストを送信しました
+Execute o diagnóstico primeiro|Run the diagnosis first|Ejecuta primero el diagnóstico|Сначала запустите диагностику|请先运行诊断|Starte zuerst die Diagnose|Lancez d'abord le diagnostic|Önce teşhisi çalıştırın|先に診断を実行してください
+📋 Relatório copiado (sem senhas nem tokens)|📋 Report copied (no passwords or tokens)|📋 Informe copiado (sin contraseñas ni tokens)|📋 Отчёт скопирован (без паролей и токенов)|📋 报告已复制（不含密码和令牌）|📋 Bericht kopiert (ohne Passwörter und Tokens)|📋 Rapport copié (sans mots de passe ni jetons)|📋 Rapor kopyalandı (parola ve token yok)|📋 レポートをコピーしました（パスワード・トークンは含みません）
+📁 Pasta aberta|📁 Folder opened|📁 Carpeta abierta|📁 Папка открыта|📁 文件夹已打开|📁 Ordner geöffnet|📁 Dossier ouvert|📁 Klasör açıldı|📁 フォルダを開きました
+✔ Ordem alterada: o bot ajusta em até 1 minuto|✔ Order changed: the bot adjusts within 1 minute|✔ Orden cambiado: el bot se ajusta en hasta 1 minuto|✔ Порядок изменён: бот перестроится в течение минуты|✔ 顺序已更改：机器人将在 1 分钟内调整|✔ Reihenfolge geändert: Der Bot passt sich innerhalb von 1 Minute an|✔ Ordre modifié : le bot s'ajuste en moins d'une minute|✔ Sıra değişti: bot 1 dakika içinde uyum sağlar|✔ 順番を変更しました：ボットは1分以内に反映します
+✔ Movido para o topo|✔ Moved to the top|✔ Movido arriba del todo|✔ Перемещено наверх|✔ 已移到最前|✔ Nach oben verschoben|✔ Déplacé en haut|✔ En üste taşındı|✔ 先頭に移動しました
+Atualizando campanhas…|Refreshing campaigns…|Actualizando campañas…|Обновление кампаний…|正在刷新活动…|Kampagnen werden aktualisiert…|Actualisation des campagnes…|Kampanyalar yenileniyor…|キャンペーンを更新中…
+✔ Salvo|✔ Saved|✔ Guardado|✔ Сохранено|✔ 已保存|✔ Gespeichert|✔ Enregistré|✔ Kaydedildi|✔ 保存しました
+Token enviado|Token sent|Token enviado|Токен отправлен|令牌已发送|Token gesendet|Jeton envoyé|Token gönderildi|トークンを送信しました
+Desconectado|Disconnected|Desconectado|Отключено|未连接|Getrennt|Déconnecté|Bağlantı yok|未接続
+Minerando|Mining|Minando|Майнинг|挖取中|Mining|Minage|Kazıyor|採掘中
+Pausado|Paused|En pausa|Пауза|已暂停|Pausiert|En pause|Duraklatıldı|一時停止中
+Aguardando|Waiting|Esperando|Ожидание|等待中|Wartet|En attente|Bekliyor|待機中
+Carregando|Loading|Cargando|Загрузка|加载中|Lädt|Chargement|Yükleniyor|読み込み中
+Iniciando|Starting|Iniciando|Запуск|启动中|Startet|Démarrage|Başlıyor|起動中
+Sem canal|No channel|Sin canal|Нет канала|无频道|Kein Kanal|Pas de chaîne|Kanal yok|チャンネルなし
+Fora do horário|Outside hours|Fuera de horario|Вне расписания|不在时间段内|Außerhalb der Zeit|Hors horaires|Saat dışı|時間外
+Atualizar hashes|Update hashes|Actualizar hashes|Обновить хеши|更新哈希|Hashes aktualisieren|Mettre à jour les hashs|Hash'leri güncelle|ハッシュを更新
+⚪ Não conectado.|⚪ Not connected.|⚪ No conectado.|⚪ Не подключено.|⚪ 未连接。|⚪ Nicht verbunden.|⚪ Non connecté.|⚪ Bağlı değil.|⚪ 未接続。
+🟢 Conectado. O bot manda avisos de drop resgatado, login caído e problemas.|🟢 Connected. The bot sends alerts for claimed drops, lost login and problems.|🟢 Conectado. El bot envía avisos de drops canjeados, sesión caída y problemas.|🟢 Подключено. Бот присылает уведомления о полученных дропах, потере входа и проблемах.|🟢 已连接。机器人会发送掉宝领取、登录失效和问题的通知。|🟢 Verbunden. Der Bot meldet eingelöste Drops, verlorenen Login und Probleme.|🟢 Connecté. Le bot envoie des alertes pour les drops récupérés, la connexion perdue et les problèmes.|🟢 Bağlandı. Bot, alınan drop'lar, kopan giriş ve sorunlar için bildirim gönderir.|🟢 接続済み。ドロップ受け取り、ログイン切れ、問題をボットが通知します。
+Tudo certo.|All good.|Todo bien.|Всё в порядке.|一切正常。|Alles in Ordnung.|Tout va bien.|Her şey yolunda.|問題ありません。
+Funciona, mas há avisos.|Works, but there are warnings.|Funciona, pero hay avisos.|Работает, но есть предупреждения.|可运行，但有警告。|Funktioniert, aber mit Warnungen.|Fonctionne, mais avec des avertissements.|Çalışıyor ama uyarılar var.|動作しますが警告があります。
+Há problemas que impedem a mineração.|There are problems that prevent mining.|Hay problemas que impiden minar.|Есть проблемы, мешающие майнингу.|存在妨碍挖取的问题。|Es gibt Probleme, die das Minen verhindern.|Des problèmes empêchent le minage.|Kazmayı engelleyen sorunlar var.|採掘を妨げる問題があります。
+Nenhum canal ao vivo com drops agora|No live channel with drops right now|Ningún canal en directo con drops ahora|Сейчас нет каналов в эфире с дропами|目前没有带掉宝的直播频道|Gerade kein Live-Kanal mit Drops|Aucune chaîne en direct avec des drops pour l'instant|Şu an drop'lu canlı kanal yok|今はドロップ付きの配信がありません
+Nada para minerar agora|Nothing to mine right now|Nada que minar ahora|Сейчас нечего майнить|目前没有可挖取的内容|Gerade nichts zu minen|Rien à miner pour l'instant|Şu an kazılacak bir şey yok|今は採掘するものがありません
+drops disponíveis|drops available|drops disponibles|доступно дропов|可用掉宝|verfügbare Drops|drops disponibles|mevcut drop|利用可能なドロップ
+jogos que posso minerar|games I can mine|juegos que puedo minar|игры, доступные мне|我能挖的游戏|Spiele, die ich minen kann|jeux que je peux miner|kazabildiğim oyunlar|採掘できるゲーム
+precisam vincular conta|need account linking|necesitan vincular cuenta|требуют привязки аккаунта|需要绑定账号|brauchen Kontoverknüpfung|nécessitent une liaison de compte|hesap bağlama gerektirir|アカウント連携が必要
+drops resgatados|drops claimed|drops canjeados|получено дропов|已领取掉宝|eingelöste Drops|drops récupérés|alınan drop'lar|受け取り済みドロップ
+Contas já vinculadas: o bot minera estes. Clique na ★ para dar prioridade.|Accounts already linked: the bot mines these. Click the ★ to give priority.|Cuentas ya vinculadas: el bot mina estos. Pulsa la ★ para dar prioridad.|Аккаунты привязаны: бот майнит эти игры. Нажмите ★, чтобы задать приоритет.|已绑定账号：机器人会挖这些。点击 ★ 设为优先。|Bereits verknüpft: Der Bot minet diese. Klicke auf ★ für Priorität.|Comptes déjà liés : le bot mine ceux-ci. Cliquez sur ★ pour prioriser.|Hesap zaten bağlı: bot bunları kazar. Öncelik için ★ simgesine tıklayın.|連携済み：ボットはこれらを採掘します。★ で優先にできます。
+Vincule sua conta do jogo na Twitch (botão no cartão); depois de vincular, aparece em “Posso minerar” em até 30 min.|Link your game account on Twitch (button on the card); after linking, it shows up under “Can mine” within 30 min.|Vincula tu cuenta del juego en Twitch (botón en la tarjeta); tras vincular, aparece en «Puedo minar» en hasta 30 min.|Привяжите игровой аккаунт на Twitch (кнопка на карточке); после этого игра появится в «Могу майнить» в течение 30 минут.|在 Twitch 绑定游戏账号（卡片上的按钮）；绑定后 30 分钟内会出现在“可挖取”中。|Verknüpfe dein Spielkonto auf Twitch (Button auf der Karte); danach erscheint es innerhalb von 30 Min. unter „Kann ich minen“.|Liez votre compte de jeu sur Twitch (bouton sur la carte) ; ensuite il apparaît dans « Je peux miner » sous 30 min.|Oyun hesabınızı Twitch'te bağlayın (kartın üzerindeki düğme); bağladıktan sonra 30 dk içinde “Kazabilirim” bölümünde görünür.|Twitch でゲームアカウントを連携してください（カードのボタン）。連携後30分以内に「採掘できる」に表示されます。
+Nenhum jogo aqui.|No games here.|Ningún juego aquí.|Здесь нет игр.|这里没有游戏。|Hier sind keine Spiele.|Aucun jeu ici.|Burada oyun yok.|ここにゲームはありません。
+Nenhum jogo encontrado.|No games found.|No se encontraron juegos.|Игры не найдены.|未找到游戏。|Keine Spiele gefunden.|Aucun jeu trouvé.|Oyun bulunamadı.|ゲームが見つかりません。
+Faça login para ver os jogos.|Sign in to see the games.|Inicia sesión para ver los juegos.|Войдите, чтобы увидеть игры.|登录后查看游戏。|Melde dich an, um die Spiele zu sehen.|Connectez-vous pour voir les jeux.|Oyunları görmek için giriş yapın.|ゲームを見るにはログインしてください。
+🔗 conta não vinculada|🔗 account not linked|🔗 cuenta no vinculada|🔗 аккаунт не привязан|🔗 账号未绑定|🔗 Konto nicht verknüpft|🔗 compte non lié|🔗 hesap bağlı değil|🔗 アカウント未連携
+Nova versão|New version|Nueva versión|Новая версия|新版本|Neue Version|Nouvelle version|Yeni sürüm|新バージョン
+disponível —|available —|disponible —|доступна —|可用 —|verfügbar —|disponible —|mevcut —|あり —
+baixar|download|descargar|скачать|下载|herunterladen|télécharger|indir|ダウンロード
+conta principal|main account|cuenta principal|основной аккаунт|主账号|Hauptkonto|compte principal|ana hesap|メインアカウント
+Sistema|System|Sistema|Система|系统|System|Système|Sistem|システム
+Pasta de dados|Data folder|Carpeta de datos|Папка данных|数据文件夹|Datenordner|Dossier de données|Veri klasörü|データフォルダ
+Internet|Internet|Internet|Интернет|网络|Internet|Internet|İnternet|インターネット
+Twitch (site)|Twitch (website)|Twitch (sitio)|Twitch (сайт)|Twitch（网站）|Twitch (Website)|Twitch (site)|Twitch (site)|Twitch（サイト）
+Twitch (API)|Twitch (API)|Twitch (API)|Twitch (API)|Twitch（API）|Twitch (API)|Twitch (API)|Twitch (API)|Twitch（API）
+GitHub (atualizações)|GitHub (updates)|GitHub (actualizaciones)|GitHub (обновления)|GitHub（更新）|GitHub (Updates)|GitHub (mises à jour)|GitHub (güncellemeler)|GitHub（更新）
+Hashes da Twitch|Twitch hashes|Hashes de Twitch|Хеши Twitch|Twitch 哈希|Twitch-Hashes|Hashs Twitch|Twitch hash'leri|Twitch ハッシュ
+Navegador para login|Browser for login|Navegador para iniciar sesión|Браузер для входа|用于登录的浏览器|Browser für die Anmeldung|Navigateur pour la connexion|Giriş için tarayıcı|ログイン用ブラウザ
+Painel|Panel|Panel|Панель|面板|Oberfläche|Panneau|Panel|パネル
+Sem conexão com a Twitch|No connection to Twitch|Sin conexión con Twitch|Нет связи с Twitch|无法连接 Twitch|Keine Verbindung zu Twitch|Pas de connexion à Twitch|Twitch bağlantısı yok|Twitch に接続できません
+Verifique internet, VPN ou firewall. O bot retoma sozinho quando voltar.|Check internet, VPN or firewall. The bot resumes by itself when it is back.|Revisa internet, VPN o cortafuegos. El bot se reanuda solo al volver.|Проверьте интернет, VPN или файрвол. Бот продолжит сам, когда связь вернётся.|请检查网络、VPN 或防火墙。恢复后机器人会自动继续。|Prüfe Internet, VPN oder Firewall. Der Bot macht von selbst weiter, sobald es wieder geht.|Vérifiez internet, VPN ou pare-feu. Le bot reprend seul au retour.|İnternet, VPN veya güvenlik duvarını kontrol edin. Bağlantı gelince bot kendiliğinden devam eder.|インターネット、VPN、ファイアウォールを確認してください。復旧すると自動で再開します。
+Clique em 'Entrar na Twitch' (⇄ Contas) para refazer o login.|Click 'Sign in to Twitch' (⇄ Accounts) to log in again.|Pulsa 'Entrar en Twitch' (⇄ Cuentas) para volver a iniciar sesión.|Нажмите «Войти в Twitch» (⇄ Аккаунты), чтобы войти заново.|点击“登录 Twitch”（⇄ 账号）重新登录。|Klicke auf „Bei Twitch anmelden“ (⇄ Konten), um dich neu anzumelden.|Cliquez sur « Se connecter à Twitch » (⇄ Comptes) pour vous reconnecter.|Yeniden giriş için 'Twitch'e giriş yap' (⇄ Hesaplar) düğmesine tıklayın.|「Twitch にログイン」（⇄ アカウント）で再ログインしてください。
+Hashes da Twitch desatualizados|Twitch hashes out of date|Hashes de Twitch desactualizados|Хеши Twitch устарели|Twitch 哈希已过期|Twitch-Hashes veraltet|Hashs Twitch obsolètes|Twitch hash'leri eski|Twitch ハッシュが古い
+Ajustes → Auto-diagnóstico, ou baixe a versão nova em Releases.|Settings → Self-diagnosis, or download the new version from Releases.|Ajustes → Autodiagnóstico, o descarga la versión nueva en Releases.|Настройки → Самодиагностика или скачайте новую версию в Releases.|设置 → 自动诊断，或在 Releases 下载新版本。|Einstellungen → Selbstdiagnose oder neue Version unter Releases laden.|Réglages → Auto-diagnostic, ou téléchargez la nouvelle version dans Releases.|Ayarlar → Kendi kendine teşhis veya Releases'tan yeni sürümü indirin.|設定 → 自己診断、または Releases から新バージョンをダウンロード。
+O bot troca de canal sozinho; se continuar, rode o Auto-diagnóstico.|The bot switches channel by itself; if it continues, run the self-diagnosis.|El bot cambia de canal solo; si continúa, ejecuta el autodiagnóstico.|Бот сам сменит канал; если не поможет, запустите самодиагностику.|机器人会自动换频道；如果仍然如此，请运行自动诊断。|Der Bot wechselt den Kanal selbst; falls es anhält, starte die Selbstdiagnose.|Le bot change de chaîne seul ; si cela continue, lancez l'auto-diagnostic.|Bot kanalı kendisi değiştirir; sürerse kendi kendine teşhisi çalıştırın.|ボットは自動でチャンネルを切り替えます。続く場合は自己診断を実行してください。
+Normal em horários vazios. Libere mais jogos em Ajustes ou aguarde.|Normal at quiet hours. Allow more games in Settings or wait.|Normal en horas flojas. Habilita más juegos en Ajustes o espera.|Обычное дело в тихие часы. Разрешите больше игр в настройках или подождите.|在冷清时段属正常。可在设置中放开更多游戏或等待。|Normal zu ruhigen Zeiten. Erlaube mehr Spiele in den Einstellungen oder warte.|Normal aux heures creuses. Autorisez plus de jeux dans Réglages ou patientez.|Sakin saatlerde normaldir. Ayarlar'dan daha fazla oyuna izin verin veya bekleyin.|閑散時間帯では普通です。設定でゲームを増やすか、待ってください。
+O bot espera 30 min sozinho. Abra a Twitch no navegador e assista um pouco, se persistir.|The bot waits 30 min by itself. If it persists, open Twitch in your browser and watch a bit.|El bot espera 30 min solo. Si persiste, abre Twitch en el navegador y mira un rato.|Бот сам подождёт 30 минут. Если не пройдёт, откройте Twitch в браузере и немного посмотрите.|机器人会自己等待 30 分钟。若持续出现，请在浏览器打开 Twitch 看一会儿。|Der Bot wartet 30 Min. selbst. Bleibt es, öffne Twitch im Browser und schau kurz zu.|Le bot attend 30 min seul. Si cela persiste, ouvrez Twitch dans le navigateur et regardez un peu.|Bot 30 dk kendisi bekler. Sürerse tarayıcıda Twitch'i açıp biraz izleyin.|ボットは30分自動で待ちます。続く場合はブラウザで Twitch を開き、少し視聴してください。
+🔗 vincular|🔗 link|🔗 vincular|🔗 привязать|🔗 绑定|🔗 verknüpfen|🔗 lier|🔗 bağla|🔗 連携
+Reavaliando campanhas…|Re-checking campaigns…|Reevaluando campañas…|Пересматриваю кампании…|正在重新评估活动…|Kampagnen werden neu bewertet…|Réévaluation des campagnes…|Kampanyalar yeniden değerlendiriliyor…|キャンペーンを再評価中…
+Recarregando campanhas…|Reloading campaigns…|Recargando campañas…|Перезагружаю кампании…|正在重新加载活动…|Kampagnen werden neu geladen…|Rechargement des campagnes…|Kampanyalar yeniden yükleniyor…|キャンペーンを再読み込み中…

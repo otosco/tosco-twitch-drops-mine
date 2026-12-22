@@ -136,12 +136,14 @@ textarea{width:100%;min-height:78px}label.l{display:block;color:var(--mut);margi
 .alert{display:flex;gap:12px;align-items:center;max-width:1360px;margin:10px auto 0;padding:11px 16px;border-radius:12px;font-size:13.5px}.alert.bad{background:#ff5b5b24;border:1px solid #ff5b5b66;color:#ffb3b3}.alert.warn{background:#ffb84a1f;border:1px solid #ffb84a66;color:#ffd9a0}
 .covers{display:flex;flex:none;padding-left:10px}.covers img{width:38px;height:51px;border-radius:7px;object-fit:cover;margin-left:-10px;border:2px solid var(--bg2);box-shadow:0 2px 8px #0008;background:#2a2a35}.pl .b{flex:none}
 .plh{display:flex;gap:12px;align-items:center;min-width:0}.pl .plb{text-align:center;padding:9px 12px;width:100%;box-sizing:border-box}
+.langsel{background:var(--card2,#1b1b24);color:var(--fg,#eee);border:1px solid var(--line,#2a2a35);border-radius:10px;padding:7px 8px;font:600 12.5px inherit;cursor:pointer;margin-left:auto}
 </style></head>
 <body>
 <div id="banner"></div>
 <header><div class="top">
  <div class="brand"><div class="lg"><svg viewBox="0 0 32 32"><path d="M16 4l9 10-9 14-9-14z"/></svg></div><div style="line-height:1.15">Tosco <span style="color:#bf94ff">Twitch</span> Drops Mine<small style="display:block;font-weight:500;font-size:11px;color:var(--mut)">Farm de drops em twitch.tv</small></div></div>
  <nav id="nav"></nav>
+ <select id="langSel" class="langsel" title="Idioma / Language" onchange="setLang(this.value)"></select>
  <div class="user" id="user"></div>
 </div></header>
 <div id="alerts"></div>
@@ -243,7 +245,7 @@ function paintTop(){const a=ACC();if(!a)return;const[st,lab]=STATUS[a.status]||[
  $("gamelist").innerHTML=groups().map(g=>`<option value="${esc(g.game)}">`).join("")}
 async function switchTo(login,game){await api("/api/switch",{account:ACC().name,login,game});toast("▶ Trocando para "+login+"…");setTimeout(tick,2500)}
 async function relogin(){$("accm").classList.remove("open");go("home");await api("/api/login",{account:ACC().name});toast("Abrindo o navegador para o login…");tick()}
-async function logout(){$("accm").classList.remove("open");if(!confirm("Desconectar esta conta da Twitch? O bot para de minerar nela."))return;await api("/api/logout",{account:ACC().name});tick()}
+async function logout(){$("accm").classList.remove("open");if(!confirm(T("Desconectar esta conta da Twitch? O bot para de minerar nela.")))return;await api("/api/logout",{account:ACC().name});tick()}
 function pickAcc(n){localStorage.acc=n;$("accm")?.classList.remove("open");paint()}
 document.addEventListener("click",()=>{if("Notification"in window&&Notification.permission=="default")Notification.requestPermission()},{once:true});
 document.addEventListener("click",e=>{if(!e.target.closest(".acc"))$("accm")?.classList.remove("open")});
@@ -400,6 +402,35 @@ function hoursInit(){const o=Array.from({length:24},(_,h)=>`<option value="${h}"
  const all=CFG.hours_start<0||CFG.hours_end<0;$("h24").checked=all;$("hoursBox").style.display=all?"none":"flex";if(!all){$("hours_start").value=CFG.hours_start;$("hours_end").value=CFG.hours_end}}
 function hoursChange(){const all=$("h24").checked;$("hoursBox").style.display=all?"none":"flex";CFG.hours_start=all?-1:+$("hours_start").value;CFG.hours_end=all?-1:+$("hours_end").value;saveSoon()}
 
+/* ---------- idiomas (i18n): traduz o painel em tempo real a partir de /i18n.json ---------- */
+const LANGS=[["pt","Português"],["en","English"],["es","Español"],["ru","Русский"],["zh-CN","简体中文"],["de","Deutsch"],["fr","Français"],["tr","Türkçe"],["ja","日本語"]];
+let LANG="pt",DICT=null,MEMO=new Map(),PATS=[];
+const normTxt=s=>s.replace(/\s+/g," ").trim();
+function tx(s){const n=normTxt(s);if(LANG=="pt"||!DICT||!n)return n;
+ if(MEMO.has(n))return MEMO.get(n);let out=DICT.exact[n];
+ if(out===undefined)for(const[re,tpl]of PATS){const m=re.exec(n);if(m){out=tpl.replace(/\$(\d)/g,(_,i)=>m[+i]??"");break}}
+ if(out===undefined)out=n;MEMO.set(n,out);return out}
+const T=s=>tx(s);
+function trNode(n){const v=n.nodeValue;if(n.__tr!==undefined&&v===n.__tr)return;
+ const raw=normTxt(v);if(!raw){return}
+ n.__pt=v;if(LANG=="pt"){n.__tr=undefined;return}
+ const o=tx(raw);if(o===raw){n.__tr=undefined;return}
+ const out=v.match(/^\s*/)[0]+o+v.match(/\s*$/)[0];n.__tr=out;n.nodeValue=out}
+function restoreNode(n){if(n.__tr!==undefined&&n.nodeValue===n.__tr&&n.__pt!==undefined)n.nodeValue=n.__pt;n.__tr=undefined}
+function trAttrs(el){for(const a of["placeholder","title"]){if(!el.hasAttribute||!el.hasAttribute(a))continue;const k="data-pt-"+a;
+ if(!el.hasAttribute(k))el.setAttribute(k,el.getAttribute(a));const pt=el.getAttribute(k);el.setAttribute(a,LANG=="pt"?pt:tx(pt))}}
+function walk(root,fn){if(!root)return;if(root.nodeType==3){fn(root);return}if(root.nodeType!=1)return;if(["SCRIPT","STYLE"].includes(root.tagName))return;
+ trAttrs(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!["SCRIPT","STYLE"].includes(n.parentElement?.tagName))fn(n)}
+ root.querySelectorAll&&root.querySelectorAll("[placeholder],[title]").forEach(trAttrs)}
+function applyAll(){walk(document.body,restoreNode);if(LANG!="pt")walk(document.body,trNode);document.documentElement.lang=LANG}
+async function setLang(l){LANG=l;localStorage.lang=l;MEMO.clear();
+ if(l!="pt"&&!(DICT&&DICT._l==l)){try{const all=await (await fetch("/i18n.json")).json();DICT=all.langs[l]||null;if(DICT){DICT._l=l;PATS=DICT.patterns.map(([r,t])=>[new RegExp(r),t])}}catch(e){DICT=null}}
+ applyAll();const s=$("langSel");if(s)s.value=l}
+function i18nInit(){const s=$("langSel");s.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");
+ const nav=(navigator.language||"pt").toLowerCase();let l=localStorage.lang||(nav.startsWith("pt")?"pt":nav.startsWith("zh")?"zh-CN":(LANGS.find(x=>nav.startsWith(x[0].toLowerCase()))||["pt"])[0]);
+ new MutationObserver(ms=>{if(LANG=="pt")return;for(const m of ms){if(m.type=="characterData")trNode(m.target);else m.addedNodes.forEach(n=>walk(n,trNode))}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+ setLang(l)}
+
 /* ---------- geral ---------- */
 function paint(){if(!S)return;paintTop();paintAlerts();const t=CUR||"home";
  if(t=="home"&&!document.activeElement?.closest("#t-home input"))paintHome();
@@ -410,4 +441,5 @@ const pause=(a,m)=>api("/api/pause",{account:a,minutes:m}).then(tick);
 async function sendToken(a){const r=await api("/api/token",{account:a,token:$("tk-"+a).value});r.error?alert(r.error):toast("Token enviado");tick()}
 async function addAcc(){const n=prompt("Nome da nova conta (letras/números):");if(n){const r=await api("/api/account",{name:n});if(r.error)alert(r.error);tick()}}
 CUR="home";loadSettings();tick().then(()=>{const h=location.hash.slice(1);if(["inv","camps","hist","cfg"].includes(h))go(h)});setInterval(tick,3000);
+i18nInit();
 </script></body></html>

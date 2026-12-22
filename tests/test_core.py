@@ -161,3 +161,17 @@ def test_heartbeat_heads_every_new_segment_once(tmp_path):
         assert await m._heartbeat("canal") and s.heads == [d]         # o que falhou é tentado de novo
         assert m._seen_chunks == {b, c, d}                            # não cresce sem limite
     asyncio.run(go())
+
+
+def test_i18n_json_consistent():
+    import json, re
+    from pathlib import Path
+    d = json.loads((Path(__file__).parent.parent / "tosco_drops" / "static" / "i18n.json").read_text("utf8"))["langs"]
+    assert set(d) == {"en", "es", "ru", "zh-CN", "de", "fr", "tr", "ja"}
+    keys = set(d["en"]["exact"])
+    for lang, v in d.items():
+        assert set(v["exact"]) == keys, lang
+        assert all(t.strip() for t in v["exact"].values()), lang
+        for rx, tpl in v["patterns"]:
+            re.compile(rx)
+            assert tpl.strip(), lang

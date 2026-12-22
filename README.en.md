@@ -1,5 +1,7 @@
 # Tosco Twitch Drops Mine
 
+> 🌐 **The panel speaks 9 languages too** (selector at the top): Português, English, Español, Русский, 中文, Deutsch, Français, Türkçe, 日本語.
+
 [Português](README.md) · **English** · [Español](README.es.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md)
 
 **Twitch** (twitch.tv) drops miner that needs no video, with a web dashboard, browser login and multi-account support.

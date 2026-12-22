@@ -1,5 +1,7 @@
 # Tosco Twitch Drops Mine
 
+> 🌐 **O painel também fala 9 idiomas** (seletor no topo): Português, English, Español, Русский, 中文, Deutsch, Français, Türkçe, 日本語.
+
 **Português** · [English](README.en.md) · [Español](README.es.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md)
 
 Minerador de drops da **Twitch** (twitch.tv) sem abrir vídeo, com painel web, login pelo navegador e multi-conta.
