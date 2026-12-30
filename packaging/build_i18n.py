@@ -52,6 +52,7 @@ P = [
  (r"^(.+) · assistindo (.+)$", ["$1 · watching $2","$1 · viendo $2","$1 · смотрит $2","$1 · 正在观看 $2","$1 · sieht $2 an","$1 · regarde $2","$1 · $2 izliyor","$1 · $2 を視聴中"]),
  (r"^(.+) caiu/offline, trocando de canal$", ["$1 went offline, switching channel","$1 se cayó/offline, cambiando de canal","$1 оффлайн, меняю канал","$1 已离线，正在换频道","$1 ist offline, Kanal wird gewechselt","$1 hors ligne, changement de chaîne","$1 çevrimdışı, kanal değiştiriliyor","$1 がオフライン、チャンネルを切り替えます"]),
  (r"^(.+) (?:ficou offline|mudou para «.+»); trocando de canal$", ["$1 left the game or went offline; switching channel","$1 salió del juego o quedó offline; cambiando de canal","$1 сменил игру или оффлайн; меняю канал","$1 离开了游戏或已离线；正在换频道","$1 hat das Spiel verlassen oder ist offline; Kanalwechsel","$1 a quitté le jeu ou est hors ligne ; changement de chaîne","$1 oyundan çıktı veya çevrimdışı; kanal değişiyor","$1 がゲームを離れたかオフライン；チャンネルを切り替えます"]),
+ (r"^Pausado · (\d+) min$", ["Paused · $1 min","En pausa · $1 min","Пауза · $1 мин","已暂停 · $1 分钟","Pausiert · $1 Min.","En pause · $1 min","Duraklatıldı · $1 dk","一時停止 · $1分"]),
 ]
 data = {"langs": {}}
 for i, l in enumerate(LANGS):

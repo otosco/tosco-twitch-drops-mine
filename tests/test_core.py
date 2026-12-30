@@ -175,3 +175,57 @@ def test_i18n_json_consistent():
         for rx, tpl in v["patterns"]:
             re.compile(rx)
             assert tpl.strip(), lang
+
+
+def test_miner_restart_clears_transient_state_and_snapshot_has_pause_time(tmp_path):
+    import asyncio, time
+    import aiohttp
+    from tosco_drops.config import Account, Settings
+    from tosco_drops.gql import Manifest
+    from tosco_drops.miner import Miner
+
+    async def go():
+        async with aiohttp.ClientSession() as s:
+            m = Miner(tmp_path, Account(name="t"), Settings(), Manifest.load(tmp_path), s, lambda *_: None, lambda *_: None)
+            m.forced = ("c", "J"); m._bad["x"] = time.time() + 900; m._nochan["y"] = time.time() + 300
+            m.pause(30)
+            assert m.snapshot()["paused_until"] > time.time()
+            m.status = "mining"
+            assert m.snapshot()["status"] == "paused"      # a pausa aparece na hora, sem esperar o ciclo
+            await m.restart()
+            try:
+                assert m.forced is None and not m._bad and not m._nochan
+                assert m.paused_until == 0.0 and m.snapshot()["paused_until"] == 0
+                assert m._task is not None and not m._task.done() or m.status in ("starting", "login_required")
+            finally:
+                await m.stop()
+    asyncio.run(go())
+
+
+def test_watchdog_self_heals_stuck_progress_once(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    from tosco_drops import health
+
+    calls = []
+
+    class FakeMiner:
+        account = SimpleNamespace(login="u", access_token="t")
+        status = "mining"
+        paused_until = 0.0
+        current = {"channel": "c", "drop": {"id": "d", "current": 5}}
+        def say(self, *a, **k): pass
+        async def restart(self): calls.append(1)
+
+    async def go():
+        monkeypatch.setattr(health, "STUCK_AFTER", 0)
+        wd = health.Watchdog(SimpleNamespace(miners={"a": FakeMiner()}))
+        async def ok(): return True
+        wd._net_ok = ok
+        await wd.check()                     # registra a assinatura
+        f = await wd.check()                 # parado -> alerta + reinício automático
+        await asyncio.sleep(0)
+        assert "a:stuck" in f and len(calls) == 1
+        await wd.check(); await asyncio.sleep(0)
+        assert len(calls) == 1               # não reinicia em loop (limite de 30 min)
+    asyncio.run(go())

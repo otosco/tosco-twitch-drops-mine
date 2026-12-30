@@ -88,14 +88,34 @@ class Miner:
         self.say(f"Troca manual: indo para {login}")
         self._wake.set()
 
+    async def restart(self) -> None:
+        """Reinicia só a mineração desta conta (login e histórico são mantidos)."""
+        await self.stop()
+        self.forced = None
+        self._bad.clear()
+        self._nochan.clear()
+        self._stream_urls.clear()
+        self._seen_login, self._seen_chunks = "", set()
+        self._switch = False
+        self._last_inv = self._last_camp = 0.0
+        self.paused_until = 0.0
+        self.current = {}
+        self.status = "starting"
+        self._wake = asyncio.Event()
+        self.say("Mineração reiniciada")
+        self.start()
+
     def pause(self, minutes: int) -> None:
         self.paused_until = time.time() + minutes * 60 if minutes > 0 else 0.0
         self._wake.set()
 
     def snapshot(self) -> dict:
         now = now_utc()
-        return {"name": self.account.name, "login": self.account.login, "status": self.status,
-                "paused": self.paused_until > time.time(), "current": self.current,
+        return {"name": self.account.name, "login": self.account.login,
+                "status": ("paused" if self.paused_until > time.time() and self.status != "login_required"
+                           else "loading" if self.status == "paused" else self.status),
+                "paused": self.paused_until > time.time(),
+                "paused_until": self.paused_until if self.paused_until > time.time() else 0, "current": self.current,
                 "login_info": self.login_info, "channels": self.channels, "history": self.history[:100],
                 "queue": [{"game": c.game, "name": c.name, "box": c.to_json(now)["box"],
                            "minutes_left": c.minutes_left(now),

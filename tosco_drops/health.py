@@ -10,6 +10,7 @@ import aiohttp
 log = logging.getLogger("tosco.health")
 INTERVAL = 60
 STUCK_AFTER = 12 * 60       # progresso parado
+HEAL_EVERY = 30 * 60        # intervalo mínimo entre reinícios automáticos
 NOCHAN_AFTER = 10 * 60      # sem canal ao vivo
 UPDATE_AFTER = 3 * 60       # hashes velhos sem se curar
 
@@ -21,6 +22,7 @@ class Watchdog:
         self._since: dict[str, float] = {}      # condição -> desde quando
         self._progress: dict[str, tuple] = {}   # conta -> (assinatura, desde)
         self._net_fail = 0
+        self._healed: dict[str, float] = {}     # conta -> último reinício automático
 
     def snapshot(self) -> list[dict]:
         return sorted(self.alerts.values(), key=lambda a: a["since"])
@@ -74,7 +76,11 @@ class Watchdog:
                     self._progress[name] = (sig, now)
                 elif now - old[1] >= STUCK_AFTER:
                     add(f"{name}:stuck", "warn", f"«{who}»: o progresso não anda há {int((now - old[1]) / 60)} min",
-                        "O bot troca de canal sozinho; se continuar, rode o Auto-diagnóstico.")
+                        "O bot reiniciou a mineração sozinho; se continuar, rode o Auto-diagnóstico.")
+                    if now - self._healed.get(name, 0) >= HEAL_EVERY:      # auto-cura (no máx. 1x a cada 30 min)
+                        self._healed[name] = now
+                        m.say("Watchdog: progresso parado, reiniciando a mineração", "warn")
+                        asyncio.create_task(m.restart())
             else:
                 self._progress.pop(name, None)
         return found

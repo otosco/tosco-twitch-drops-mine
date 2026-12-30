@@ -177,6 +177,7 @@ class App:
         r.add_post("/api/switch", self.h_switch)
         r.add_post("/api/telegram", self.h_telegram)
         r.add_post("/api/pause", self.h_pause)
+        r.add_post("/api/restart", self.h_restart)
         r.add_get("/api/channels", self.h_channels)
         r.add_get("/api/diagnose", self.h_diagnose)
         r.add_post("/api/open-data", self.h_open_data)
@@ -283,6 +284,12 @@ class App:
     async def h_pause(self, req):
         j = await req.json()
         self._miner(j).pause(int(j.get("minutes", 0)))
+        return web.json_response({"ok": True})
+
+    async def h_restart(self, req):
+        j = await req.json()
+        ms = [self._miner(j)] if j.get("account") else list(self.miners.values())
+        await asyncio.gather(*(m.restart() for m in ms))
         return web.json_response({"ok": True})
 
     async def h_get_settings(self, req):
